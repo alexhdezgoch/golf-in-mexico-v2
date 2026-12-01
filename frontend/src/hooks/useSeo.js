@@ -125,7 +125,7 @@ export const orgSchema = () => ({
   url: SITE_URL,
   logo: `${SITE_URL}/logo-wordmark.png`,
   description:
-    "GOLF° IN MEXICO° plans golf trips to Mexico. It is run by Pablo De La Mora, a sports agent with five years inside PGA Tour, LIV Golf, LPGA and WTA events, and José Islas, a professional golfer with four Mexican Tour wins. Pablo plans every trip personally and curates them with José. It builds each trip around the top courses with the best value for every group. Planning is free until the trip is right; hotels, villas and courses are booked with the partners that run them and paid to them directly.",
+    "GOLF° IN MEXICO° curates the best golf experiences in Mexico. It combines verified, up-to-date course intelligence with insider access built inside professional golf. It is led by sports agent Pablo De La Mora (five years inside PGA Tour, LIV Golf, LPGA and WTA events) and José Cristóbal Islas, a four-time Mexican Tour winner with 24 years as a tour pro, who have personally played and filmed the country’s best and hardest-to-access courses. Together, they curate every detail of each group’s trip around regional insights, insider perks on tee times and rates, and the highest-value courses—with free planning until it’s right, and direct booking and payment with the hotels, villas and courses themselves.",
   founder: [
     {
       "@type": "Person",
