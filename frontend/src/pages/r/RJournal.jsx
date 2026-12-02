@@ -269,7 +269,7 @@ const Block = ({ b, air }) => {
           </div>
           <div className={`md:hidden flex flex-col gap-4 ${b.collapsed ? "mt-4" : ""}`}>
             {b.rows.map((x) => (
-              <div key={x.stay} className="bg-white border-[8px] border-[#e8e4d6] p-5">
+              <div key={x.stay} className="bg-white border-[10px] border-[#e8e4d6] p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <span className="block r-title text-[16px] text-[var(--r-green)] leading-snug">{x.stay}</span>
