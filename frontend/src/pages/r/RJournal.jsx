@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
+import { createPortal } from "react-dom";
 import { useParams } from "react-router-dom";
 import { useSeo, breadcrumbSchema, articleSchema, faqSchema, SITE_URL } from "@/hooks/useSeo";
 import { ARTICLES, TYPES, getArticleBySlug, getRelatedArticles } from "@/data/articles";
 import { SectionIntro, CardRail, Card, SoftenedCall, Concierge, Sources } from "@/components/reverie/R";
+import { GUIDE_AUTHORS } from "@/data/authors";
 
 /* Journal (2026-11-03): the index is set like The Golfer's Journal category pages (centred title, a topic filter, a
    three-column grid of square pictures with the topic over a hairline), the article like Reverie's planning guides
@@ -14,8 +16,21 @@ const typeLabel = (a) => (TYPES.find((t) => t.slug === a.articleType || t.slug =
 
 const col = "max-w-[720px]";
 
-/* "[label](/path)" in the article text becomes a link (2026-11-23: the redesign printed the brackets as they were). */
+/* "[VERIFICAR …]", "[PROPUESTA …]" and "[NOTA …]" notes in a draft show highlighted, so whoever reviews it sees what still needs confirming; a published article has none. */
+const NOTE = /(\[(?:VERIFICAR|PROPUESTA|NOTA)[^\]]*\])/g;
 const inline = (text) =>
+  typeof text === "string" && /\[(VERIFICAR|PROPUESTA|NOTA)/.test(text)
+    ? text.split(NOTE).map((part, i) =>
+        /^\[(VERIFICAR|PROPUESTA|NOTA)/.test(part) ? (
+          <mark key={i} className="bg-[#fff1a8] text-[var(--r-ink)] px-1 text-[0.8em] font-semibold">{part}</mark>
+        ) : (
+          <span key={i}>{links(part)}</span>
+        ),
+      )
+    : links(text);
+
+/* "[label](/path)" in the article text becomes a link (2026-11-23: the redesign printed the brackets as they were). */
+const links = (text) =>
   typeof text === "string" && text.includes("](")
     ? text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
         const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
@@ -28,7 +43,15 @@ const inline = (text) =>
 const Block = ({ b }) => {
   switch (b.type) {
     case "lead":
-      return <p className={`${col} r-body text-[19px] md:text-[21px] leading-[1.6] text-[var(--r-green)] mb-10`}>{inline(b.text)}</p>;
+      // With a label, the lead is the article's short answer, set apart in a box at the top.
+      return b.label ? (
+        <div className={`${col} bg-white border-l-4 border-[var(--r-green)] px-6 md:px-8 py-7 mb-10`}>
+          <span className="r-eyebrow text-[var(--r-ink-soft)] block mb-3">{b.label}</span>
+          <p className="r-body text-[18px] md:text-[20px] leading-[1.6] text-[var(--r-green)]">{inline(b.text)}</p>
+        </div>
+      ) : (
+        <p className={`${col} r-body text-[19px] md:text-[21px] leading-[1.6] text-[var(--r-green)] mb-10`}>{inline(b.text)}</p>
+      );
     case "p":
       return <p className={`${col} r-body text-[16px] leading-[1.8] mb-6`}>{inline(b.text)}</p>;
     case "h2":
@@ -40,8 +63,13 @@ const Block = ({ b }) => {
     case "image":
       return (
         <figure className="my-12">
-          <img src={b.src} alt={b.alt || ""} loading="lazy" className="w-full object-cover" />
-          {b.caption && <figcaption className="mt-3 text-[12px] text-[var(--r-ink-soft)] text-center">{b.caption}</figcaption>}
+          {b.src ? (
+            <img src={b.src} alt={b.alt || ""} loading="lazy" className="w-full object-cover" />
+          ) : (
+            // A picture still to come: a grey box with the draft's note, so the layout reads as it will.
+            <div className="w-full aspect-[16/9] bg-[var(--r-cream-2)] flex items-center justify-center p-6 text-center">{inline(b.placeholder)}</div>
+          )}
+          {b.caption && <figcaption className="mt-3 text-[12px] text-[var(--r-ink-soft)] text-center">{inline(b.caption)}</figcaption>}
         </figure>
       );
     case "list":
@@ -85,6 +113,135 @@ const Block = ({ b }) => {
           ))}
         </div>
       );
+    case "picks":
+      // The winners as the site's card slider (the same rail as Curated Trips); each card jumps to its section.
+      return (
+        <div className={`${col} -mx-5 md:-mx-[80px] my-10`}>
+          <CardRail label={b.label}>
+            {b.items.map((x) => (
+              <Card key={x.title} href={`#${slug(x.section)}`} image={x.image} eyebrow={x.category} title={x.title} text={x.courses} cta={`From ${x.from} per person`} />
+            ))}
+          </CardRail>
+        </div>
+      );
+    case "table":
+      return (
+        // srOnly: kept for search engines and screen readers when a slider shows the same picks.
+        <figure className={b.srOnly ? "sr-only" : `${col} my-10`}>
+          {b.caption && <figcaption className="r-eyebrow text-[var(--r-ink-soft)] mb-3">{b.caption}</figcaption>}
+          <div className={`${b.columns.length > 2 ? "hidden md:block" : ""} overflow-x-auto bg-white border border-[#ddd8c8]`}>
+            <table className="w-full border-collapse text-[15px]">
+              <thead>
+                <tr className="bg-[var(--r-cream-2)]">
+                  {b.columns.map((c, j) => (
+                    <th key={c} scope="col" className={`px-5 py-3 r-eyebrow font-normal text-[var(--r-ink-soft)] ${b.align?.[j] === "right" ? "text-right" : "text-left"}`}>{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {b.rows.map((row, r) => (
+                  <tr key={r} className="border-t border-[#e8e4d6]">
+                    {row.map((cell, j) => (
+                      <td key={j} className={`px-5 py-3 tabular-nums ${j === 0 ? "font-semibold text-[var(--r-green)]" : ""} ${b.align?.[j] === "right" ? "text-right whitespace-nowrap" : ""}`}>{inline(cell)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {b.columns.length > 2 && (
+            // Three or more columns don't fit a phone: one card per row, the first cell as its title (as the package tables do).
+            <ul className="md:hidden flex flex-col divide-y divide-[#e8e4d6] bg-white border border-[#ddd8c8]">
+              {b.rows.map((row, r) => (
+                <li key={r} className="px-4 py-4">
+                  <span className="block font-semibold text-[15px] text-[var(--r-green)]">{inline(row[0])}</span>
+                  <dl className="mt-2 flex flex-col gap-1 text-[14px]">
+                    {row.slice(1).map((cell, j) => (
+                      <div key={j} className="flex justify-between gap-4">
+                        <dt className="text-[var(--r-ink-soft)]">{b.columns[j + 1]}</dt>
+                        <dd className="text-right tabular-nums">{inline(cell)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </li>
+              ))}
+            </ul>
+          )}
+          {b.note && <p className="mt-3 text-[12px] text-[var(--r-ink-soft)]">{b.note}</p>}
+        </figure>
+      );
+    case "packages": {
+      // Stay and play packages side by side: a table from md up, a card per package on phones. The total per person is what readers scan for.
+      const total = (x, big) =>
+        x.total ? (
+          <span className={`font-extrabold tabular-nums text-[var(--r-green)] ${big ? "text-[26px] leading-none" : "text-[18px]"}`}>
+            <span className="r-eyebrow font-normal text-[var(--r-ink-soft)] mr-1.5 align-middle">from</span>{x.total}
+          </span>
+        ) : (
+          <a href="/trip-builder" className="r-link text-[var(--r-green)] text-[14px] font-semibold">Ask us</a>
+        );
+      return (
+        <figure className={`${col} my-10`}>
+          {b.caption && <figcaption className="r-eyebrow text-[var(--r-ink-soft)] mb-3">{b.caption}</figcaption>}
+          <div className="hidden md:block bg-white border border-[#ddd8c8]">
+            <table className="w-full border-collapse text-[14px]">
+              <thead>
+                <tr className="bg-[var(--r-cream-2)]">
+                  {["Where you stay", "Courses", "Stay", "Golf", "Total per person"].map((c, j) => (
+                    <th key={c} scope="col" className={`px-4 py-3 r-eyebrow font-normal text-[var(--r-ink-soft)] whitespace-nowrap ${j >= 2 ? "text-right" : "text-left"}`}>{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {b.rows.map((x) => (
+                  <tr key={x.stay} className="border-t border-[#e8e4d6] align-top">
+                    <td className="px-4 py-4 min-w-[170px]">
+                      <span className="block font-semibold text-[15px] text-[var(--r-green)] leading-snug">{x.stay}</span>
+                      {x.detail && <span className="block text-[12px] text-[var(--r-ink-soft)] mt-0.5">{x.detail}</span>}
+                      {x.tag && <span className="inline-block mt-2 bg-[var(--r-green)] text-[var(--r-cream)] r-eyebrow px-2 py-0.5">{x.tag}</span>}
+                    </td>
+                    <td className="px-4 py-4 r-body text-[14px] leading-[1.55]">{x.courses}</td>
+                    <td className="px-4 py-4 text-right tabular-nums">{x.stayPrice}</td>
+                    <td className="px-4 py-4 text-right tabular-nums">{x.golf}</td>
+                    <td className="px-4 py-4 text-right whitespace-nowrap bg-[var(--r-cream-2)]">{total(x)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="md:hidden flex flex-col gap-4">
+            {b.rows.map((x) => (
+              <div key={x.stay} className="bg-white border-[8px] border-[#e8e4d6] p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span className="block r-title text-[16px] text-[var(--r-green)] leading-snug">{x.stay}</span>
+                    {x.detail && <span className="block text-[13px] text-[var(--r-ink-soft)] mt-0.5">{x.detail}</span>}
+                  </div>
+                  {x.tag && <span className="shrink-0 bg-[var(--r-green)] text-[var(--r-cream)] r-eyebrow px-2 py-0.5">{x.tag}</span>}
+                </div>
+                <p className="r-body text-[14px] mt-3">{x.courses}</p>
+                <div className="mt-4 pt-4 border-t border-[#e8e4d6] flex items-end justify-between gap-3">
+                  <span className="text-[12px] text-[var(--r-ink-soft)] leading-[1.7]">Stay {x.stayPrice}<br />Golf {x.golf}</span>
+                  <span className="text-right">{total(x, true)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </figure>
+      );
+    }
+    case "voices":
+      // "The agent" and "The player" in their own words, set like the destination guides' voices (GuideVoices.jsx).
+      return (
+        <div className={`${col} my-12 grid gap-8 ${b.items.length > 1 ? "md:grid-cols-2" : ""}`}>
+          {b.items.map((v, i) => (
+            <figure key={i} className="flex flex-col gap-4 border-t border-[rgba(30,57,43,0.2)] pt-6">
+              <figcaption className="r-eyebrow text-[var(--r-ink-soft)]">{v.who === "player" ? "The player · José Islas" : "The agent · Pablo De La Mora"}</figcaption>
+              <blockquote className="r-title normal-case text-[17px] md:text-[18px] leading-[1.45] text-[var(--r-green)]">“{inline(v.text)}”</blockquote>
+            </figure>
+          ))}
+        </div>
+      );
     case "callout":
       return (
         <aside className={`${col} my-12`}>
@@ -105,7 +262,7 @@ const Block = ({ b }) => {
           <summary className="r-hit cursor-pointer list-none flex justify-between gap-6 border-b border-[rgba(30,57,43,0.2)] py-5 r-title text-[14px] text-[var(--r-green)]">
             {b.q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
           </summary>
-          <p className="r-body text-[15px] py-4">{b.a}</p>
+          <p className="r-body text-[15px] py-4">{inline(b.a)}</p>
         </details>
       );
     case "cta":
@@ -124,6 +281,31 @@ const Block = ({ b }) => {
   }
 };
 
+
+/* How far into a long article the reader is: a thin bar along the top (articles marked longRead). */
+const ReadingProgress = () => {
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    const on = () => {
+      const el = document.querySelector("[data-article-body]");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const span = r.height - window.innerHeight;
+      setP(span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0);
+    };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
+  }, []);
+  // Portalled to <body>: a wrapper of the page sets containment, which would pin a "fixed" bar to the page instead of the screen.
+  return createPortal(
+    <div aria-hidden="true" className="fixed top-0 inset-x-0 z-[70] h-[3px] pointer-events-none">
+      <div className="h-full bg-[var(--r-green)] origin-left" style={{ transform: `scaleX(${p})` }} />
+    </div>,
+    document.body,
+  );
+};
 
 /* The jump list: every section of the article, the one being read marked. */
 export const Jumper = ({ items, label = "In this article" }) => {
@@ -150,15 +332,27 @@ export const Jumper = ({ items, label = "In this article" }) => {
   );
 };
 
+const KeepReading = ({ related }) =>
+  related.length > 0 && (
+    <section className="py-[100px] bg-[var(--r-cream-2)]">
+      <SectionIntro as="p" title="Keep reading" link={<a href="/journal" className="r-link text-[var(--r-green)]">Journal</a>} />
+      <div className="mt-[60px]">
+        <CardRail label="Related stories">
+          {related.map((r) => <Card key={r.slug} titleAs="span" href={`/journal/${r.slug}`} image={r.heroImage} eyebrow={typeLabel(r)} title={r.title} text={r.excerpt} cta="Read more" />)}
+        </CardRail>
+      </div>
+    </section>
+  );
+
 export const RArticle = () => {
   const { slug: s } = useParams();
   const a = getArticleBySlug(s);
   useSeo({
     title: a?.metaTitle || "Journal | GOLF° IN MEXICO°",
     description: a?.metaDescription || "",
-    canonical: `/journal/${s}`,
+    canonical: `/journal/${a ? a.slug : s}`,
     image: a?.heroImage,
-    jsonLd: a ? [articleSchema({ headline: a.h1 || a.title, description: a.metaDescription || a.excerpt, path: `/journal/${a.slug}`, image: a.heroImage, author: { type: "Person", name: a.author?.name }, datePublished: a.datePublished || "2026-05-01", dateModified: a.dateModified }), breadcrumbSchema([{ name: "Journal", path: "/journal" }, { name: a.title, path: `/journal/${a.slug}` }]),
+    jsonLd: a ? [articleSchema({ headline: a.h1 || a.title, description: a.metaDescription || a.excerpt, path: `/journal/${a.slug}`, image: a.heroImage, author: { type: "Person", name: a.author?.name }, ...(a.authors ? { authors: GUIDE_AUTHORS } : {}), datePublished: a.datePublished || "2026-05-01", dateModified: a.dateModified }), breadcrumbSchema([{ name: "Journal", path: "/journal" }, { name: a.title, path: `/journal/${a.slug}` }]),
       // The questions the article answers, as production marks them up (lost in the redesign, back 2026-11-05).
       ...(a.body.some((b) => b.type === "faq") ? [faqSchema(a.body.filter((b) => b.type === "faq").map(({ q, a: ans }) => ({ q, a: ans })))] : [])] : [],
   });
@@ -168,17 +362,18 @@ export const RArticle = () => {
 
   return (
     <main data-testid="page-article" className="bg-[var(--r-cream)] text-[var(--r-ink)]">
+      {a.longRead && <ReadingProgress />}
       {/* Title, subtitle and author on the green band */}
       <header className="bg-[var(--r-green)] text-[var(--r-cream)] px-6 pt-[150px] md:pt-[190px] pb-[90px] md:pb-[120px]">
         <div className="max-w-[860px] mx-auto flex flex-col items-center text-center gap-6">
-          <a href="/journal" className="r-eyebrow opacity-80 hover:opacity-100">Journal · {typeLabel(a)}{a.destinationLabel && a.destinationLabel !== typeLabel(a) ? ` · ${a.destinationLabel}` : ""}</a>
+          <a href="/journal" className="r-eyebrow opacity-80 hover:opacity-100">Journal · {a.categoryLabel || typeLabel(a)}{a.destinationLabel && a.destinationLabel !== typeLabel(a) ? ` · ${a.destinationLabel}` : ""}</a>
           <h1 className="r-title text-[30px] md:text-[46px] leading-[1.08]">{a.h1 || a.title}</h1>
           <p className="r-body text-[16px] md:text-[18px] max-w-[640px] opacity-90">{a.subtitle}</p>
           <div className="flex items-center gap-4 mt-4">
             {a.author?.photo && <img src={a.author.photo} alt="" className="w-12 h-12 rounded-full object-cover ring-1 ring-[rgba(251,249,243,0.4)]" />}
             <div className="text-left">
-              <div className="text-[14px] font-semibold">{a.author?.name}</div>
-              <div className="text-[12px] opacity-75">{a.author?.role} · Updated {a.updated} · {a.readTimeMinutes} min read</div>
+              <div className="text-[14px] font-semibold">{a.authors ? a.authors.map((x) => x.name).join(" & ") : a.author?.name}</div>
+              <div className="text-[12px] opacity-75">{a.authors ? a.authors.map((x) => x.role).join(" & ") : a.author?.role} · {a.pricesChecked ? `Prices checked ${a.pricesChecked}` : `Updated ${a.updated}`} · {a.readTimeMinutes} min read</div>
             </div>
           </div>
         </div>
@@ -190,7 +385,7 @@ export const RArticle = () => {
       </div>
 
       {/* Text beside the sticky jump list */}
-      <div className="px-5 md:px-10 pt-[70px] md:pt-[100px] pb-10">
+      <div data-article-body className="px-5 md:px-10 pt-[70px] md:pt-[100px] pb-10">
         <div className="max-w-[1120px] mx-auto lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-[80px]">
           <details className="lg:hidden mb-10 border-y border-[rgba(30,57,43,0.2)] py-4">
             <summary className="r-hit cursor-pointer list-none r-eyebrow text-[var(--r-green)] flex justify-between">Jump to a section <span aria-hidden="true">+</span></summary>
@@ -207,16 +402,7 @@ export const RArticle = () => {
 
       {a.sources?.length > 0 && <Sources items={a.sources} note={`Web sources checked on ${a.updated}. Access and rates can change.`} />}
 
-      {related.length > 0 && (
-        <section className="py-[100px] bg-[var(--r-cream-2)]">
-          <SectionIntro as="p" title="Keep reading" link={<a href="/journal" className="r-link text-[var(--r-green)]">Journal</a>} />
-          <div className="mt-[60px]">
-            <CardRail label="Related stories">
-              {related.map((r) => <Card key={r.slug} titleAs="span" href={`/journal/${r.slug}`} image={r.heroImage} eyebrow={typeLabel(r)} title={r.title} text={r.excerpt} cta="Read more" />)}
-            </CardRail>
-          </div>
-        </section>
-      )}
+      <KeepReading related={related} />
 
       <SoftenedCall id="article-close" titleAs="p" image={a.heroImage} title="Free planning until your golf trip is right.">
         <p className="r-body text-[14px]">Perks you won&apos;t get booking direct. Planned by a golf agent and a pro golfer from Mexico.</p>
