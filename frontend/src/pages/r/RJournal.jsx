@@ -167,6 +167,21 @@ const Block = ({ b, air }) => {
         </section>
       );
     }
+    case "worth":
+      // Other hotels we'd consider: name and courses, two lines at most each.
+      return (
+        <div className={`${col} my-14 md:my-16`}>
+          <span className="r-eyebrow text-[var(--r-ink-soft)] block mb-2">{b.label}</span>
+          <ul className="border-t border-[rgba(30,57,43,0.2)]">
+            {b.items.map((x) => (
+              <li key={x.title} className="border-b border-[rgba(30,57,43,0.2)] py-5">
+                <span className="block r-title text-[15px] text-[var(--r-green)] mb-1.5">{x.title}</span>
+                <span className="block r-body text-[15px]">{inline(x.text)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
     case "next":
       return (
         <p className={`${col} mt-14 md:mt-16`}>
