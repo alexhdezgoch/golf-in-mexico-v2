@@ -115,7 +115,7 @@ export const ARTICLES = [
       { type: "h2", text: "Which package fits your group", id: "which-package" },
       { type: "p", text: "A group of 8 friends watching the budget should look at the Cocobay villas first: the group shares a house near the beach for about $885 less per person than the cheapest all-inclusive. Groups that want meals included have two all-inclusives to compare: Pueblo Bonito Rosé costs about $645 less per person than Marquis and adds a round at Quivira. If the trip is about playing Twin Dolphin, Chileno Bay or Diamante, book the hotel that owns the course and build the other rounds around it." },
 
-      { type: "cta", eyebrow: "Plan your Los Cabos trip", heading: "Get current prices for your dates.", text: "Tell us who is going and when, and we'll send a proposal with current prices for your dates.", href: "/trip-builder", label: "Start your trip" },
+      { type: "cta", heading: "Plan your Los Cabos trip", text: "Tell us who is going and when, and we'll send a proposal with current prices for your dates.", href: "/trip-builder", label: "Start your trip" },
 
       { type: "h2", text: "Stay and play in Los Cabos: quick answers", id: "faq" },
       { type: "faq", q: "How much does a 5-night golf trip to Los Cabos cost?", a: "From $1,331 per person for 5 nights and 3 rounds in a shared villa, and from $2,216 at an all-inclusive that includes Quivira (prices checked December 2, 2026, for February 2027). Flights, transfers and tips are extra." },
