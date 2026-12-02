@@ -113,16 +113,65 @@ const Block = ({ b }) => {
           ))}
         </div>
       );
-    case "picks":
-      // The winners as the site's card slider (the same rail as Curated Trips); each card jumps to its section.
+    case "statement":
+      // The short answer as an open statement (no box): large, centred, with air around it.
       return (
-        <div className={`${col} -mx-5 md:-mx-[80px] my-10`}>
-          <CardRail label={b.label}>
-            {b.items.map((x) => (
-              <Card key={x.title} href={`#${slug(x.section)}`} image={x.image} eyebrow={x.category} title={x.title} text={x.courses} cta={`From ${x.from} per person`} />
-            ))}
-          </CardRail>
+        <div className="max-w-[680px] mx-auto text-center mb-20 md:mb-24">
+          <span className="r-eyebrow text-[var(--r-ink-soft)] block mb-6">{b.label}</span>
+          <p className="r-body text-[20px] md:text-[24px] leading-[1.55] text-[var(--r-green)]">{inline(b.text)}</p>
         </div>
+      );
+    case "picks":
+      // The winners as a numbered list; each line jumps to its section.
+      return (
+        <ol aria-label={b.label} className={`${col} my-10 border-t border-[rgba(30,57,43,0.2)]`}>
+          {b.items.map((x) => (
+            <li key={x.title} className="border-b border-[rgba(30,57,43,0.2)]">
+              <a href={`#${slug(x.section)}`} className="group grid grid-cols-[44px_minmax(0,1fr)_auto] md:grid-cols-[56px_minmax(0,1fr)_auto] items-baseline gap-x-3 py-5 md:py-6">
+                <span className="r-eyebrow text-[var(--r-ink-soft)]">{x.n}</span>
+                <span className="min-w-0">
+                  <span className="block r-eyebrow text-[var(--r-ink-soft)] mb-1.5">{x.category}</span>
+                  <span className="block r-title text-[17px] md:text-[19px] text-[var(--r-green)] group-hover:opacity-70 transition-opacity">{x.title}</span>
+                  <span className="block r-body text-[13px] mt-1.5">{x.courses}</span>
+                </span>
+                <span className="text-right whitespace-nowrap">
+                  <span className="block r-eyebrow text-[var(--r-ink-soft)]">from</span>
+                  <span className="block text-[17px] md:text-[20px] font-extrabold tabular-nums text-[var(--r-green)]">{x.from}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      );
+    case "winner": {
+      // A winner as a picture beside its essentials (number, category, name, price, the first paragraph), alternating sides.
+      const pic = (
+        <figure className="order-first md:order-none md:w-[54%] md:shrink-0">
+          <img src={b.image} alt={b.alt || ""} loading="lazy" className="w-full aspect-[4/5] object-cover bg-[var(--r-cream-2)]" />
+          {b.caption && <figcaption className="mt-2 text-[11px] text-[var(--r-ink-soft)]">{inline(b.caption)}</figcaption>}
+        </figure>
+      );
+      const text = (
+        <div className="flex flex-col gap-4">
+          <span className="r-eyebrow text-[var(--r-ink-soft)]">{b.n} · {b.category}</span>
+          <h2 id={slug(b.h2)} className="scroll-mt-28 r-title text-[24px] md:text-[28px] leading-[1.15] text-[var(--r-green)]">{b.h2}</h2>
+          <span className="text-[14px] text-[var(--r-ink-soft)]">
+            from <span className="text-[22px] font-extrabold tabular-nums text-[var(--r-green)]">{b.from}</span> per person
+          </span>
+          {b.text && <p className="r-body text-[16px] leading-[1.8]">{inline(b.text)}</p>}
+        </div>
+      );
+      return (
+        <section className="mt-24 md:mt-32 mb-6 pt-10 border-t border-[rgba(30,57,43,0.2)] flex flex-col gap-8 md:flex-row md:items-center md:gap-12">
+          {b.flip ? <>{text}{pic}</> : <>{pic}{text}</>}
+        </section>
+      );
+    }
+    case "next":
+      return (
+        <p className={`${col} mt-10`}>
+          <a href={`#${slug(b.label)}`} className="r-link text-[var(--r-green)] text-[14px]">Next: {b.label} →</a>
+        </p>
       );
     case "table":
       return (
@@ -180,10 +229,19 @@ const Block = ({ b }) => {
         ) : (
           <a href="/trip-builder" className="r-link text-[var(--r-green)] text-[14px] font-semibold">Ask us</a>
         );
+      const Wrap = b.collapsed ? "details" : "figure";
       return (
-        <figure className={`${col} my-10`}>
-          {b.caption && <figcaption className="r-eyebrow text-[var(--r-ink-soft)] mb-3">{b.caption}</figcaption>}
-          <div className="hidden md:block bg-white border border-[#ddd8c8]">
+        // collapsed: the price breakdown folds under "See the prices" (still in the page's HTML for search engines).
+        <Wrap className={`${col} my-10 ${b.collapsed ? "group border-y border-[rgba(30,57,43,0.2)] py-4" : ""}`}>
+          {b.collapsed ? (
+            <summary className="r-hit cursor-pointer list-none flex justify-between items-center gap-4">
+              <span className="r-eyebrow text-[var(--r-green)]">See the prices · {b.caption}</span>
+              <span aria-hidden="true" className="text-[var(--r-green)] group-open:rotate-45 transition-transform">+</span>
+            </summary>
+          ) : (
+            b.caption && <figcaption className="r-eyebrow text-[var(--r-ink-soft)] mb-3">{b.caption}</figcaption>
+          )}
+          <div className={`hidden md:block bg-white border border-[#ddd8c8] ${b.collapsed ? "mt-4" : ""}`}>
             <table className="w-full border-collapse text-[14px]">
               <thead>
                 <tr className="bg-[var(--r-cream-2)]">
@@ -209,7 +267,7 @@ const Block = ({ b }) => {
               </tbody>
             </table>
           </div>
-          <div className="md:hidden flex flex-col gap-4">
+          <div className={`md:hidden flex flex-col gap-4 ${b.collapsed ? "mt-4" : ""}`}>
             {b.rows.map((x) => (
               <div key={x.stay} className="bg-white border-[8px] border-[#e8e4d6] p-5">
                 <div className="flex items-start justify-between gap-3">
@@ -227,7 +285,7 @@ const Block = ({ b }) => {
               </div>
             ))}
           </div>
-        </figure>
+        </Wrap>
       );
     }
     case "voices":
@@ -356,7 +414,7 @@ export const RArticle = () => {
       // The questions the article answers, as production marks them up (lost in the redesign, back 2026-11-05).
       ...(a.body.some((b) => b.type === "faq") ? [faqSchema(a.body.filter((b) => b.type === "faq").map(({ q, a: ans }) => ({ q, a: ans })))] : [])] : [],
   });
-  const toc = useMemo(() => (a ? a.body.filter((b) => b.type === "h2").map((b) => ({ id: slug(b.text), text: b.text })) : []), [a]);
+  const toc = useMemo(() => (a ? a.body.filter((b) => b.type === "h2" || b.type === "winner").map((b) => ({ id: slug(b.h2 || b.text), text: b.h2 || b.text })) : []), [a]);
   if (!a) return null;
   const related = getRelatedArticles(a.relatedArticles);
 
