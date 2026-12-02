@@ -40,7 +40,7 @@ const links = (text) =>
       })
     : text;
 
-const Block = ({ b }) => {
+const Block = ({ b, air }) => {
   switch (b.type) {
     case "lead":
       // With a label, the lead is the article's short answer, set apart in a box at the top.
@@ -53,16 +53,16 @@ const Block = ({ b }) => {
         <p className={`${col} r-body text-[19px] md:text-[21px] leading-[1.6] text-[var(--r-green)] mb-10`}>{inline(b.text)}</p>
       );
     case "p":
-      return <p className={`${col} r-body text-[16px] leading-[1.8] mb-6`}>{inline(b.text)}</p>;
+      return <p className={`${col} r-body text-[16px] leading-[1.8] ${air ? "mb-7" : "mb-6"}`}>{inline(b.text)}</p>;
     case "h2":
-      return <h2 id={slug(b.text)} className={`${col} scroll-mt-28 r-title text-[22px] md:text-[26px] text-[var(--r-green)] mt-16 mb-6`}>{b.text}</h2>;
+      return <h2 id={slug(b.text)} className={`${col} scroll-mt-28 r-title text-[22px] md:text-[26px] text-[var(--r-green)] ${air ? "mt-28 md:mt-[140px] mb-8" : "mt-16 mb-6"}`}>{b.text}</h2>;
     case "h3":
-      return <h3 className={`${col} r-title text-[17px] text-[var(--r-green)] mt-10 mb-4`}>{b.text}</h3>;
+      return <h3 className={`${col} r-title text-[17px] text-[var(--r-green)] ${air ? "mt-14 mb-5" : "mt-10 mb-4"}`}>{b.text}</h3>;
     case "divider":
       return <hr className="max-w-[120px] mx-auto my-16 border-[rgba(30,57,43,0.25)]" />;
     case "image":
       return (
-        <figure className="my-12">
+        <figure className={air ? "my-20 md:my-28" : "my-12"}>
           {b.src ? (
             <img src={b.src} alt={b.alt || ""} loading="lazy" className="w-full object-cover" />
           ) : (
@@ -116,7 +116,7 @@ const Block = ({ b }) => {
     case "statement":
       // The short answer as an open statement (no box): large, centred, with air around it.
       return (
-        <div className="max-w-[680px] mx-auto text-center mb-20 md:mb-24">
+        <div className="max-w-[680px] mx-auto text-center mt-6 md:mt-10 mb-24 md:mb-[140px]">
           <span className="r-eyebrow text-[var(--r-ink-soft)] block mb-6">{b.label}</span>
           <p className="r-body text-[20px] md:text-[24px] leading-[1.55] text-[var(--r-green)]">{inline(b.text)}</p>
         </div>
@@ -124,10 +124,10 @@ const Block = ({ b }) => {
     case "picks":
       // The winners as a numbered list; each line jumps to its section.
       return (
-        <ol aria-label={b.label} className={`${col} my-10 border-t border-[rgba(30,57,43,0.2)]`}>
+        <ol aria-label={b.label} className={`${col} mt-10 mb-6 border-t border-[rgba(30,57,43,0.2)]`}>
           {b.items.map((x) => (
             <li key={x.title} className="border-b border-[rgba(30,57,43,0.2)]">
-              <a href={`#${slug(x.section)}`} className="group grid grid-cols-[44px_minmax(0,1fr)_auto] md:grid-cols-[56px_minmax(0,1fr)_auto] items-baseline gap-x-3 py-5 md:py-6">
+              <a href={`#${slug(x.section)}`} className="group grid grid-cols-[44px_minmax(0,1fr)_auto] md:grid-cols-[56px_minmax(0,1fr)_auto] items-baseline gap-x-3 py-6 md:py-8">
                 <span className="r-eyebrow text-[var(--r-ink-soft)]">{x.n}</span>
                 <span className="min-w-0">
                   <span className="block r-eyebrow text-[var(--r-ink-soft)] mb-1.5">{x.category}</span>
@@ -152,7 +152,7 @@ const Block = ({ b }) => {
         </figure>
       );
       const text = (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-5">
           <span className="r-eyebrow text-[var(--r-ink-soft)]">{b.n} · {b.category}</span>
           <h2 id={slug(b.h2)} className="scroll-mt-28 r-title text-[24px] md:text-[28px] leading-[1.15] text-[var(--r-green)]">{b.h2}</h2>
           <span className="text-[14px] text-[var(--r-ink-soft)]">
@@ -162,14 +162,14 @@ const Block = ({ b }) => {
         </div>
       );
       return (
-        <section className="mt-24 md:mt-32 mb-6 pt-10 border-t border-[rgba(30,57,43,0.2)] flex flex-col gap-8 md:flex-row md:items-center md:gap-12">
+        <section className="mt-28 md:mt-[150px] mb-10 md:mb-14 pt-14 md:pt-20 border-t border-[rgba(30,57,43,0.2)] flex flex-col gap-10 md:flex-row md:items-center md:gap-16">
           {b.flip ? <>{text}{pic}</> : <>{pic}{text}</>}
         </section>
       );
     }
     case "next":
       return (
-        <p className={`${col} mt-10`}>
+        <p className={`${col} mt-14 md:mt-16`}>
           <a href={`#${slug(b.label)}`} className="r-link text-[var(--r-green)] text-[14px]">Next: {b.label} →</a>
         </p>
       );
@@ -232,7 +232,7 @@ const Block = ({ b }) => {
       const Wrap = b.collapsed ? "details" : "figure";
       return (
         // collapsed: the price breakdown folds under "See the prices" (still in the page's HTML for search engines).
-        <Wrap className={`${col} my-10 ${b.collapsed ? "group border-y border-[rgba(30,57,43,0.2)] py-4" : ""}`}>
+        <Wrap className={`${col} ${b.collapsed ? "my-14 md:my-16 group border-y border-[rgba(30,57,43,0.2)] py-5" : "my-10"}`}>
           {b.collapsed ? (
             <summary className="r-hit cursor-pointer list-none flex justify-between items-center gap-4">
               <span className="r-eyebrow text-[var(--r-green)]">See the prices · {b.caption}</span>
@@ -291,7 +291,7 @@ const Block = ({ b }) => {
     case "voices":
       // "The agent" and "The player" in their own words, set like the destination guides' voices (GuideVoices.jsx).
       return (
-        <div className={`${col} my-12 grid gap-8 ${b.items.length > 1 ? "md:grid-cols-2" : ""}`}>
+        <div className={`${col} my-16 md:my-20 grid gap-10 md:gap-12 ${b.items.length > 1 ? "md:grid-cols-2" : ""}`}>
           {b.items.map((v, i) => (
             <figure key={i} className="flex flex-col gap-4 border-t border-[rgba(30,57,43,0.2)] pt-6">
               <figcaption className="r-eyebrow text-[var(--r-ink-soft)]">{v.who === "player" ? "The player · José Islas" : "The agent · Pablo De La Mora"}</figcaption>
@@ -451,7 +451,7 @@ export const RArticle = () => {
               {toc.map((i) => <li key={i.id}><a href={`#${i.id}`} className="text-[14px] text-[var(--r-green)]">{i.text}</a></li>)}
             </ol>
           </details>
-          <article className="min-w-0">{a.body.map((b, i) => <Block key={i} b={b} />)}</article>
+          <article className="min-w-0">{a.body.map((b, i) => <Block key={i} b={b} air={a.layout === "longread"} />)}</article>
           <aside className="hidden lg:block">
             <div className="sticky top-[110px]"><Jumper items={toc} /></div>
           </aside>
