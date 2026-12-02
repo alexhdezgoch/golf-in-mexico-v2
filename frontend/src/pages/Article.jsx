@@ -92,21 +92,7 @@ const InlineCTA = ({ destinationLabel, testId }) => (
 /* ----------------------------- BODY RENDERER ----------------------------- */
 
 // Inline markdown links: "[text](/path)" → <Link>. Internal paths only.
-// "[VERIFICAR …]" notes render highlighted so drafts show what still needs confirming; a published article has none.
 const renderInline = (text) => {
-  if (text && text.includes("[VERIFICAR")) {
-    return text.split(/(\[VERIFICAR[^\]]*\])/g).map((part, i) =>
-      part.startsWith("[VERIFICAR") ? (
-        <mark key={`v${i}`} className="bg-[#fff1a8] text-ink px-1 rounded-sm font-mono text-[0.78em] tracking-normal">{part}</mark>
-      ) : (
-        <span key={`t${i}`}>{renderLinks(part)}</span>
-      ),
-    );
-  }
-  return renderLinks(text);
-};
-
-const renderLinks = (text) => {
   if (!text || !text.includes("](")) return text;
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
   return parts.map((part, i) => {
@@ -134,8 +120,7 @@ const Body = ({ blocks, destinationLabel }) => {
           const node = (
             <h2
               key={i}
-              id={block.id}
-              className="mt-10 md:mt-14 mb-4 scroll-mt-28 font-display font-normal text-ink text-[22px] md:text-[26px] leading-tight tracking-tight"
+              className="mt-10 md:mt-14 mb-4 font-display font-normal text-ink text-[22px] md:text-[26px] leading-tight tracking-tight"
             >
               {block.text}
             </h2>
@@ -252,71 +237,6 @@ const Body = ({ blocks, destinationLabel }) => {
             </div>
           );
         }
-        if (block.type === "packages") {
-          // A comparison of stay and play packages: a table from md up, one card per package on phones. The total per person is the number readers scan for.
-          const total = (row, big) =>
-            row.total ? (
-              <span className={`font-display text-ink tabular-nums ${big ? "text-[28px] leading-none" : "text-xl"}`}>
-                <span className="font-mono text-[9px] uppercase tracking-wide-editorial text-ink/55 mr-1.5 align-middle">from</span>
-                {row.total}
-              </span>
-            ) : (
-              <Link to="/trip-builder" className="font-mono text-[10px] uppercase tracking-wide-editorial text-ink underline decoration-gold/60 underline-offset-4">Ask us →</Link>
-            );
-          return (
-            <figure key={i} data-testid={`article-packages-${i}`} className="my-10 md:my-12 max-w-[680px]">
-              {block.caption && (
-                <figcaption className="mb-3 font-mono text-[10px] uppercase tracking-[0.14em] text-ink/55">{block.caption}</figcaption>
-              )}
-              <div className="hidden md:block border border-ink/15 rounded-sm overflow-hidden">
-                <table className="w-full border-collapse text-sm">
-                  <thead className="bg-ink/5">
-                    <tr>
-                      {["Where you stay", "Courses", "Stay", "Golf", "Total per person"].map((c, j) => (
-                        <th key={c} scope="col" className={`px-4 py-3 font-mono font-normal text-[10px] uppercase tracking-wide-editorial text-ink/60 whitespace-nowrap ${j >= 2 ? "text-right" : "text-left"}`}>{c}</th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {block.rows.map((row, r) => (
-                      <tr key={r} className="border-t border-ink/10 align-top">
-                        <td className="px-4 py-4 min-w-[11rem]">
-                          <p className="font-display text-ink text-base leading-snug">{row.stay}</p>
-                          {row.detail && <p className="mt-0.5 font-body font-light text-ink/60 text-xs">{row.detail}</p>}
-                          {row.tag && <span className="mt-2 inline-flex px-2 py-0.5 rounded-full bg-gold text-ink font-mono text-[9px] uppercase tracking-wide-editorial">{row.tag}</span>}
-                        </td>
-                        <td className="px-4 py-4 font-body font-light text-ink/75 leading-[1.55]">{row.courses}</td>
-                        <td className="px-4 py-4 text-right tabular-nums text-ink/75 whitespace-nowrap">{row.stayPrice}</td>
-                        <td className="px-4 py-4 text-right tabular-nums text-ink/75">{row.golf}</td>
-                        <td className="px-4 py-4 text-right whitespace-nowrap bg-gold/10">{total(row)}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <div className="md:hidden space-y-3">
-                {block.rows.map((row, r) => (
-                  <div key={r} className="rounded-2xl border border-ink/15 bg-cream border-t-2 border-t-gold p-5">
-                    <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <p className="font-display text-ink text-lg leading-snug">{row.stay}</p>
-                        {row.detail && <p className="mt-0.5 font-body font-light text-ink/60 text-sm">{row.detail}</p>}
-                      </div>
-                      {row.tag && <span className="shrink-0 inline-flex px-2 py-0.5 rounded-full bg-gold text-ink font-mono text-[9px] uppercase tracking-wide-editorial">{row.tag}</span>}
-                    </div>
-                    <p className="mt-3 font-body font-light text-ink/75 text-sm leading-[1.55]">{row.courses}</p>
-                    <div className="mt-4 pt-4 border-t border-ink/10 flex items-end justify-between gap-3">
-                      <p className="font-mono text-[10px] uppercase tracking-wide-editorial text-ink/55 leading-[1.7]">
-                        Stay {row.stayPrice}<br />Golf {row.golf}
-                      </p>
-                      <div className="text-right">{total(row, true)}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </figure>
-          );
-        }
         if (block.type === "table") {
           const align = (j) => (block.align?.[j] === "right" ? "text-right" : "text-left");
           return (
@@ -394,9 +314,6 @@ const Body = ({ blocks, destinationLabel }) => {
         if (block.type === "lead") {
           return (
             <div key={i} data-testid="article-lead" className="my-8 md:my-10 p-6 md:p-7 border-l-2 border-gold bg-ink/5 max-w-[680px]">
-              {block.label && (
-                <span className="block mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-gold not-italic">{block.label}</span>
-              )}
               <p className="font-display italic font-light text-ink text-lg md:text-xl leading-[1.55]">
                 {renderInline(block.text)}
               </p>
@@ -410,7 +327,7 @@ const Body = ({ blocks, destinationLabel }) => {
                 {block.q}
               </h3>
               <p className="font-body font-light text-ink/80 text-base md:text-lg leading-[1.75]">
-                {renderInline(block.a)}
+                {block.a}
               </p>
             </div>
           );
@@ -863,71 +780,10 @@ const RecommendedReads = () => {
   );
 };
 
-/* ─────────────────── LONG READ: progress bar + section index ─────────────────── */
-// Only for articles marked longRead: a thin bar for how far the reader is, and a sticky index of the H2 sections on wide screens.
-const ReadingProgress = ({ targetRef }) => {
-  const [p, setP] = useState(0);
-  useEffect(() => {
-    const onScroll = () => {
-      const el = targetRef.current;
-      if (!el) return;
-      const r = el.getBoundingClientRect();
-      const total = r.height - window.innerHeight;
-      setP(total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-    };
-  }, [targetRef]);
-  return (
-    <div aria-hidden className="fixed top-0 inset-x-0 z-[60] h-[3px] bg-transparent pointer-events-none">
-      <div className="h-full bg-gold origin-left" style={{ transform: `scaleX(${p})` }} />
-    </div>
-  );
-};
-
-const SectionIndex = ({ sections }) => {
-  const [active, setActive] = useState(sections[0]?.id);
-  useEffect(() => {
-    const els = sections.map((s) => document.getElementById(s.id)).filter(Boolean);
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
-      { rootMargin: "-20% 0px -70% 0px" },
-    );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sections.map((s) => s.id).join("|")]);
-  return (
-    <aside className="hidden xl:block absolute top-0 bottom-0 left-[calc(50%-340px-280px)] w-[220px]">
-      <nav aria-label="In this article" className="sticky top-32">
-        <p className="mb-4 font-mono text-[10px] uppercase tracking-[0.18em] text-ink/50">In this article</p>
-        <ol className="space-y-3 border-l border-ink/15">
-          {sections.map((s) => (
-            <li key={s.id}>
-              <a
-                href={`#${s.id}`}
-                className={`block -ml-px pl-4 border-l-2 font-body text-sm leading-snug transition-colors ${active === s.id ? "border-gold text-ink" : "border-transparent text-ink/55 hover:text-ink"}`}
-              >
-                {s.text}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
-    </aside>
-  );
-};
-
 /* ───────────────────────────── ARTICLE ───────────────────────────── */
 const Article = () => {
   const { slug } = useParams();
   const article = getArticleBySlug(slug);
-  const bodyRef = useRef(null);
 
   // Hash-driven smooth scroll-to-top on slug change
   useEffect(() => {
@@ -1014,7 +870,7 @@ const Article = () => {
             <li aria-hidden>›</li>
             <li><Link to="/journal" className="hover:text-[var(--c-gold)] transition-colors">Journal</Link></li>
             <li aria-hidden>›</li>
-            <li className="text-[var(--c-gold)] truncate max-w-[260px] md:max-w-none">{article.categoryLabel || article.destinationLabel}</li>
+            <li className="text-[var(--c-gold)] truncate max-w-[260px] md:max-w-none">{article.destinationLabel}</li>
           </ol>
         </nav>
 
@@ -1040,7 +896,7 @@ const Article = () => {
             </motion.p>
           )}
           <p className="mt-8 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--c-gold)]">
-            {article.readTimeMinutes} min read · {article.pricesChecked ? `Prices checked ${article.pricesChecked}` : `Updated ${article.updated}`}
+            {article.readTimeMinutes} min read · Updated {article.updated}
           </p>
 
           {article.author && (
@@ -1080,13 +936,7 @@ const Article = () => {
       </header>
 
       {/* Body */}
-      <section ref={bodyRef} data-testid="article-body" className="relative bg-cream py-12 md:py-16">
-        {article.longRead && (
-          <>
-            <ReadingProgress targetRef={bodyRef} />
-            <SectionIndex sections={article.body.filter((b) => b.type === "h2" && b.id)} />
-          </>
-        )}
+      <section data-testid="article-body" className="bg-cream py-12 md:py-16">
         <Body blocks={article.body} destinationLabel={article.destinationLabel} />
       </section>
 
