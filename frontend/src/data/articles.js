@@ -1,4 +1,5 @@
 // Editorial article dataset for /journal (no integrations).
+import { LOS_CABOS_2027 } from "./articleLosCabos2027";
 // Ordering: destination filter > type priority > searchVolume desc.
 // Type priority: property > courses > packages > comparison > planning.
 
@@ -19,6 +20,9 @@ export const TYPES = [
 
 // articleType: courses | packages | planning | property | comparison
 export const ARTICLES = [
+  // Los Cabos 2027 packages (preview): data in articleLosCabos2027.js.
+  LOS_CABOS_2027,
+
   // ------- FEATURED · BACHELOR TRIP (FIRST-PERSON ESSAY) -------
   {
     slug: "the-bachelor-trip-cabo",
@@ -314,5 +318,6 @@ export const filterArticles = (articles, destination, type) => {
   return pool;
 };
 
-export const getArticleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug);
+// An article can keep answering at an earlier URL (aliases) while its slug is decided.
+export const getArticleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug) || ARTICLES.find((a) => a.aliases?.includes(slug));
 export const getRelatedArticles = (slugs = []) => slugs.map(getArticleBySlug).filter(Boolean);
