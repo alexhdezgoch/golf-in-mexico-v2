@@ -19,6 +19,114 @@ export const TYPES = [
 
 // articleType: courses | packages | planning | property | comparison
 export const ARTICLES = [
+  // ------- PACKAGES · STAY AND PLAY LOS CABOS 2027 (PREVIEW, NOT PUBLISHED) -------
+  // Source text: CLAUDE CODE/blog/journal-stay-and-play-los-cabos.html (2026-12-02). [VERIFICAR] items stay visible until Pablo confirms them.
+  {
+    slug: "best-stay-and-play-golf-packages-los-cabos",
+    title: "The Best Stay and Play Golf Packages in Los Cabos for 2027",
+    h1: "The Best Stay and Play Golf Packages in Los Cabos for 2027",
+    subtitle: "Nine packages for 5 nights and 3 rounds, from a shared villa in Cocobay to the resorts that open Quivira, Chileno Bay and Twin Dolphin.",
+    metaTitle: "Los Cabos Stay and Play Golf Packages: 2027 Prices",
+    metaDescription: "Los Cabos stay and play golf packages for 5 nights and 3 rounds, from $1,331 per person. Villas, all-inclusives and hotels that open private courses.",
+    excerpt: "Nine packages for 5 nights and 3 rounds, from a shared villa in Cocobay to the resorts that open Quivira, Chileno Bay and Twin Dolphin.",
+    heroImage: "/images/los-cabos/hero-oceanfront-green.webp",
+    author: {
+      name: "Pablo De La Mora",
+      role: "Founder · GOLF° IN MEXICO°",
+      photo: "/founders/pablo/01.jpg",
+    },
+    destination: "los-cabos",
+    destinationLabel: "Los Cabos",
+    categoryLabel: "Destinations",
+    articleType: "packages",
+    isGIMProperty: false,
+    searchVolume: 0,
+    readTimeMinutes: 4,
+    pricesChecked: "December 2, 2026",
+    updated: "December 2026",
+    datePublished: "2026-12-02",
+    dateModified: "2026-12-02",
+    longRead: true,
+    body: [
+      { type: "lead", label: "The quick answer", text: "The best-value stay and play package in Los Cabos is a beach villa in Cocobay shared by 8 golfers, with rounds at Club Campestre San José, Cabo Real and Puerto Los Cabos: from $1,331 per person for 5 nights and 3 rounds. If you want a course that only hotel guests can play, Pueblo Bonito Rosé with Quivira starts at $2,216 per person, and Montage Los Cabos with Twin Dolphin at $5,740." },
+      { type: "p", text: "All prices below are \"from\" prices in USD per person, checked on December 2, 2026 for February 20 to 25, 2027. Hotel prices assume two people sharing a room, and villa prices assume 8 guests splitting the villa. Each package has 5 nights and 3 rounds of golf at high-season green fees. Flights, airport transfers and tips are not included." },
+
+      { type: "h2", text: "Best value: villas and an all-inclusive", id: "best-value" },
+      { type: "p", text: "These three packages use public courses, so any group can book the same rounds." },
+      {
+        type: "packages",
+        caption: "Best value · 5 nights, 3 rounds, per person",
+        rows: [
+          { stay: "Villa Pentgarden, Cocobay", detail: "5 bedrooms, near the beach", courses: "Club Campestre San José, Cabo Real, Puerto Los Cabos", stayPrice: "$416", golf: "$915", total: "$1,331", tag: "Best value" },
+          { stay: "Villa Casa Torote, Cocobay", detail: "4 bedrooms", courses: "Club Campestre San José, Cabo Real, Puerto Los Cabos", stayPrice: "$533", golf: "$915", total: "$1,448" },
+          { stay: "Marquis Los Cabos", detail: "All-inclusive, adults only", courses: "Club Campestre San José, Cabo Real, Puerto Los Cabos", stayPrice: "$1,946", golf: "$915", total: "$2,861" },
+        ],
+      },
+      { type: "p", text: "The two Cocobay villas are the cheapest way to put 8 golfers under one roof. The price covers the villa with cleaning and taxes, but meals, a chef, a driver and golf bookings are extra. The Pentgarden rate for these dates is non-refundable. Marquis costs more because meals and drinks are included." },
+
+      { type: "h2", text: "Hotels that open a private course", id: "private-courses" },
+      { type: "p", text: "Several Los Cabos courses take only guests of the resort that owns them, so the hotel you pick decides where you can play." },
+      {
+        type: "packages",
+        caption: "Hotels with a private course · 5 nights, 3 rounds, per person",
+        rows: [
+          { stay: "Pueblo Bonito Rosé", detail: "All-inclusive", courses: "Quivira, Solmar, Cabo Real", stayPrice: "$1,091", golf: "$1,125", total: "$2,216" },
+          { stay: "Nobu Hotel Los Cabos", courses: "Diamante Dunes, El Cardonal, Solmar", stayPrice: "$1,499", golf: "$1,400", total: "$2,899" },
+          { stay: "Chileno Bay Resort", courses: "Chileno Bay, Cabo Real, Cabo del Sol", stayPrice: "$3,334", golf: "$1,163", total: "$4,497" },
+          { stay: "Montage Los Cabos", courses: "Twin Dolphin, Cabo Real, Cabo del Sol", stayPrice: "$4,395", golf: "$1,345", total: "$5,740" },
+        ],
+      },
+      { type: "p", text: "Pueblo Bonito Rosé is the cheapest way to play [Quivira](/destinations/los-cabos/courses/quivira-golf-club), and it is all-inclusive, so meals are covered. Nobu sits inside Diamante, which gives the group both [Diamante Dunes](/destinations/los-cabos/courses/diamante-dunes-course) and [El Cardonal](/destinations/los-cabos/courses/diamante-el-cardonal). Chileno Bay Resort opens [Chileno Bay Golf Club](/destinations/los-cabos/courses/chileno-bay-golf-club), and Montage Los Cabos opens [Twin Dolphin](/destinations/los-cabos/courses/twin-dolphin-golf-club). [VERIFICAR: guest access to each course through its hotel for these dates.]" },
+
+      { type: "h2", text: "East Cape: Costa Palmas", id: "east-cape" },
+      { type: "p", text: "Costa Palmas is on the East Cape, north of San José del Cabo. These are the most expensive packages in this guide." },
+      {
+        type: "packages",
+        caption: "East Cape · 5 nights, 3 rounds, per person",
+        rows: [
+          { stay: "Amanvari", courses: "Costa Palmas (2 rounds), Puerto Los Cabos", stayPrice: "$9,209", golf: "$995", total: "$10,204" },
+          { stay: "Four Seasons Costa Palmas", courses: "Costa Palmas (2 rounds), Puerto Los Cabos", stayPrice: "No 5-night rate available", golf: "$995", total: null },
+        ],
+      },
+      { type: "p", text: "[VERIFICAR: that Amanvari guests can play Costa Palmas Golf Club. Our course guide only mentions Four Seasons.] Four Seasons Costa Palmas had no 5-night rate for these dates. Ask us and we'll check other dates." },
+
+      { type: "h2", text: "Green fees used in these packages", id: "green-fees" },
+      {
+        type: "table",
+        caption: "Green fee per round, high season",
+        columns: ["Course", "Green fee per round"],
+        align: ["left", "right"],
+        rows: [
+          ["[Twin Dolphin](/destinations/los-cabos/courses/twin-dolphin-golf-club)", "$700"],
+          ["[Chileno Bay](/destinations/los-cabos/courses/chileno-bay-golf-club)", "$518"],
+          ["[Diamante Dunes](/destinations/los-cabos/courses/diamante-dunes-course)", "$500"],
+          ["[El Cardonal](/destinations/los-cabos/courses/diamante-el-cardonal)", "$500"],
+          ["[Quivira](/destinations/los-cabos/courses/quivira-golf-club)", "$465"],
+          ["[Solmar Golf Links](/destinations/los-cabos/courses/solmar-golf-links)", "$400"],
+          ["[Puerto Los Cabos](/destinations/los-cabos/courses/puerto-los-cabos-golf-club)", "$395"],
+          ["[Cabo del Sol](/destinations/los-cabos/courses/cabo-del-sol-golf-course)", "$385 [VERIFICAR]"],
+          ["[Costa Palmas](/destinations/multi-city/courses/costa-palmas-golf-club)", "$300"],
+          ["[Cabo Real](/destinations/los-cabos/courses/cabo-real-golf-course)", "$260 [VERIFICAR]"],
+          ["[Club Campestre San José](/destinations/los-cabos/courses/club-campestre-san-jose)", "$260"],
+        ],
+        note: "Prices checked December 2, 2026.",
+      },
+
+      { type: "h2", text: "Which package fits your group", id: "which-package" },
+      { type: "p", text: "A group of 8 friends watching the budget should look at the Cocobay villas first: the group shares a house near the beach for about $885 less per person than the cheapest all-inclusive. Groups that want meals included have two all-inclusives to compare: Pueblo Bonito Rosé costs about $645 less per person than Marquis and adds a round at Quivira. If the trip is about playing Twin Dolphin, Chileno Bay or Diamante, book the hotel that owns the course and build the other rounds around it." },
+
+      { type: "cta", eyebrow: "Plan your Los Cabos trip", heading: "Get current prices for your dates.", text: "Tell us who is going and when, and we'll send a proposal with current prices for your dates.", href: "/trip-builder", label: "Start your trip" },
+
+      { type: "h2", text: "Stay and play in Los Cabos: quick answers", id: "faq" },
+      { type: "faq", q: "How much does a 5-night golf trip to Los Cabos cost?", a: "From $1,331 per person for 5 nights and 3 rounds in a shared villa, and from $2,216 at an all-inclusive that includes Quivira (prices checked December 2, 2026, for February 2027). Flights, transfers and tips are extra." },
+      { type: "faq", q: "Which Los Cabos courses need a hotel stay?", a: "Quivira is for Pueblo Bonito guests, Twin Dolphin for Montage Los Cabos guests, Chileno Bay for Chileno Bay Resort guests, and the Diamante courses for people staying inside Diamante, such as at Nobu. [VERIFICAR the rule for each course.]" },
+      { type: "faq", q: "Which Los Cabos courses can anyone book?", a: "Club Campestre San José, Cabo Real, Puerto Los Cabos, Solmar and Cabo del Sol take outside players. [VERIFICAR the list before publishing.]" },
+      { type: "faq", q: "Are meals included?", a: "Only at the all-inclusives: Pueblo Bonito Rosé and Marquis Los Cabos. The villas and the other hotels charge for meals separately." },
+    ],
+    faqItems: [],
+    relatedArticles: ["how-to-plan-a-golf-trip-to-mexico", "the-bachelor-trip-cabo"],
+  },
+
   // ------- FEATURED · BACHELOR TRIP (FIRST-PERSON ESSAY) -------
   {
     slug: "the-bachelor-trip-cabo",
