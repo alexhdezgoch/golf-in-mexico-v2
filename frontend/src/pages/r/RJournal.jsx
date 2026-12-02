@@ -14,8 +14,20 @@ const typeLabel = (a) => (TYPES.find((t) => t.slug === a.articleType || t.slug =
 
 const col = "max-w-[720px]";
 
-/* "[label](/path)" in the article text becomes a link (2026-11-23: the redesign printed the brackets as they were). */
+/* "[VERIFICAR …]" notes in a draft show highlighted, so whoever reviews it sees what still needs confirming; a published article has none. */
 const inline = (text) =>
+  typeof text === "string" && text.includes("[VERIFICAR")
+    ? text.split(/(\[VERIFICAR[^\]]*\])/g).map((part, i) =>
+        part.startsWith("[VERIFICAR") ? (
+          <mark key={i} className="bg-[#fff1a8] text-[var(--r-ink)] px-1 text-[0.8em] font-semibold">{part}</mark>
+        ) : (
+          <span key={i}>{links(part)}</span>
+        ),
+      )
+    : links(text);
+
+/* "[label](/path)" in the article text becomes a link (2026-11-23: the redesign printed the brackets as they were). */
+const links = (text) =>
   typeof text === "string" && text.includes("](")
     ? text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
         const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
@@ -28,7 +40,15 @@ const inline = (text) =>
 const Block = ({ b }) => {
   switch (b.type) {
     case "lead":
-      return <p className={`${col} r-body text-[19px] md:text-[21px] leading-[1.6] text-[var(--r-green)] mb-10`}>{inline(b.text)}</p>;
+      // With a label, the lead is the article's short answer, set apart in a box at the top.
+      return b.label ? (
+        <div className={`${col} bg-white border-l-4 border-[var(--r-green)] px-6 md:px-8 py-7 mb-10`}>
+          <span className="r-eyebrow text-[var(--r-ink-soft)] block mb-3">{b.label}</span>
+          <p className="r-body text-[18px] md:text-[20px] leading-[1.6] text-[var(--r-green)]">{inline(b.text)}</p>
+        </div>
+      ) : (
+        <p className={`${col} r-body text-[19px] md:text-[21px] leading-[1.6] text-[var(--r-green)] mb-10`}>{inline(b.text)}</p>
+      );
     case "p":
       return <p className={`${col} r-body text-[16px] leading-[1.8] mb-6`}>{inline(b.text)}</p>;
     case "h2":
@@ -85,6 +105,93 @@ const Block = ({ b }) => {
           ))}
         </div>
       );
+    case "table":
+      return (
+        <figure className={`${col} my-10`}>
+          {b.caption && <figcaption className="r-eyebrow text-[var(--r-ink-soft)] mb-3">{b.caption}</figcaption>}
+          <div className="overflow-x-auto bg-white border border-[#ddd8c8]">
+            <table className="w-full border-collapse text-[15px]">
+              <thead>
+                <tr className="bg-[var(--r-cream-2)]">
+                  {b.columns.map((c, j) => (
+                    <th key={c} scope="col" className={`px-5 py-3 r-eyebrow font-normal text-[var(--r-ink-soft)] ${b.align?.[j] === "right" ? "text-right" : "text-left"}`}>{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {b.rows.map((row, r) => (
+                  <tr key={r} className="border-t border-[#e8e4d6]">
+                    {row.map((cell, j) => (
+                      <td key={j} className={`px-5 py-3 tabular-nums ${j === 0 ? "font-semibold text-[var(--r-green)]" : ""} ${b.align?.[j] === "right" ? "text-right whitespace-nowrap" : ""}`}>{inline(cell)}</td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {b.note && <p className="mt-3 text-[12px] text-[var(--r-ink-soft)]">{b.note}</p>}
+        </figure>
+      );
+    case "packages": {
+      // Stay and play packages side by side: a table from md up, a card per package on phones. The total per person is what readers scan for.
+      const total = (x, big) =>
+        x.total ? (
+          <span className={`font-extrabold tabular-nums text-[var(--r-green)] ${big ? "text-[26px] leading-none" : "text-[18px]"}`}>
+            <span className="r-eyebrow font-normal text-[var(--r-ink-soft)] mr-1.5 align-middle">from</span>{x.total}
+          </span>
+        ) : (
+          <a href="/trip-builder" className="r-link text-[var(--r-green)] text-[14px] font-semibold">Ask us</a>
+        );
+      return (
+        <figure className={`${col} my-10`}>
+          {b.caption && <figcaption className="r-eyebrow text-[var(--r-ink-soft)] mb-3">{b.caption}</figcaption>}
+          <div className="hidden md:block bg-white border border-[#ddd8c8]">
+            <table className="w-full border-collapse text-[14px]">
+              <thead>
+                <tr className="bg-[var(--r-cream-2)]">
+                  {["Where you stay", "Courses", "Stay", "Golf", "Total per person"].map((c, j) => (
+                    <th key={c} scope="col" className={`px-4 py-3 r-eyebrow font-normal text-[var(--r-ink-soft)] whitespace-nowrap ${j >= 2 ? "text-right" : "text-left"}`}>{c}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {b.rows.map((x) => (
+                  <tr key={x.stay} className="border-t border-[#e8e4d6] align-top">
+                    <td className="px-4 py-4 min-w-[170px]">
+                      <span className="block font-semibold text-[15px] text-[var(--r-green)] leading-snug">{x.stay}</span>
+                      {x.detail && <span className="block text-[12px] text-[var(--r-ink-soft)] mt-0.5">{x.detail}</span>}
+                      {x.tag && <span className="inline-block mt-2 bg-[var(--r-green)] text-[var(--r-cream)] r-eyebrow px-2 py-0.5">{x.tag}</span>}
+                    </td>
+                    <td className="px-4 py-4 r-body text-[14px] leading-[1.55]">{x.courses}</td>
+                    <td className="px-4 py-4 text-right tabular-nums">{x.stayPrice}</td>
+                    <td className="px-4 py-4 text-right tabular-nums">{x.golf}</td>
+                    <td className="px-4 py-4 text-right whitespace-nowrap bg-[var(--r-cream-2)]">{total(x)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="md:hidden flex flex-col gap-4">
+            {b.rows.map((x) => (
+              <div key={x.stay} className="bg-white border-[8px] border-[#e8e4d6] p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span className="block r-title text-[16px] text-[var(--r-green)] leading-snug">{x.stay}</span>
+                    {x.detail && <span className="block text-[13px] text-[var(--r-ink-soft)] mt-0.5">{x.detail}</span>}
+                  </div>
+                  {x.tag && <span className="shrink-0 bg-[var(--r-green)] text-[var(--r-cream)] r-eyebrow px-2 py-0.5">{x.tag}</span>}
+                </div>
+                <p className="r-body text-[14px] mt-3">{x.courses}</p>
+                <div className="mt-4 pt-4 border-t border-[#e8e4d6] flex items-end justify-between gap-3">
+                  <span className="text-[12px] text-[var(--r-ink-soft)] leading-[1.7]">Stay {x.stayPrice}<br />Golf {x.golf}</span>
+                  <span className="text-right">{total(x, true)}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </figure>
+      );
+    }
     case "callout":
       return (
         <aside className={`${col} my-12`}>
@@ -105,7 +212,7 @@ const Block = ({ b }) => {
           <summary className="r-hit cursor-pointer list-none flex justify-between gap-6 border-b border-[rgba(30,57,43,0.2)] py-5 r-title text-[14px] text-[var(--r-green)]">
             {b.q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
           </summary>
-          <p className="r-body text-[15px] py-4">{b.a}</p>
+          <p className="r-body text-[15px] py-4">{inline(b.a)}</p>
         </details>
       );
     case "cta":
@@ -124,6 +231,29 @@ const Block = ({ b }) => {
   }
 };
 
+
+/* How far into a long article the reader is: a thin bar along the top (articles marked longRead). */
+const ReadingProgress = () => {
+  const [p, setP] = useState(0);
+  useEffect(() => {
+    const on = () => {
+      const el = document.querySelector("[data-article-body]");
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      const span = r.height - window.innerHeight;
+      setP(span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 0);
+    };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    window.addEventListener("resize", on);
+    return () => { window.removeEventListener("scroll", on); window.removeEventListener("resize", on); };
+  }, []);
+  return (
+    <div aria-hidden="true" className="fixed top-0 inset-x-0 z-[70] h-[3px] pointer-events-none">
+      <div className="h-full bg-[var(--r-green)] origin-left" style={{ transform: `scaleX(${p})` }} />
+    </div>
+  );
+};
 
 /* The jump list: every section of the article, the one being read marked. */
 export const Jumper = ({ items, label = "In this article" }) => {
@@ -168,17 +298,18 @@ export const RArticle = () => {
 
   return (
     <main data-testid="page-article" className="bg-[var(--r-cream)] text-[var(--r-ink)]">
+      {a.longRead && <ReadingProgress />}
       {/* Title, subtitle and author on the green band */}
       <header className="bg-[var(--r-green)] text-[var(--r-cream)] px-6 pt-[150px] md:pt-[190px] pb-[90px] md:pb-[120px]">
         <div className="max-w-[860px] mx-auto flex flex-col items-center text-center gap-6">
-          <a href="/journal" className="r-eyebrow opacity-80 hover:opacity-100">Journal · {typeLabel(a)}{a.destinationLabel && a.destinationLabel !== typeLabel(a) ? ` · ${a.destinationLabel}` : ""}</a>
+          <a href="/journal" className="r-eyebrow opacity-80 hover:opacity-100">Journal · {a.categoryLabel || typeLabel(a)}{a.destinationLabel && a.destinationLabel !== typeLabel(a) ? ` · ${a.destinationLabel}` : ""}</a>
           <h1 className="r-title text-[30px] md:text-[46px] leading-[1.08]">{a.h1 || a.title}</h1>
           <p className="r-body text-[16px] md:text-[18px] max-w-[640px] opacity-90">{a.subtitle}</p>
           <div className="flex items-center gap-4 mt-4">
             {a.author?.photo && <img src={a.author.photo} alt="" className="w-12 h-12 rounded-full object-cover ring-1 ring-[rgba(251,249,243,0.4)]" />}
             <div className="text-left">
               <div className="text-[14px] font-semibold">{a.author?.name}</div>
-              <div className="text-[12px] opacity-75">{a.author?.role} · Updated {a.updated} · {a.readTimeMinutes} min read</div>
+              <div className="text-[12px] opacity-75">{a.author?.role} · {a.pricesChecked ? `Prices checked ${a.pricesChecked}` : `Updated ${a.updated}`} · {a.readTimeMinutes} min read</div>
             </div>
           </div>
         </div>
@@ -190,7 +321,7 @@ export const RArticle = () => {
       </div>
 
       {/* Text beside the sticky jump list */}
-      <div className="px-5 md:px-10 pt-[70px] md:pt-[100px] pb-10">
+      <div data-article-body className="px-5 md:px-10 pt-[70px] md:pt-[100px] pb-10">
         <div className="max-w-[1120px] mx-auto lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-[80px]">
           <details className="lg:hidden mb-10 border-y border-[rgba(30,57,43,0.2)] py-4">
             <summary className="r-hit cursor-pointer list-none r-eyebrow text-[var(--r-green)] flex justify-between">Jump to a section <span aria-hidden="true">+</span></summary>
