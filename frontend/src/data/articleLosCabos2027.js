@@ -203,8 +203,18 @@ export const LOS_CABOS_2027 = {
       "from": "$2,216"
     },
     {
-      "type": "p",
-      "text": "Two other hotels came up when we talked it through. Marquis Los Cabos is adults-only and all-inclusive, and its packages include a round of golf. With rounds at Club Campestre San José, Cabo Real and Puerto Los Cabos, it starts at $2,861 per person. [VERIFICAR: qué ronda incluye Marquis y en qué campo; si está incluida, el costo de golf baja] Grand Fiesta Americana Los Cabos has no golf deal, but we like where it sits: next to Cabo del Sol, in the best stretch of the tourist corridor. From there we'd play Oleadas, Solmar, Cabo Real and Campestre. [VERIFICAR: tarifa de Grand Fiesta Americana para estas fechas]"
+      "type": "worth",
+      "label": "Worth mentioning",
+      "items": [
+        {
+          "title": "Marquis Los Cabos",
+          "text": "Adults-only and all-inclusive. Club Campestre San José, Cabo Real and Puerto Los Cabos, from $2,861 per person. [VERIFICAR: qué ronda incluye Marquis y en qué campo; si está incluida, el costo de golf baja]"
+        },
+        {
+          "title": "Grand Fiesta Americana Los Cabos",
+          "text": "Next to Cabo del Sol, in the best stretch of the corridor. Oleadas, Solmar, Cabo Real and Campestre. [VERIFICAR: tarifa de Grand Fiesta Americana para estas fechas]"
+        }
+      ]
     },
     {
       "type": "next",
@@ -226,12 +236,12 @@ export const LOS_CABOS_2027 = {
       "type": "voices",
       "items": [
         {
-          "who": "player",
-          "text": "El Cardonal and Dunes are two different days of golf. Dunes is big and exposed, with sand all around you and the wind off the Pacific. Cardonal is wider and lets you play it along the ground, the way Tiger likes to. Play Dunes in the morning, before the wind picks up. [PROPUESTA · Jose]"
+          "who": "agent",
+          "text": "This hotel covers it all: luxury, food, access and logistics you won't find anywhere else. You feel the destination without the chaos of downtown Cabo San Lucas. It's not the spot if you want to go out every night. It's the opposite: it's about making the most of where you are."
         },
         {
-          "who": "agent",
-          "text": "People ask me why not Chileno for this. You pay about twice as much for the room, then you drive around 40 minutes to play Cabo Real and Cabo del Sol, which in most golfers' eyes don't reach El Cardonal or Diamante. At Nobu you play Diamante, Cardonal, and Oleadas or Solmar ten minutes away, for a lot less."
+          "who": "player",
+          "text": "El Cardonal and Dunes are two different days of golf. Dunes is big and exposed, with sand all around you and the wind off the Pacific. Cardonal is wider and lets you play it along the ground, the way Tiger likes to. Play Dunes in the morning, before the wind picks up. [PROPUESTA · Jose]"
         }
       ]
     },
@@ -308,8 +318,14 @@ export const LOS_CABOS_2027 = {
       "text": "The villa price covers cleaning and taxes. Meals, the chef, a driver and golf bookings are extra, and the Pentgarden rate for these dates is non-refundable. Even so, it's about $885 less per person than the cheapest all-inclusive on this list."
     },
     {
-      "type": "p",
-      "text": "For a bachelor trip built around Diamante, we'd look at a rented home inside Diamante instead. Nobu rooms for eight get expensive fast, and a house inside the gates still gets you onto El Cardonal and Dunes. [VERIFICAR: renta de casas en Diamante con acceso a golf y precio]"
+      "type": "worth",
+      "label": "Worth mentioning",
+      "items": [
+        {
+          "title": "A rented home inside Diamante",
+          "text": "For a bachelor trip: cheaper than Nobu rooms for eight, and still El Cardonal and Dunes. [VERIFICAR: renta de casas en Diamante con acceso a golf y precio]"
+        }
+      ]
     },
     {
       "type": "next",
@@ -331,12 +347,12 @@ export const LOS_CABOS_2027 = {
       "type": "voices",
       "items": [
         {
-          "who": "player",
-          "text": "Chileno Bay is a Discovery Land club, and Discovery builds some of the best golf properties in the world. For a golfer, that's the reason to pay for this trip."
-        },
-        {
           "who": "agent",
           "text": "This is where Chileno belongs. It's worth it if Chileno is the point of the trip. Same with Montage and Twin Dolphin. You're paying for access you can't get any other way."
+        },
+        {
+          "who": "player",
+          "text": "Chileno Bay is a Discovery Land club, and Discovery builds some of the best golf properties in the world. For a golfer, that's the reason to pay for this trip."
         }
       ]
     },
@@ -363,25 +379,14 @@ export const LOS_CABOS_2027 = {
       "from": "$4,497"
     },
     {
-      "type": "p",
-      "text": "And Costa Palmas? Amanvari, on the East Cape, is the most striking hotel in the region, and the Robert Trent Jones Jr. course there looks spectacular. We still left it off the list."
-    },
-    {
-      "type": "voices",
+      "type": "worth",
+      "label": "Worth mentioning",
       "items": [
         {
-          "who": "agent",
-          "text": "It's a little too much for this list. It speaks to travelers more than to golfers, and the course doesn't yet have the name of Chileno Bay or Twin Dolphin."
-        },
-        {
-          "who": "player",
-          "text": "I haven't played it yet. I'm sure it's great."
+          "title": "Amanvari, Costa Palmas",
+          "text": "On the East Cape, with a Robert Trent Jones Jr. course. From $10,204 per person. [VERIFICAR: que Amanvari da acceso a Costa Palmas]"
         }
       ]
-    },
-    {
-      "type": "p",
-      "text": "Five nights with 3 rounds start at $10,204 per person. If that's your trip, call us. [VERIFICAR: que Amanvari da acceso a Costa Palmas]"
     },
     {
       "type": "next",
@@ -523,12 +528,12 @@ export const LOS_CABOS_2027 = {
       "type": "voices",
       "items": [
         {
-          "who": "player",
-          "text": "They compete at different scales, but for me there's better golf in Cabo than in Cancún."
-        },
-        {
           "who": "agent",
           "text": "They're two kinds of golf tourism. In Cancún, golf is an amenity of the resort. In Cabo, you go for the layout: who designed it, how it was built, how it sits on the land. El Cardonal is a Tiger Woods course, and there's only one of those in Latin America."
+        },
+        {
+          "who": "player",
+          "text": "They compete at different scales, but for me there's better golf in Cabo than in Cancún."
         }
       ]
     },
