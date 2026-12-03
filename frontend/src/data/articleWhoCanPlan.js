@@ -1,7 +1,7 @@
 // ------- PLANNING · WHO CAN PLAN A GOLF TRIP TO MEXICO (PREVIEW, NOT PUBLISHED) -------
 // Source text: CLAUDE CODE/blog/journal-articulo-1-who-can-plan.md ("Texto del artículo", FAQ and sources), 2026-12-03.
 // Simpler than Los Cabos (call of Dec 2): text, the options table, the 4 steps, two quotes, the checklist, FAQ, sources.
-// [VERIFICAR …] and [PROPUESTA …] notes stay highlighted until Pablo and José confirm them; photos from Pablo (2026-12-03).
+// Notes cleared and checklist set by Pablo (2026-12-03); photos from Pablo.
 
 export const WHO_CAN_PLAN = {
   "slug": "who-can-plan-a-golf-trip-to-mexico",
@@ -166,11 +166,11 @@ export const WHO_CAN_PLAN = {
     },
     {
       "type": "p",
-      "text": "Pablo has traveled for golf more than 20 times for work, recruiting players, going with them to PGA Tour events and on corporate trips, including the Masters and the Players Championship. On every one he had a budget to stretch, which taught him where to stay and when a rental beats a hotel. [VERIFICAR: número de viajes, Masters y Players]"
+      "text": "Pablo has traveled for golf more than 20 times for work, recruiting players, going with them to PGA Tour events and on corporate trips, including the Masters and the Players Championship. On every one he had a budget to stretch, which taught him where to stay and when a rental beats a hotel."
     },
     {
       "type": "p",
-      "text": "José's golf trips followed the tournament calendar, in junior, amateur and professional golf. [PROPUESTA · José] \"Some of the best golf trips I've had, especially as an amateur, were ones I would never have planned myself. That's what I want to give the groups we plan for.\""
+      "text": "José's golf trips followed the tournament calendar, in junior, amateur and professional golf. \"Some of the best golf trips I've had, especially as an amateur, were ones I would never have planned myself. That's what I want to give the groups we plan for.\""
     },
     {
       "type": "image",
@@ -198,8 +198,8 @@ export const WHO_CAN_PLAN = {
           "text": "PGA México, the association of Mexico's golf professionals, endorses us."
         },
         {
-          "title": "Payments that go to the supplier",
-          "text": "You pay the hotel, the villa and the course directly, so your money never sits with the planner."
+          "title": "The supplier they use to book hotels",
+          "text": "We book hotels through Fora, a travel advisor network with access to thousands of hotels, and villas through Casita. That gives your group a wider choice, often with perks you won't get booking direct, and you still pay the hotel or the villa, not us. We also have partnerships with Punta Mita and Moon Palace, among others."
         },
         {
           "title": "Public reviews",
@@ -207,11 +207,7 @@ export const WHO_CAN_PLAN = {
         },
         {
           "title": "The people who follow them",
-          "text": "Look at who follows us on [Instagram](https://www.instagram.com/golf.inmexico/): players such as Abraham Ancer and Álvaro Ortiz. [VERIFICAR: nombres; en el transcript se entiende \"Stepen Malvon, Abraham, Ángela Aora, Álvaro Ortiz\"]"
-        },
-        {
-          "title": "A company registered in Mexico",
-          "text": "Soluciones Deportivas BKT, S.A.S. de C.V."
+          "text": "Look at who follows us on [Instagram](https://www.instagram.com/golf.inmexico/)."
         }
       ]
     },
@@ -243,7 +239,7 @@ export const WHO_CAN_PLAN = {
     {
       "type": "faq",
       "q": "Is GOLF° IN MEXICO° a real company?",
-      "a": "Yes. Pablo De La Mora and José Islas run it, and PGA México endorses it. Clients pay hotels, villas and courses directly. [VERIFICAR: add the Trustpilot count]"
+      "a": "Yes. Pablo De La Mora and José Islas run it, and PGA México endorses it. Clients pay hotels, villas and courses directly."
     },
     {
       "type": "faq",
