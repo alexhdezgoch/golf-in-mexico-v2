@@ -14,8 +14,8 @@ export const LOS_CABOS_2027 = {
   "subtitle": "We're a travel planner and a professional golfer. We picked one winner for each kind of trip, and we'll tell you what we'd skip.",
   "excerpt": "We're a travel planner and a professional golfer. We picked one winner for each kind of trip, and we'll tell you what we'd skip.",
   "metaTitle": "Best Golf Packages in Los Cabos for 2027: Our Picks",
-  "metaDescription": "We're a travel planner and a pro golfer. Our picks for the best Los Cabos golf packages in 2027, by kind of trip. From $1,331 per person.",
-  "heroImage": "/media/courses/solmar-golf-links/01.jpg",
+  "metaDescription": "We're a travel planner and a pro golfer. Our picks for the best Los Cabos golf packages in 2027, by kind of trip. From $1,427 per person.",
+  "heroImage": "/images/los-cabos/hero-desert-aerial.webp",
   "author": {
     "name": "Pablo De La Mora",
     "role": "The agent"
@@ -23,11 +23,13 @@ export const LOS_CABOS_2027 = {
   "authors": [
     {
       "name": "Pablo De La Mora",
-      "role": "The agent"
+      "role": "The agent",
+      "photo": "/images/journal/los-cabos-2027/avatar-pablo.jpg"
     },
     {
       "name": "José Islas",
-      "role": "The player"
+      "role": "The player",
+      "photo": "/images/journal/los-cabos-2027/avatar-jose.jpg"
     }
   ],
   "destination": "los-cabos",
@@ -46,7 +48,8 @@ export const LOS_CABOS_2027 = {
     {
       "type": "statement",
       "label": "The quick answer",
-      "text": "The best golf package in Los Cabos depends on the trip: Pueblo Bonito Rosé for an all-inclusive with Quivira (from $2,216 per person), Nobu Hotel Los Cabos for stay and play at El Cardonal and Diamante Dunes (from $2,899), a Cocobay villa for a group of 8 (from $1,331), and Montage Los Cabos or Chileno Bay Resort for a high-end trip with a private course (from $4,497). Each price covers 5 nights and 3 rounds in February 2027, checked on December 2, 2026."
+      "text": "The best golf package in Los Cabos depends on the kind of trip, because a family trip, a couples trip and a bachelor trip need different things.",
+      "more": "Our picks: Pueblo Bonito Rosé for an all-inclusive with Quivira (from $2,019 per person), Nobu Hotel Los Cabos for couples and championship golf at El Cardonal and Diamante Dunes (from $2,808), a Cocobay villa for large groups that want everything taken care of (from $1,427), and Montage Los Cabos or Chileno Bay Resort for a curated high-end trip with a private course (from $3,842). Each price covers 4 nights and 3 rounds in February 2027, checked on December 2, 2026."
     },
     {
       "type": "h2",
@@ -57,40 +60,43 @@ export const LOS_CABOS_2027 = {
       "label": "Our picks at a glance",
       "items": [
         {
-          "category": "All-inclusive",
+          "category": "All-inclusive with Quivira",
           "title": "Pueblo Bonito Rosé",
           "courses": "Quivira, Solmar, Oleadas",
-          "from": "$2,216",
+          "from": "$2,019",
           "section": "Best all-inclusive: Pueblo Bonito Rosé",
-          "image": "/media/course-refs/quivira-golf-club/01.jpg",
-          "n": "01"
+          "image": "/images/journal/los-cabos-2027/pueblo-bonito-rose.jpg",
+          "n": "01",
+          "credit": "Pueblo Bonito Rosé"
         },
         {
-          "category": "Stay and play",
+          "category": "Couples and championship golf",
           "title": "Nobu Hotel Los Cabos",
           "courses": "El Cardonal, Diamante Dunes, Solmar",
-          "from": "$2,899",
+          "from": "$2,808",
           "section": "Best stay and play: Nobu Hotel Los Cabos",
-          "image": "/media/courses/diamante-el-cardonal/01.jpg",
-          "n": "02"
+          "image": "/images/journal/los-cabos-2027/nobu.jpg",
+          "n": "02",
+          "credit": "Nobu Hotel Los Cabos"
         },
         {
-          "category": "Group of 8",
+          "category": "Large groups, everything taken care of",
           "title": "Villa Pentgarden, Cocobay",
-          "courses": "Club Campestre San José, Cabo Real, Puerto Los Cabos",
-          "from": "$1,331",
+          "courses": "Solmar, Oleadas, Cabo del Sol",
+          "from": "$1,427",
           "section": "Best for a group of 8: a villa in Cocobay",
-          "image": "/media/stays/cocobay-villa/08.jpg",
+          "image": "/media/stays/cocobay-villa/01.jpg",
           "n": "03"
         },
         {
-          "category": "High end",
+          "category": "Curated high end",
           "title": "Montage Los Cabos / Chileno Bay Resort",
           "courses": "Twin Dolphin / Chileno Bay, plus Cabo Real and Cabo del Sol",
-          "from": "$4,497",
-          "section": "Best high end: Montage Los Cabos or Chileno Bay Resort",
-          "image": "/media/course-refs/chileno-bay-golf-club/01.jpg",
-          "n": "04"
+          "from": "$3,842",
+          "section": "Best high end: Montage or Chileno Bay",
+          "image": "/images/journal/los-cabos-2027/montage.jpg",
+          "n": "04",
+          "credit": "Montage Los Cabos"
         }
       ]
     },
@@ -111,28 +117,28 @@ export const LOS_CABOS_2027 = {
       ],
       "rows": [
         [
-          "All-inclusive",
+          "All-inclusive with Quivira",
           "Pueblo Bonito Rosé",
           "Quivira, Solmar, Oleadas",
-          "$2,216"
+          "$2,019"
         ],
         [
-          "Stay and play",
+          "Couples and championship golf",
           "Nobu Hotel Los Cabos",
           "El Cardonal, Diamante Dunes, Solmar",
-          "$2,899"
+          "$2,808"
         ],
         [
-          "Group of 8",
+          "Large groups, everything taken care of",
           "Villa Pentgarden, Cocobay",
-          "Club Campestre San José, Cabo Real, Puerto Los Cabos",
-          "$1,331"
+          "Solmar, Oleadas, Cabo del Sol",
+          "$1,427"
         ],
         [
-          "High end",
+          "Curated high end",
           "Montage Los Cabos / Chileno Bay Resort",
           "Twin Dolphin / Chileno Bay, plus Cabo Real and Cabo del Sol",
-          "$5,740 / $4,497"
+          "$4,903 / $3,842"
         ]
       ]
     },
@@ -153,7 +159,7 @@ export const LOS_CABOS_2027 = {
         },
         {
           "who": "player",
-          "text": "I've played golf in Mexico my whole life, professionally. I look at a package the way I look at a scorecard. [VERIFICAR: cómo quiere Jose que se describa su carrera]"
+          "text": "I've played golf in Mexico my whole life, professionally. There are courses here for every style of play."
         }
       ]
     },
@@ -166,41 +172,55 @@ export const LOS_CABOS_2027 = {
       "n": "01",
       "category": "All-inclusive",
       "h2": "Best all-inclusive: Pueblo Bonito Rosé",
-      "from": "$2,216",
-      "image": "/media/course-refs/quivira-golf-club/01.jpg",
-      "alt": "Quivira Golf Club, Los Cabos",
-      "caption": "Quivira Golf Club · Photo: [VERIFICAR: crédito]",
-      "text": "Quivira only takes guests of Pueblo Bonito's resorts, so if Quivira is on your list, the hotel is already decided. Rosé sits on Médano Beach in Cabo San Lucas, it's all-inclusive, and the package adds Solmar and Oleadas.",
-      "flip": false
+      "from": "$2,019",
+      "image": "/images/journal/los-cabos-2027/pueblo-bonito-rose.jpg",
+      "alt": "Pueblo Bonito Rosé on Médano Beach",
+      "caption": "Photo: Pueblo Bonito Rosé",
+      "text": "Plenty of places will sell you Quivira. The course only takes Pueblo Bonito guests, and Rosé is our pick: among the best-reviewed hotels in the group, far less than Pacifica, and on Médano Beach near downtown Cabo San Lucas. It's all-inclusive, and the package adds Solmar and Oleadas. [VERIFICAR: acceso a Quivira para huéspedes de Rosé en estas fechas]",
+      "flip": false,
+      "noEyebrow": true,
+      "gallery": [
+        {
+          "src": "/images/journal/los-cabos-2027/pueblo-bonito-rose.jpg",
+          "alt": "Pueblo Bonito Rosé on Médano Beach",
+          "caption": "Photo: Pueblo Bonito Rosé"
+        },
+        {
+          "src": "/images/journal/los-cabos-2027/quivira.webp",
+          "alt": "Quivira Golf Club on the Pacific cliffs",
+          "caption": "Photo: Quivira Golf Club"
+        }
+      ]
     },
     {
       "type": "voices",
       "items": [
         {
           "who": "agent",
-          "text": "I'll be honest: the rooms feel like classic Cabo tourism, the kind of hotel that was there before everything else. I'm not sure I love them. But there's no other way to play Quivira, and three rounds plus meals for around $2,200 a person is a very good trip."
+          "text": "The rooms feel like classic Cabo tourism. But there's no other way to play Quivira, and three rounds plus meals for around $2,000 is a very good trip."
         },
         {
           "who": "player",
-          "text": "Quivira is the round people will talk about at dinner. It's a Jack Nicklaus course that climbs onto the cliffs above the Pacific, and the holes on the rocks are the ones you came for. Bring a camera, and bring an extra ball for the wind. [PROPUESTA · Jose]"
+          "text": "Quivira is the round people talk about at dinner. Bring a camera, and an extra ball for the wind."
         }
       ]
     },
     {
       "type": "packages",
-      "caption": "5 nights, 3 rounds, per person",
+      "caption": "4 nights, 3 rounds, per person",
       "rows": [
         {
           "stay": "Pueblo Bonito Rosé",
           "detail": "All-inclusive",
           "courses": "Quivira, Solmar, Oleadas",
-          "stayPrice": "$1,091",
-          "golf": "$1,125",
-          "total": "$2,216"
+          "stayPrice": "$854",
+          "golf": "$1,165",
+          "total": "$2,019"
         }
       ],
       "collapsed": true,
-      "from": "$2,216"
+      "from": "$2,019",
+      "note": "Staying at Pacifica, inside Quivira, runs about $4,438 per person against $2,383 at Rosé, both on flexible rates. For a foursome, give everyone their own room at Rosé: from about $2,873 per person. [VERIFICAR: tarifa en ocupación sencilla; el all-inclusive cobra por persona y puede salir menos]"
     },
     {
       "type": "worth",
@@ -208,114 +228,133 @@ export const LOS_CABOS_2027 = {
       "items": [
         {
           "title": "Marquis Los Cabos",
-          "text": "Adults-only and all-inclusive. Club Campestre San José, Cabo Real and Puerto Los Cabos, from $2,861 per person. [VERIFICAR: qué ronda incluye Marquis y en qué campo; si está incluida, el costo de golf baja]"
-        },
-        {
-          "title": "Grand Fiesta Americana Los Cabos",
-          "text": "Next to Cabo del Sol, in the best stretch of the corridor. Oleadas, Solmar, Cabo Real and Campestre. [VERIFICAR: tarifa de Grand Fiesta Americana para estas fechas]"
+          "text": "Adults-only and all-inclusive. A partnership with Questro Golf includes a round at Club Campestre San José or Puerto Los Cabos. From $2,506 per person. [VERIFICAR: según su sitio, la ronda incluida es un green fee por estancia y solo reservando directo con Marquis]"
         }
       ]
-    },
-    {
-      "type": "next",
-      "label": "Best stay and play: Nobu Hotel Los Cabos"
     },
     {
       "type": "winner",
       "n": "02",
       "category": "Stay and play",
       "h2": "Best stay and play: Nobu Hotel Los Cabos",
-      "from": "$2,899",
-      "image": "/media/stays/nobu-hotel-los-cabos/trip-card.jpg",
+      "from": "$2,808",
+      "image": "/images/journal/los-cabos-2027/nobu.jpg",
       "alt": "Nobu Hotel Los Cabos",
-      "caption": "Nobu Hotel Los Cabos",
-      "text": "Nobu is inside Diamante, and staying there opens both Diamante courses: [El Cardonal](/destinations/los-cabos/courses/diamante-el-cardonal), the first course Tiger Woods designed, and [Diamante Dunes](/destinations/los-cabos/courses/diamante-dunes-course). This was the easiest call we made. One of us said Nobu, and the other said \"completely agree.\"",
-      "flip": true
+      "caption": "Photo: Nobu Hotel Los Cabos",
+      "text": "Nobu is inside Diamante, and staying there opens both Diamante courses: [El Cardonal](/destinations/los-cabos/courses/diamante-el-cardonal), the first course Tiger Woods designed and a PGA Tour venue, and [Diamante Dunes](/destinations/los-cabos/courses/diamante-dunes-course), which many rank as the best course in Mexico. This was the easiest call we made. One of us said Nobu, and the other said \"completely agree.\"",
+      "flip": true,
+      "noEyebrow": true,
+      "gallery": [
+        {
+          "src": "/images/journal/los-cabos-2027/nobu.jpg",
+          "alt": "Nobu Hotel Los Cabos",
+          "caption": "Photo: Nobu Hotel Los Cabos"
+        },
+        {
+          "src": "/images/journal/los-cabos-2027/diamante-dunes.webp",
+          "alt": "Diamante Dunes, with Nobu Hotel behind",
+          "caption": "Photo: Diamante Dunes"
+        },
+        {
+          "src": "/images/journal/los-cabos-2027/el-cardonal.webp",
+          "alt": "El Cardonal at Diamante at sunset",
+          "caption": "Photo: El Cardonal at Diamante"
+        }
+      ]
     },
     {
       "type": "voices",
       "items": [
         {
           "who": "agent",
-          "text": "This hotel covers it all: luxury, food, access and logistics you won't find anywhere else. You feel the destination without the chaos of downtown Cabo San Lucas. It's not the spot if you want to go out every night. It's the opposite: it's about making the most of where you are."
+          "text": "This hotel covers it all: luxury, food, access and logistics. It's not the spot if you want to go out every night."
         },
         {
           "who": "player",
-          "text": "El Cardonal and Dunes are two different days of golf. Dunes is big and exposed, with sand all around you and the wind off the Pacific. Cardonal is wider and lets you play it along the ground, the way Tiger likes to. Play Dunes in the morning, before the wind picks up. [PROPUESTA · Jose]"
+          "text": "Dunes and Cardonal are two different days of golf. Play Dunes in the morning, before the wind picks up."
         }
       ]
     },
     {
       "type": "packages",
-      "caption": "5 nights, 3 rounds, per person",
+      "caption": "4 nights, 3 rounds, per person",
       "rows": [
         {
           "stay": "Nobu Hotel Los Cabos",
           "courses": "El Cardonal, Diamante Dunes, Solmar",
-          "stayPrice": "$1,499",
+          "stayPrice": "$1,408",
           "golf": "$1,400",
-          "total": "$2,899"
+          "total": "$2,808"
         }
       ],
       "collapsed": true,
-      "from": "$2,899"
-    },
-    {
-      "type": "next",
-      "label": "Best for a group of 8: a villa in Cocobay"
+      "from": "$2,808"
     },
     {
       "type": "winner",
       "n": "03",
       "category": "Group of 8",
       "h2": "Best for a group of 8: a villa in Cocobay",
-      "from": "$1,331",
-      "image": "/media/stays/cocobay-villa/08.jpg",
-      "alt": "A villa in Cocobay, Los Cabos",
-      "caption": "A villa in Cocobay [VERIFICAR: qué villa es la foto]",
+      "from": "$1,427",
+      "image": "/media/stays/cocobay-villa/01.jpg",
+      "alt": "Casa Hacienda, Cocobay",
+      "caption": "Casa Hacienda, Cocobay · Photo: Cocobay",
       "text": "Eight golfers, one house near the beach, and a chef if you want one. A group trip could fit in any category on this list, but for eight people, Cocobay wins.",
-      "flip": false
+      "flip": false,
+      "noEyebrow": true,
+      "gallery": [
+        {
+          "src": "/media/stays/cocobay-villa/01.jpg",
+          "alt": "Casa Hacienda, Cocobay",
+          "caption": "Casa Hacienda, Cocobay · Photo: Cocobay"
+        },
+        {
+          "src": "/images/0vavic1n-solmar-links.webp",
+          "alt": "Solmar Golf Links",
+          "caption": "Solmar Golf Links · Photo: GOLF° IN MEXICO°"
+        }
+      ]
     },
     {
       "type": "voices",
       "items": [
         {
           "who": "agent",
-          "text": "It's a perfect match. Cocobay is great at the houses: they run them, there's a chef, the services are already there. We're great at the golf. The group gets one plan instead of eight."
+          "text": "Cocobay is great at the houses. We're great at the golf. The group gets one plan instead of eight."
         },
         {
           "who": "player",
-          "text": "With eight, every round is a match. Campestre, Cabo Real and Puerto Los Cabos are all public, so you can book the tee times you want, play in two foursomes and settle it at the house that night. [PROPUESTA · Jose]"
+          "text": "With eight, every round is a match. Play in two foursomes and settle it at the house that night."
         }
       ]
     },
     {
       "type": "packages",
-      "caption": "5 nights, 3 rounds, per person",
+      "caption": "4 nights, 3 rounds, per person",
       "rows": [
         {
           "stay": "Villa Pentgarden, Cocobay",
           "detail": "5 bedrooms, near the beach",
-          "courses": "Club Campestre San José, Cabo Real, Puerto Los Cabos",
-          "stayPrice": "$416",
-          "golf": "$915",
-          "total": "$1,331"
+          "courses": "Solmar, Oleadas, Cabo del Sol",
+          "stayPrice": "$342",
+          "golf": "$1,085",
+          "total": "$1,427"
         },
         {
           "stay": "Villa Casa Torote, Cocobay",
           "detail": "4 bedrooms",
-          "courses": "Club Campestre San José, Cabo Real, Puerto Los Cabos",
-          "stayPrice": "$533",
-          "golf": "$915",
-          "total": "$1,448"
+          "courses": "Solmar, Oleadas, Cabo del Sol",
+          "stayPrice": "$437",
+          "golf": "$1,085",
+          "total": "$1,522"
         }
       ],
       "collapsed": true,
-      "from": "$1,331"
+      "from": "$1,427"
     },
     {
       "type": "p",
-      "text": "The villa price covers cleaning and taxes. Meals, the chef, a driver and golf bookings are extra, and the Pentgarden rate for these dates is non-refundable. Even so, it's about $885 less per person than the cheapest all-inclusive on this list."
+      "text": "The villa price covers cleaning and taxes. Meals, the chef, a driver and golf bookings are extra, and the Pentgarden rate for these dates is non-refundable. Even so, it's about $592 less per person than the cheapest all-inclusive on this list."
     },
     {
       "type": "worth",
@@ -323,60 +362,79 @@ export const LOS_CABOS_2027 = {
       "items": [
         {
           "title": "A rented home inside Diamante",
-          "text": "For a bachelor trip: cheaper than Nobu rooms for eight, and still El Cardonal and Dunes. [VERIFICAR: renta de casas en Diamante con acceso a golf y precio]"
+          "text": "For a bachelor trip: cheaper than Nobu rooms for eight, and still El Cardonal and Dunes."
         }
       ]
-    },
-    {
-      "type": "next",
-      "label": "Best high end: Montage Los Cabos or Chileno Bay Resort"
     },
     {
       "type": "winner",
       "n": "04",
       "category": "High end",
-      "h2": "Best high end: Montage Los Cabos or Chileno Bay Resort",
-      "from": "$4,497",
-      "image": "/media/course-refs/chileno-bay-golf-club/01.jpg",
-      "alt": "Chileno Bay Golf Club, Los Cabos",
-      "caption": "Chileno Bay Golf Club · Photo: [VERIFICAR: crédito]",
+      "h2": "Best high end: Montage or Chileno Bay",
+      "from": "$3,842",
+      "image": "/images/journal/los-cabos-2027/montage.jpg",
+      "alt": "Montage Los Cabos on Santa María Bay",
+      "caption": "Photo: Montage Los Cabos",
       "text": "Each of these hotels is here for one course. Montage Los Cabos is how you get onto [Twin Dolphin](/destinations/los-cabos/courses/twin-dolphin-golf-club), which sits in a private valley of its own. Chileno Bay Resort, part of the Auberge collection, is how you get onto [Chileno Bay Golf Club](/destinations/los-cabos/courses/chileno-bay-golf-club). Most visitors to Los Cabos never see either one. [VERIFICAR: reconocimientos de Chileno Bay Resort (Michelin Keys, Forbes Five-Star)]",
-      "flip": true
+      "flip": true,
+      "noEyebrow": true,
+      "gallery": [
+        {
+          "src": "/images/journal/los-cabos-2027/montage.jpg",
+          "alt": "Montage Los Cabos on Santa María Bay",
+          "caption": "Photo: Montage Los Cabos"
+        },
+        {
+          "src": "/images/journal/los-cabos-2027/chileno-bay-resort.webp",
+          "alt": "Chileno Bay Resort & Residences pool at sunset",
+          "caption": "Photo: Chileno Bay Resort & Residences"
+        },
+        {
+          "src": "/images/journal/los-cabos-2027/twin-dolphin.webp",
+          "alt": "Twin Dolphin Golf Club",
+          "caption": "Photo: Twin Dolphin Golf Club"
+        },
+        {
+          "src": "/images/journal/los-cabos-2027/chileno-bay-golf-club.jpg",
+          "alt": "Chileno Bay Golf Club",
+          "caption": "Photo: Chileno Bay Golf Club"
+        }
+      ]
     },
     {
       "type": "voices",
       "items": [
         {
           "who": "agent",
-          "text": "This is where Chileno belongs. It's worth it if Chileno is the point of the trip. Same with Montage and Twin Dolphin. You're paying for access you can't get any other way."
+          "text": "It's worth it if Chileno or Twin Dolphin is the point of the trip. You're paying for access you can't get any other way."
         },
         {
           "who": "player",
-          "text": "Chileno Bay is a Discovery Land club, and Discovery builds some of the best golf properties in the world. For a golfer, that's the reason to pay for this trip."
+          "text": "Chileno Bay is a Discovery Land club, and Discovery builds some of the best golf properties in the world."
         }
       ]
     },
     {
       "type": "packages",
-      "caption": "5 nights, 3 rounds, per person",
+      "caption": "4 nights, 3 rounds, per person",
       "rows": [
         {
           "stay": "Chileno Bay Resort",
           "courses": "Chileno Bay, Cabo Real, Cabo del Sol",
-          "stayPrice": "$3,334",
+          "stayPrice": "$2,679",
           "golf": "$1,163",
-          "total": "$4,497"
+          "total": "$3,842"
         },
         {
           "stay": "Montage Los Cabos",
           "courses": "Twin Dolphin, Cabo Real, Cabo del Sol",
-          "stayPrice": "$4,395",
+          "stayPrice": "$3,558",
           "golf": "$1,345",
-          "total": "$5,740"
+          "total": "$4,903"
         }
       ],
       "collapsed": true,
-      "from": "$4,497"
+      "from": "$3,842"
     },
     {
       "type": "worth",
@@ -384,46 +442,9 @@ export const LOS_CABOS_2027 = {
       "items": [
         {
           "title": "Amanvari, Costa Palmas",
-          "text": "On the East Cape, with a Robert Trent Jones Jr. course. From $10,204 per person. [VERIFICAR: que Amanvari da acceso a Costa Palmas]"
+          "text": "On the East Cape, with a Robert Trent Jones Jr. course. From $10,109 per person. [VERIFICAR: que Amanvari da acceso a Costa Palmas]"
         }
       ]
-    },
-    {
-      "type": "next",
-      "label": "How to plan a Los Cabos golf trip for 2, 4 or 8 people"
-    },
-    {
-      "type": "image",
-      "src": "/media/courses/solmar-golf-links/02.jpg",
-      "alt": "Solmar Golf Links, Los Cabos"
-    },
-    {
-      "type": "h2",
-      "text": "How to plan a Los Cabos golf trip for 2, 4 or 8 people"
-    },
-    {
-      "type": "h3",
-      "text": "For 2"
-    },
-    {
-      "type": "p",
-      "text": "Go for the most golf per dollar. Nobu gives a couple El Cardonal and Diamante Dunes from $2,899 each, and the rest of the trip takes care of itself. [PROPUESTA: en la llamada no quedó nombrado el ganador para 2; confirmar Nobu]"
-    },
-    {
-      "type": "h3",
-      "text": "For 4"
-    },
-    {
-      "type": "p",
-      "text": "Our first question for a foursome is whether they're sharing rooms. Our advice is not to. Give everyone a room at Pueblo Bonito Rosé. Nobody argues about the bill, meals and drinks are covered, and you still play Quivira. With each golfer in a single room, the package starts at about $3,306 per person. [VERIFICAR: tarifa en ocupación sencilla; el all-inclusive cobra por persona y puede salir menos]"
-    },
-    {
-      "type": "h3",
-      "text": "For 8"
-    },
-    {
-      "type": "p",
-      "text": "Take a villa in Cocobay, from $1,331 per person, and add a chef and a driver. If the group wants Diamante, rent a home inside Diamante instead."
     },
     {
       "type": "h2",
@@ -444,76 +465,6 @@ export const LOS_CABOS_2027 = {
           "who": "player",
           "text": "If you can only get one private round, make it El Cardonal or Quivira. Fill the other days with Solmar and Puerto Los Cabos and you won't feel like you settled. [PROPUESTA · Jose]"
         }
-      ]
-    },
-    {
-      "type": "table",
-      "columns": [
-        "Course",
-        "Who can play",
-        "Green fee per round (high season)"
-      ],
-      "align": [
-        "left",
-        "left",
-        "right"
-      ],
-      "rows": [
-        [
-          "[Twin Dolphin](/destinations/los-cabos/courses/twin-dolphin-golf-club)",
-          "Montage Los Cabos guests",
-          "$700"
-        ],
-        [
-          "[Chileno Bay](/destinations/los-cabos/courses/chileno-bay-golf-club)",
-          "Chileno Bay Resort guests",
-          "$518"
-        ],
-        [
-          "[Diamante Dunes](/destinations/los-cabos/courses/diamante-dunes-course)",
-          "Guests staying inside Diamante",
-          "$500"
-        ],
-        [
-          "[El Cardonal](/destinations/los-cabos/courses/diamante-el-cardonal)",
-          "Guests staying inside Diamante",
-          "$500"
-        ],
-        [
-          "[Quivira](/destinations/los-cabos/courses/quivira-golf-club)",
-          "Pueblo Bonito guests",
-          "$465"
-        ],
-        [
-          "[Solmar Golf Links](/destinations/los-cabos/courses/solmar-golf-links)",
-          "Anyone",
-          "$400"
-        ],
-        [
-          "[Puerto Los Cabos](/destinations/los-cabos/courses/puerto-los-cabos-golf-club)",
-          "Anyone",
-          "$395"
-        ],
-        [
-          "[Cabo del Sol](/destinations/los-cabos/courses/cabo-del-sol-golf-course)",
-          "Anyone",
-          "$385 [VERIFICAR]"
-        ],
-        [
-          "[Costa Palmas](/destinations/multi-city/courses/costa-palmas-golf-club)",
-          "Amanvari and Four Seasons guests",
-          "$300"
-        ],
-        [
-          "[Cabo Real](/destinations/los-cabos/courses/cabo-real-golf-course)",
-          "Anyone",
-          "$260 [VERIFICAR]"
-        ],
-        [
-          "[Club Campestre San José](/destinations/los-cabos/courses/club-campestre-san-jose)",
-          "Anyone",
-          "$260"
-        ]
       ]
     },
     {
@@ -547,7 +498,7 @@ export const LOS_CABOS_2027 = {
     },
     {
       "type": "p",
-      "text": "All prices are \"from\" prices in USD per person, checked on December 2, 2026 for February 20 to 25, 2027. Hotel prices assume two people sharing a room, and villa prices assume 8 guests splitting the villa. Each package has 5 nights and 3 rounds at high-season green fees. Flights, airport transfers and tips are not included."
+      "text": "All prices are \"from\" prices in USD per person, checked on December 2, 2026 for February 20 to 24, 2027. Hotel prices assume two people sharing a room, and villa prices assume 8 guests splitting the villa. Each package has 4 nights and 3 rounds at high-season green fees. Flights, airport transfers and tips are not included. We used the lowest rate available on the day we checked, and some of these rates are non-refundable. [VERIFICAR: la tarifa más baja de Rosé ($1,708 el cuarto) es de paquete no reembolsable; confirmar si exige comprar también vuelo o traslado]"
     },
     {
       "type": "cta",
@@ -563,12 +514,12 @@ export const LOS_CABOS_2027 = {
     {
       "type": "faq",
       "q": "What is the best golf package in Los Cabos?",
-      "a": "It depends on the trip. Pueblo Bonito Rosé is the best all-inclusive (from $2,216 per person with Quivira), Nobu Hotel Los Cabos is the best stay and play (from $2,899 with El Cardonal and Diamante Dunes), a Cocobay villa is best for groups of 8 (from $1,331), and Montage Los Cabos or Chileno Bay Resort lead the high end (from $4,497). Prices are for 5 nights and 3 rounds in February 2027, checked December 2, 2026."
+      "a": "It depends on the trip. Pueblo Bonito Rosé is the best all-inclusive (from $2,019 per person with Quivira), Nobu Hotel Los Cabos is the best stay and play (from $2,808 with El Cardonal and Diamante Dunes), a Cocobay villa is best for groups of 8 (from $1,427), and Montage Los Cabos or Chileno Bay Resort lead the high end (from $3,842). Prices are for 4 nights and 3 rounds in February 2027, checked December 2, 2026."
     },
     {
       "type": "faq",
-      "q": "How much does a 5-night golf trip to Los Cabos cost?",
-      "a": "From $1,331 per person for 5 nights and 3 rounds in a shared villa, and from $2,216 at an all-inclusive that includes Quivira. Flights, transfers and tips are extra."
+      "q": "How much does a 4-night golf trip to Los Cabos cost?",
+      "a": "From $1,427 per person for 4 nights and 3 rounds in a shared villa, and from $2,019 at an all-inclusive that includes Quivira. Flights, transfers and tips are extra."
     },
     {
       "type": "faq",
@@ -596,5 +547,6 @@ export const LOS_CABOS_2027 = {
     "how-to-plan-a-golf-trip-to-mexico",
     "the-bachelor-trip-cabo"
   ],
-  "layout": "longread"
+  "layout": "longread",
+  "hideCloseBanner": true
 };
