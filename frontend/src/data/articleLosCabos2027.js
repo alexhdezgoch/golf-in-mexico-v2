@@ -15,7 +15,7 @@ export const LOS_CABOS_2027 = {
   "excerpt": "We're a golf agent and a professional golfer. We picked one winner for each kind of trip, and we'll tell you what we'd skip.",
   "metaTitle": "Best Golf Packages in Los Cabos for 2027: Our Picks",
   "metaDescription": "We're a golf agent and a pro golfer. Our picks for the best Los Cabos golf packages in 2027, by kind of trip. From $1,427 per person.",
-  "heroImage": "/images/los-cabos/hero-desert-aerial.webp",
+  "heroImage": "/images/journal/los-cabos-2027/hero-cabo-island-green.jpg",
   "author": {
     "name": "Pablo De La Mora",
     "role": "The agent"
@@ -24,7 +24,7 @@ export const LOS_CABOS_2027 = {
     {
       "name": "Pablo De La Mora",
       "role": "The agent",
-      "photo": "/images/journal/los-cabos-2027/avatar-pablo.jpg"
+      "photo": "/images/pablo-golf-bag-avatar.jpg"
     },
     {
       "name": "José Islas",
@@ -445,7 +445,8 @@ export const LOS_CABOS_2027 = {
     },
     {
       "type": "h2",
-      "text": "How we priced these packages"
+      "text": "How we priced these packages",
+      "aside": true
     },
     {
       "type": "p",

@@ -24,7 +24,7 @@ export const PABLO = {
   description:
     "Sports agent with five years inside PGA Tour, LIV Golf, LPGA and WTA events, and founder of Golf in Mexico.",
   path: "/about",
-  image: "/pablo.jpg",
+  image: "/images/pablo-golf-bag-avatar.jpg",
   sameAs: [
     "https://www.linkedin.com/in/pablodlm/",
     "https://www.instagram.com/pablodlmc/",

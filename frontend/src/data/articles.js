@@ -36,7 +36,7 @@ export const ARTICLES = [
     author: {
       name: "Pablo De La Mora",
       role: "Founder · GOLF° IN MEXICO°",
-      photo: "/founders/pablo/01.jpg",
+      photo: "/images/pablo-golf-bag-avatar.jpg",
     },
     destination: "los-cabos",
     destinationLabel: "Los Cabos",
@@ -117,7 +117,7 @@ export const ARTICLES = [
     author: {
       name: "Pablo De La Mora",
       role: "Founder · GOLF° IN MEXICO°",
-      photo: "/founders/pablo/01.jpg",
+      photo: "/images/pablo-golf-bag-avatar.jpg",
     },
     destination: "planning",
     destinationLabel: "Planning",
