@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useParams } from "react-router-dom";
 import { useSeo, breadcrumbSchema, articleSchema, faqSchema, SITE_URL } from "@/hooks/useSeo";
@@ -40,7 +40,47 @@ const links = (text) =>
       })
     : text;
 
-const Block = ({ b, air }) => {
+/* A winner's pictures (hotel first, then its courses): swipe or use the arrows; every picture stays in the HTML. */
+const Gallery = ({ items }) => {
+  const ref = useRef(null);
+  const [i, setI] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const on = () => setI(Math.round(el.scrollLeft / Math.max(1, el.clientWidth)));
+    el.addEventListener("scroll", on, { passive: true });
+    return () => el.removeEventListener("scroll", on);
+  }, []);
+  const go = (n) => ref.current?.scrollTo({ left: n * ref.current.clientWidth, behavior: "smooth" });
+  const arrow = "absolute top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[rgba(251,249,243,0.9)] text-[var(--r-green)] flex items-center justify-center text-[18px] disabled:opacity-0 transition-opacity";
+  return (
+    <div>
+      <div className="relative">
+        <div ref={ref} data-lenis-prevent-horizontal className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide">
+          {items.map((x) => (
+            <img key={x.src} src={x.src} alt={x.alt || ""} loading="lazy" className="snap-start shrink-0 w-full aspect-[4/5] object-cover bg-[var(--r-cream-2)]" style={x.position ? { objectPosition: x.position } : undefined} />
+          ))}
+        </div>
+        {items.length > 1 && (
+          <>
+            <button type="button" aria-label="Previous photo" onClick={() => go(i - 1)} disabled={i === 0} className={`${arrow} left-3`}>‹</button>
+            <button type="button" aria-label="Next photo" onClick={() => go(i + 1)} disabled={i === items.length - 1} className={`${arrow} right-3`}>›</button>
+          </>
+        )}
+      </div>
+      <div className="mt-2 flex items-center justify-between gap-4">
+        <span className="text-[13px] text-[var(--r-ink-soft)]">{inline(items[i]?.caption)}</span>
+        {items.length > 1 && (
+          <span className="flex gap-1.5 shrink-0" aria-hidden="true">
+            {items.map((x, k) => <span key={x.src} className={`w-1.5 h-1.5 rounded-full ${k === i ? "bg-[var(--r-green)]" : "bg-[rgba(30,57,43,0.25)]"}`} />)}
+          </span>
+        )}
+      </div>
+    </div>
+  );
+};
+
+const Block = ({ b, air, people }) => {
   switch (b.type) {
     case "lead":
       // With a label, the lead is the article's short answer, set apart in a box at the top.
@@ -53,7 +93,7 @@ const Block = ({ b, air }) => {
         <p className={`${col} r-body text-[19px] md:text-[21px] leading-[1.6] text-[var(--r-green)] mb-10`}>{inline(b.text)}</p>
       );
     case "p":
-      return <p className={`${col} r-body text-[16px] leading-[1.8] ${air ? "mb-7" : "mb-6"}`}>{inline(b.text)}</p>;
+      return <p className={`${air ? "max-w-[64ch]" : col} r-body text-[16px] leading-[1.8] ${air ? "mb-7" : "mb-6"}`}>{inline(b.text)}</p>;
     case "h2":
       return <h2 id={slug(b.text)} className={`${col} scroll-mt-28 r-title text-[22px] md:text-[26px] text-[var(--r-green)] ${air ? "mt-28 md:mt-[140px] mb-8" : "mt-16 mb-6"}`}>{b.text}</h2>;
     case "h3":
@@ -119,42 +159,38 @@ const Block = ({ b, air }) => {
         <div className="max-w-[680px] mx-auto text-center mt-6 md:mt-10 mb-24 md:mb-[140px]">
           <span className="r-eyebrow text-[var(--r-ink-soft)] block mb-6">{b.label}</span>
           <p className="r-body text-[20px] md:text-[24px] leading-[1.55] text-[var(--r-green)]">{inline(b.text)}</p>
+          {b.more && <p className="r-body text-[16px] md:text-[17px] leading-[1.75] text-[var(--r-ink)] text-left max-w-[60ch] mx-auto mt-8">{inline(b.more)}</p>}
         </div>
       );
     case "picks":
-      // The winners as a numbered list; each line jumps to its section.
+      // The winners as the site's card slider (the same rail as Curated Trips); each card jumps to its section.
       return (
-        <ol aria-label={b.label} className={`${col} mt-10 mb-6 border-t border-[rgba(30,57,43,0.2)]`}>
-          {b.items.map((x) => (
-            <li key={x.title} className="border-b border-[rgba(30,57,43,0.2)]">
-              <a href={`#${slug(x.section)}`} className="group grid grid-cols-[44px_minmax(0,1fr)_auto] md:grid-cols-[56px_minmax(0,1fr)_auto] items-baseline gap-x-3 py-6 md:py-8">
-                <span className="r-eyebrow text-[var(--r-ink-soft)]">{x.n}</span>
-                <span className="min-w-0">
-                  <span className="block r-eyebrow text-[var(--r-ink-soft)] mb-1.5">{x.category}</span>
-                  <span className="block r-title text-[17px] md:text-[19px] text-[var(--r-green)] group-hover:opacity-70 transition-opacity">{x.title}</span>
-                  <span className="block r-body text-[13px] mt-1.5">{x.courses}</span>
-                </span>
-                <span className="text-right whitespace-nowrap">
-                  <span className="block r-eyebrow text-[var(--r-ink-soft)]">from</span>
-                  <span className="block text-[17px] md:text-[20px] font-extrabold tabular-nums text-[var(--r-green)]">{x.from}</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ol>
+        <div className={`${col} -mx-5 md:-mx-[80px] my-10`}>
+          <CardRail label={b.label}>
+            {b.items.map((x) => (
+              <Card key={x.title} href={`#${slug(x.section)}`} image={x.image} eyebrow={`${x.n} · ${x.category}`} title={x.title} text={x.courses} cta={`From ${x.from} per person`} credit={x.credit} />
+            ))}
+          </CardRail>
+        </div>
       );
     case "winner": {
       // A winner as a picture beside its essentials (number, category, name, price, the first paragraph), alternating sides.
       const pic = (
-        <figure className="order-first md:order-none md:w-[54%] md:shrink-0">
-          <img src={b.image} alt={b.alt || ""} loading="lazy" className="w-full aspect-[4/5] object-cover bg-[var(--r-cream-2)]" />
-          {b.caption && <figcaption className="mt-2 text-[11px] text-[var(--r-ink-soft)]">{inline(b.caption)}</figcaption>}
+        <figure className="order-first lg:order-none lg:w-[40%] lg:shrink-0">
+          {b.gallery ? (
+            <Gallery items={b.gallery} />
+          ) : (
+            <>
+              <img src={b.image} alt={b.alt || ""} loading="lazy" className="w-full aspect-[4/5] object-cover bg-[var(--r-cream-2)]" />
+              {b.caption && <figcaption className="mt-2 text-[13px] text-[var(--r-ink-soft)]">{inline(b.caption)}</figcaption>}
+            </>
+          )}
         </figure>
       );
       const text = (
         <div className="flex flex-col gap-5">
-          <span className="r-eyebrow text-[var(--r-ink-soft)]">{b.n} · {b.category}</span>
-          <h2 id={slug(b.h2)} className="scroll-mt-28 r-title text-[24px] md:text-[28px] leading-[1.15] text-[var(--r-green)]">{b.h2}</h2>
+          {!b.noEyebrow && <span className="r-eyebrow text-[var(--r-ink-soft)]">{b.n} · {b.category}</span>}
+          <h2 id={slug(b.h2)} className="scroll-mt-28 r-title text-[24px] md:text-[28px] lg:text-[26px] leading-[1.15] text-[var(--r-green)]">{b.h2}</h2>
           <span className="text-[14px] text-[var(--r-ink-soft)]">
             from <span className="text-[22px] font-extrabold tabular-nums text-[var(--r-green)]">{b.from}</span> per person
           </span>
@@ -162,7 +198,7 @@ const Block = ({ b, air }) => {
         </div>
       );
       return (
-        <section className="mt-28 md:mt-[150px] mb-10 md:mb-14 pt-14 md:pt-20 border-t border-[rgba(30,57,43,0.2)] flex flex-col gap-10 md:flex-row md:items-center md:gap-16">
+        <section className="mt-28 md:mt-[150px] mb-10 md:mb-14 pt-14 md:pt-20 border-t border-[rgba(30,57,43,0.2)] flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-12">
           {b.flip ? <>{text}{pic}</> : <>{pic}{text}</>}
         </section>
       );
@@ -176,7 +212,7 @@ const Block = ({ b, air }) => {
             {b.items.map((x) => (
               <li key={x.title} className="border-b border-[rgba(30,57,43,0.2)] py-5">
                 <span className="block r-title text-[15px] text-[var(--r-green)] mb-1.5">{x.title}</span>
-                <span className="block r-body text-[15px]">{inline(x.text)}</span>
+                <span className="block r-body text-[15px] max-w-[64ch]">{inline(x.text)}</span>
               </li>
             ))}
           </ul>
@@ -300,6 +336,7 @@ const Block = ({ b, air }) => {
               </div>
             ))}
           </div>
+          {b.note && <p className="r-body text-[15px] leading-[1.7] mt-6 max-w-[64ch]">{inline(b.note)}</p>}
         </Wrap>
       );
     }
@@ -309,7 +346,10 @@ const Block = ({ b, air }) => {
         <div className={`${col} my-16 md:my-20 grid gap-10 md:gap-12 ${b.items.length > 1 ? "md:grid-cols-2" : ""}`}>
           {b.items.map((v, i) => (
             <figure key={i} className="flex flex-col gap-4 border-t border-[rgba(30,57,43,0.2)] pt-6">
-              <figcaption className="r-eyebrow text-[var(--r-ink-soft)]">{v.who === "player" ? "The player · José Islas" : "The agent · Pablo De La Mora"}</figcaption>
+              <figcaption className="flex items-center gap-3 r-eyebrow text-[var(--r-ink-soft)]">
+                {(() => { const p = people?.find((x) => x.name === (v.who === "player" ? "José Islas" : "Pablo De La Mora"))?.photo; return p ? <img src={p} alt="" className="w-9 h-9 rounded-full object-cover shrink-0" /> : null; })()}
+                {v.who === "player" ? "The player · José Islas" : "The agent · Pablo De La Mora"}
+              </figcaption>
               <blockquote className="r-title normal-case text-[17px] md:text-[18px] leading-[1.45] text-[var(--r-green)]">“{inline(v.text)}”</blockquote>
             </figure>
           ))}
@@ -335,7 +375,7 @@ const Block = ({ b, air }) => {
           <summary className="r-hit cursor-pointer list-none flex justify-between gap-6 border-b border-[rgba(30,57,43,0.2)] py-5 r-title text-[14px] text-[var(--r-green)]">
             {b.q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
           </summary>
-          <p className="r-body text-[15px] py-4">{inline(b.a)}</p>
+          <p className="r-body text-[15px] py-4 max-w-[64ch]">{inline(b.a)}</p>
         </details>
       );
     case "cta":
@@ -443,7 +483,13 @@ export const RArticle = () => {
           <h1 className="r-title text-[30px] md:text-[46px] leading-[1.08]">{a.h1 || a.title}</h1>
           <p className="r-body text-[16px] md:text-[18px] max-w-[640px] opacity-90">{a.subtitle}</p>
           <div className="flex items-center gap-4 mt-4">
-            {a.author?.photo && <img src={a.author.photo} alt="" className="w-12 h-12 rounded-full object-cover ring-1 ring-[rgba(251,249,243,0.4)]" />}
+            {a.authors?.some((x) => x.photo) ? (
+              <span className="flex -space-x-3 shrink-0">
+                {a.authors.map((x) => x.photo && <img key={x.name} src={x.photo} alt={x.name} className="w-12 h-12 rounded-full object-cover ring-2 ring-[var(--r-green)]" />)}
+              </span>
+            ) : (
+              a.author?.photo && <img src={a.author.photo} alt="" className="w-12 h-12 rounded-full object-cover ring-1 ring-[rgba(251,249,243,0.4)]" />
+            )}
             <div className="text-left">
               <div className="text-[14px] font-semibold">{a.authors ? a.authors.map((x) => x.name).join(" & ") : a.author?.name}</div>
               <div className="text-[12px] opacity-75">{a.authors ? a.authors.map((x) => x.role).join(" & ") : a.author?.role} · {a.pricesChecked ? `Prices checked ${a.pricesChecked}` : `Updated ${a.updated}`} · {a.readTimeMinutes} min read</div>
@@ -466,7 +512,7 @@ export const RArticle = () => {
               {toc.map((i) => <li key={i.id}><a href={`#${i.id}`} className="text-[14px] text-[var(--r-green)]">{i.text}</a></li>)}
             </ol>
           </details>
-          <article className="min-w-0">{a.body.map((b, i) => <Block key={i} b={b} air={a.layout === "longread"} />)}</article>
+          <article className="min-w-0">{a.body.map((b, i) => <Block key={i} b={b} air={a.layout === "longread"} people={a.authors} />)}</article>
           <aside className="hidden lg:block">
             <div className="sticky top-[110px]"><Jumper items={toc} /></div>
           </aside>
@@ -477,10 +523,12 @@ export const RArticle = () => {
 
       <KeepReading related={related} />
 
+      {!a.hideCloseBanner && (
       <SoftenedCall id="article-close" titleAs="p" image={a.heroImage} title="Free planning until your golf trip is right.">
         <p className="r-body text-[14px]">Perks you won&apos;t get booking direct. Planned by a golf agent and a pro golfer from Mexico.</p>
         <Concierge id="article-close" className="r-btn r-btn-light mt-2" />
       </SoftenedCall>
+      )}
     </main>
   );
 };
