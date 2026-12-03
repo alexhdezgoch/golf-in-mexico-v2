@@ -548,5 +548,6 @@ export const LOS_CABOS_2027 = {
     "the-bachelor-trip-cabo"
   ],
   "layout": "longread",
-  "hideCloseBanner": true
+  "hideCloseBanner": true,
+  "reading": true
 };
