@@ -19,8 +19,9 @@ const col = "max-w-[720px]";
 /* Reading mode (2026-12-02, articles marked "reading"): the brand's colours and typeface, set for reading first:
    one column of about 65 characters, 17-18px regular text with 1.6 leading, darker ink, headings in sentence case,
    whitespace instead of rules, and a sticky "Jump to" bar instead of the side list. */
-/* Running text in both modes: regular weight, full ink, 17/18px, airy leading (Pablo, 2026-12-03: design over length). */
-const BODY = "r-body text-[17px] md:text-[18px] leading-[1.7] font-normal text-[#2b2820]";
+/* Running text in both modes, set like the bachelor-trip story Pablo prefers (2026-12-03): Inter Light 16px,
+   leading 1.8, in the site ink. Quotes on phones stay larger and green, so the two still read apart. */
+const BODY = "r-body text-[16px] leading-[1.8] font-light text-[var(--r-ink)]";
 const RD_BODY = BODY;
 const RD_H2 = "scroll-mt-36 r-title normal-case tracking-[-0.01em] text-[26px] md:text-[32px] leading-[1.15] text-[var(--r-green)]";
 
