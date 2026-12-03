@@ -293,7 +293,7 @@ const Block = ({ b, air, rd, people, prev, next, facts }) => {
       const Wrap = b.collapsed ? "details" : "figure";
       return (
         // collapsed: the price breakdown folds under "See the prices" (still in the page's HTML for search engines).
-        <Wrap className={`${col} ${b.collapsed ? `my-8 md:my-16 group ${next?.type === "worth" ? "peer" : ""} border-y border-[rgba(30,57,43,0.2)] py-5` : "my-10"}`}>
+        <Wrap className={b.bare ? "" : `${col} ${b.collapsed ? `my-8 md:my-16 group ${next?.type === "worth" ? "peer" : ""} border-y border-[rgba(30,57,43,0.2)] py-5` : "my-10"}`}>
           {b.collapsed ? (
             <summary className="r-hit cursor-pointer list-none flex justify-between items-center gap-4">
               <span className={rd ? "text-[15px] font-semibold text-[var(--r-green)]" : "r-eyebrow text-[var(--r-green)]"}>{next?.type === "worth" && <span className="md:hidden">Prices and alternatives</span>}<span className={next?.type === "worth" ? "hidden md:inline" : ""}>{rd ? "See the price breakdown" : `See the prices · ${b.caption}`}</span></span>
@@ -406,11 +406,12 @@ const Block = ({ b, air, rd, people, prev, next, facts }) => {
 };
 
 
-const Voice = ({ v, people, lead }) => {
+const Voice = ({ v, people }) => {
   const photo = people?.find((x) => x.name === (v.who === "player" ? "José Islas" : "Pablo De La Mora"))?.photo;
   return (
-    <figure className={lead ? "border-l-4 border-[var(--r-green)] pl-5" : "pl-6"}>
-      <blockquote className={lead ? "text-[20px] md:text-[22px] leading-[1.4] font-semibold text-[var(--r-green)]" : "text-[17px] md:text-[18px] leading-[1.6] text-[#2b2820]"}>“{inline(v.text)}”</blockquote>
+    <figure>
+      {/* Every quote set the same way, regular weight (Pablo, 2026-12-03). */}
+      <blockquote className="text-[17px] md:text-[18px] leading-[1.6] text-[var(--r-green)]">“{inline(v.text)}”</blockquote>
       <figcaption className="mt-3 flex items-center gap-2.5 text-[14px] text-[var(--r-ink-soft)]">
         {photo && <img src={photo} alt="" className="w-7 h-7 rounded-full object-cover shrink-0" />}
         <span><span className="font-medium text-[var(--r-green)]">{v.who === "player" ? "José Islas" : "Pablo De La Mora"}</span>, {v.who === "player" ? "the player" : "the agent"}</span>
@@ -446,7 +447,7 @@ const readingBlock = ({ b, people, prev, next, facts }) => {
     case "voices":
       return (
         <div className={`${col} my-10 md:my-12 flex flex-col gap-7`}>
-          {b.items.map((v, i) => <Voice key={i} v={v} people={people} lead={i === 0} />)}
+          {b.items.map((v, i) => <Voice key={i} v={v} people={people} />)}
         </div>
       );
     case "worth":
@@ -480,9 +481,6 @@ const readingBlock = ({ b, people, prev, next, facts }) => {
           {b.more && <p className={`${RD_BODY} text-left mt-8`}>{inline(b.more)}</p>}
         </div>
       );
-    case "table":
-      // The comparison is shown, not only kept for search engines.
-      return <Block b={{ ...b, srOnly: false }} />;
     default:
       return undefined;
   }
@@ -500,6 +498,120 @@ const useWide = () => {
     return () => m.removeEventListener("change", on);
   }, []);
   return w;
+};
+
+/* A winner's pictures, set like Discovery Land's experiences (Pablo, 2026-12-03): one large picture, its caption,
+   and numbered thumbnails underneath (01. 02. 03.) to switch between the hotel and its courses. */
+const Thumbs = ({ items, aspect }) => {
+  const [i, setI] = useState(0);
+  const cur = items[i] || items[0];
+  return (
+    <div>
+      <img src={cur.src} alt={cur.alt || ""} loading="lazy" className={`w-full ${aspect} object-cover bg-[var(--r-cream-2)]`} style={cur.position ? { objectPosition: cur.position } : undefined} />
+      {cur.caption && <p className="mt-2 text-[13px] text-[var(--r-ink-soft)]">{inline(cur.caption)}</p>}
+      {items.length > 1 && (
+        <div className="mt-4 flex gap-3">
+          {items.map((x, k) => (
+            <button key={x.src} type="button" onClick={() => setI(k)} aria-label={`Show photo ${k + 1}${x.alt ? `: ${x.alt}` : ""}`} aria-pressed={k === i} className="flex flex-col gap-1.5">
+              <span className={`text-[12px] tabular-nums text-left ${k === i ? "text-[var(--r-green)]" : "text-[var(--r-ink-soft)]"}`}>{String(k + 1).padStart(2, "0")}.</span>
+              <img src={x.src} alt="" loading="lazy" className={`w-16 h-16 md:w-[72px] md:h-[72px] object-cover transition-opacity ${k === i ? "opacity-100" : "opacity-50 hover:opacity-80"}`} style={x.position ? { objectPosition: x.position } : undefined} />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+/* One row of a winner's folds: a hairline, a dot on the open one, one open at a time (Discovery Land's experiences). */
+const Fold = ({ name, title, open, children }) => (
+  <details name={name} open={open} className="group border-b border-[rgba(30,57,43,0.15)]">
+    <summary className="r-hit cursor-pointer list-none flex items-center gap-3 py-4 text-[15px] font-medium text-[var(--r-green)]">
+      <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[var(--r-green)] opacity-0 group-open:opacity-100 transition-opacity shrink-0" />
+      <span className="flex-1">{title}</span>
+      <span aria-hidden="true" className="text-[18px] leading-none group-open:rotate-45 transition-transform">+</span>
+    </summary>
+    <div className="pb-7 pt-1">{children}</div>
+  </details>
+);
+
+const Facts = ({ facts, from }) => (
+  <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2.5 bg-[var(--r-cream-2)] px-5 py-4 text-[15px] md:text-[16px] leading-[1.45]">
+    {facts && [["Best for", facts[0]], ["Where you stay", facts[1]], ["Where you play", facts[2]]].map(([k, v]) => (
+      <Fragment key={k}><dt className="text-[var(--r-ink-soft)]">{k}</dt><dd className="text-[var(--r-green)] font-medium">{inline(v)}</dd></Fragment>
+    ))}
+    <dt className="text-[var(--r-ink-soft)] self-baseline">From</dt>
+    <dd className="text-[var(--r-green)] self-baseline"><span className="text-[22px] font-extrabold tabular-nums">{from}</span> per person</dd>
+  </dl>
+);
+
+/* A winner with what follows it in the article (the two voices, the price breakdown and its notes, "Worth mentioning"):
+   the picture and the essentials on top, the rest folded in three rows underneath. Every word stays in the page's HTML. */
+const WinnerGroup = ({ b, rest, rd, people, facts }) => {
+  const voices = rest.find((x) => x.type === "voices");
+  const pkg = rest.find((x) => x.type === "packages");
+  const notes = rest.filter((x) => x.type === "p");
+  const worth = rest.find((x) => x.type === "worth");
+  const pics = b.gallery || [{ src: b.image, alt: b.alt, caption: b.caption }];
+  const id = slug(b.h2);
+  const folds = (
+    <div className="border-t border-[rgba(30,57,43,0.15)]">
+      {voices && (
+        <Fold name={id} title="What we say" open>
+          <div className={`grid gap-6 ${voices.items.length > 1 ? "md:grid-cols-2 md:gap-10" : ""}`}>{voices.items.map((v, i) => <Voice key={i} v={v} people={people} />)}</div>
+        </Fold>
+      )}
+      {pkg && (
+        <Fold name={id} title={`Price breakdown · ${pkg.caption}`}>
+          <Block b={{ ...pkg, collapsed: false, caption: undefined, bare: true }} rd={rd} />
+          {notes.map((n, i) => <p key={i} className="r-body text-[16px] leading-[1.65] font-normal text-[#2b2820] mt-5 max-w-[64ch]">{inline(n.text)}</p>)}
+        </Fold>
+      )}
+      {worth ? (
+        <Fold name={id} title={worth.label}>
+          <ul className="flex flex-col gap-5">
+            {worth.items.map((x) => (
+              <li key={x.title}>
+                <span className="block text-[16px] font-semibold text-[var(--r-green)] mb-1">{x.title}</span>
+                <span className="block r-body text-[16px] leading-[1.65] font-normal text-[#2b2820] max-w-[64ch]">{inline(x.text)}</span>
+              </li>
+            ))}
+          </ul>
+        </Fold>
+      ) : (!rd && facts && (
+        <Fold name={id} title="At a glance"><Facts facts={facts} from={b.from} /></Fold>
+      ))}
+    </div>
+  );
+  if (rd) {
+    return (
+      <section className="mt-16 mb-8 flex flex-col gap-5">
+        <h2 id={id} className={RD_H2}>{b.h2}</h2>
+        <Thumbs items={pics} aspect="aspect-[4/3]" />
+        <Facts facts={facts} from={b.from} />
+        {b.text && <p className={RD_BODY}>{inline(b.text)}</p>}
+        <div className="mt-2">{folds}</div>
+      </section>
+    );
+  }
+  const pic = <div className="lg:w-[46%] lg:shrink-0"><Thumbs items={pics} aspect="aspect-[4/3] md:aspect-[4/5]" /></div>;
+  const text = (
+    <div className="flex flex-col gap-4 md:gap-5">
+      <h2 id={id} className="scroll-mt-28 r-title text-[24px] md:text-[28px] lg:text-[26px] leading-[1.15] text-[var(--r-green)]">{b.h2}</h2>
+      <span className="text-[13px] md:text-[14px] text-[var(--r-ink-soft)]">
+        from <span className="text-[24px] md:text-[22px] font-extrabold tabular-nums text-[var(--r-green)]">{b.from}</span> per person
+      </span>
+      {b.text && <p className="r-body text-[16px] leading-[1.65] md:leading-[1.8] font-normal md:font-light">{inline(b.text)}</p>}
+    </div>
+  );
+  return (
+    <section className="mt-16 md:mt-[150px] mb-8 md:mb-14 md:pt-20 md:border-t border-[rgba(30,57,43,0.2)]">
+      <div className="flex flex-col gap-6 md:gap-10 lg:flex-row lg:items-start lg:gap-12">
+        {b.flip ? <>{text}{pic}</> : <>{pic}{text}</>}
+      </div>
+      <div className="mt-10 md:mt-12">{folds}</div>
+    </section>
+  );
 };
 
 /* Reading mode's section list: a bar under the site header that stays while reading, naming the section in view. */
@@ -618,6 +730,25 @@ export const RArticle = () => {
   const related = getRelatedArticles(a.relatedArticles);
   const rd = !!a.reading && !wide;
   const glance = a.body.find((x) => x.type === "table");
+  // A winner takes the voices, prices, notes and "Worth mentioning" that follow it into its own block.
+  const renderBody = () => {
+    const out = [];
+    let w = 0;
+    for (let i = 0; i < a.body.length; i += 1) {
+      const b = a.body[i];
+      if (b.type === "winner") {
+        const rest = [];
+        let k = i + 1;
+        while (k < a.body.length && ["voices", "packages", "worth", "p"].includes(a.body[k].type)) { rest.push(a.body[k]); k += 1; }
+        out.push(<WinnerGroup key={i} b={b} rest={rest} rd={rd} people={a.authors} facts={glance?.rows[w]} />);
+        w += 1;
+        i = k - 1;
+      } else {
+        out.push(<Block key={i} b={b} air={a.layout === "longread"} rd={rd} people={a.authors} prev={a.body[i - 1]} next={a.body[i + 1]} />);
+      }
+    }
+    return out;
+  };
 
   return (
     <main data-testid="page-article" className="bg-[var(--r-cream)] text-[var(--r-ink)]">
@@ -660,7 +791,7 @@ export const RArticle = () => {
             </ol>
           </details>
           )}
-          <article className="min-w-0">{a.body.map((b, i) => <Block key={i} b={b} air={a.layout === "longread"} rd={rd} people={a.authors} prev={a.body[i - 1]} next={a.body[i + 1]} facts={rd && b.type === "winner" ? glance?.rows[a.body.slice(0, i).filter((x) => x.type === "winner").length] : undefined} />)}</article>
+          <article className="min-w-0">{renderBody()}</article>
           {!rd && (
           <aside className="hidden lg:block">
             <div className="sticky top-[110px]"><Jumper items={toc} /></div>
