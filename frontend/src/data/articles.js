@@ -1,5 +1,6 @@
 // Editorial article dataset for /journal (no integrations).
 import { LOS_CABOS_2027 } from "./articleLosCabos2027";
+import { WHO_CAN_PLAN } from "./articleWhoCanPlan";
 // Ordering: destination filter > type priority > searchVolume desc.
 // Type priority: property > courses > packages > comparison > planning.
 
@@ -22,6 +23,8 @@ export const TYPES = [
 export const ARTICLES = [
   // Los Cabos 2027 packages (preview): data in articleLosCabos2027.js.
   LOS_CABOS_2027,
+  // Who can plan a golf trip to Mexico (preview): data in articleWhoCanPlan.js.
+  WHO_CAN_PLAN,
 
   // ------- FEATURED · BACHELOR TRIP (FIRST-PERSON ESSAY) -------
   {
