@@ -48,7 +48,7 @@ export const LOS_CABOS_2027 = {
     {
       "type": "statement",
       "label": "The quick answer",
-      "text": "The best golf package in Los Cabos depends on the kind of trip, because a family trip, a couples trip and a bachelor trip need different things.",
+      "text": "The best golf package in Los Cabos depends on the kind of trip.",
       "more": "Our picks: Pueblo Bonito Rosé for an all-inclusive with Quivira (from $2,019 per person), Nobu Hotel Los Cabos for couples and championship golf at El Cardonal and Diamante Dunes (from $2,708), a Cocobay villa for large groups that want everything taken care of (from $1,427), and Montage Los Cabos or Chileno Bay Resort for a curated high-end trip with a private course (from $3,977). Each price covers 4 nights and 3 rounds in February 2027, checked on December 2, 2026."
     },
     {
@@ -116,7 +116,7 @@ export const LOS_CABOS_2027 = {
     },
     {
       "type": "p",
-      "text": "So every pick below had to get past both of us, with two questions. Is the golf worth the flight? And does the trip around it make sense for the money? A lot of Los Cabos resorts have a golf desk. Far fewer give you a reason to stay there."
+      "text": "Every pick below had to pass both of us on two questions: is the golf worth the flight, and does the trip around it make sense for the money?"
     },
     {
       "type": "winner",
@@ -127,7 +127,7 @@ export const LOS_CABOS_2027 = {
       "image": "/images/journal/los-cabos-2027/pueblo-bonito-rose.jpg",
       "alt": "Pueblo Bonito Rosé on Médano Beach",
       "caption": "Photo: Pueblo Bonito Rosé",
-      "text": "Plenty of places will sell you Quivira. The course only takes Pueblo Bonito guests, and Rosé is our pick: among the best-reviewed hotels in the group, far less than Pacifica, and on Médano Beach near downtown Cabo San Lucas. It's all-inclusive, and the package adds Solmar and Oleada.",
+      "text": "Many places sell Quivira, but the course only takes Pueblo Bonito guests. Of those hotels, Rosé is our pick: one of the best reviewed, far less than Pacifica, and on Médano Beach near downtown Cabo San Lucas. It's all-inclusive, and the package adds Solmar and Oleada.",
       "flip": false,
       "noEyebrow": true,
       "gallery": [
@@ -192,7 +192,7 @@ export const LOS_CABOS_2027 = {
       "image": "/images/journal/los-cabos-2027/nobu.jpg",
       "alt": "Nobu Hotel Los Cabos",
       "caption": "Photo: Nobu Hotel Los Cabos",
-      "text": "Nobu is inside Diamante, and staying there opens both Diamante courses: [El Cardonal](/destinations/los-cabos/courses/diamante-el-cardonal), the first course Tiger Woods designed and a PGA Tour venue, and [Diamante Dunes](/destinations/los-cabos/courses/diamante-dunes-course), which many rank as the best course in Mexico. This was the easiest call we made. One of us said Nobu, and the other said \"completely agree.\"",
+      "text": "Nobu is inside Diamante, and staying there opens both Diamante courses: [El Cardonal](/destinations/los-cabos/courses/diamante-el-cardonal), the first course Tiger Woods designed and a PGA Tour venue, and [Diamante Dunes](/destinations/los-cabos/courses/diamante-dunes-course), which many rank as the best course in Mexico. It was our easiest call: one of us said Nobu, and the other said \"completely agree.\"",
       "flip": true,
       "noEyebrow": true,
       "gallery": [
@@ -250,7 +250,7 @@ export const LOS_CABOS_2027 = {
       "image": "/media/stays/cocobay-villa/01.jpg",
       "alt": "Casa Hacienda, Cocobay",
       "caption": "Casa Hacienda, Cocobay · Photo: Cocobay",
-      "text": "Eight golfers, one house near the beach, and a chef if you want one. A group trip could fit in any category on this list, but for eight people, Cocobay wins.",
+      "text": "Eight golfers share one house near the beach, with a chef if you want one. For a group of eight, we'd pick Cocobay over every hotel on this list.",
       "flip": false,
       "noEyebrow": true,
       "gallery": [
@@ -271,7 +271,7 @@ export const LOS_CABOS_2027 = {
       "items": [
         {
           "who": "agent",
-          "text": "Cocobay is great at the houses. We're great at the golf. The group gets one plan instead of eight."
+          "text": "Cocobay runs the houses and we run the golf, so the group gets one plan instead of eight."
         },
         {
           "who": "player",
@@ -403,11 +403,11 @@ export const LOS_CABOS_2027 = {
     },
     {
       "type": "p",
-      "text": "No. Los Cabos has a clear line between private and public golf. The private clubs look after members, residents and guests of their own resorts first. That's why Quivira, Twin Dolphin, Chileno Bay and the Diamante courses only appear in this guide next to a hotel."
+      "text": "No. The private clubs look after members, residents and guests of their own resorts first, which is why Quivira, Twin Dolphin, Chileno Bay and the Diamante courses only appear in this guide next to a hotel."
     },
     {
       "type": "p",
-      "text": "That doesn't mean you need a membership to play well here. Club Campestre San José, Puerto Los Cabos, Solmar and the Cabo del Sol course all take outside players, with high-season green fees from $260 to about $400."
+      "text": "You can still play well without a membership. Club Campestre San José, Puerto Los Cabos, Solmar and the Cabo del Sol course all take outside players, with high-season green fees from $260 to about $400."
     },
     {
       "type": "voices",
@@ -441,7 +441,7 @@ export const LOS_CABOS_2027 = {
     },
     {
       "type": "p",
-      "text": "Cancún has one big advantage, and it's access. In Cancún and the Riviera Maya, you can play nearly every top course without being a member or staying at a particular hotel. If your group wants easy tee times everywhere, Cancún is simpler. If it wants the best golf, Los Cabos is worth the extra planning. [NOTA: cuando exista /journal/cabo-vs-cancun-golf, enlazarlo aquí]"
+      "text": "Cancún's advantage is access: in Cancún and the Riviera Maya, you can play nearly every top course without being a member or staying at a particular hotel. If your group wants easy tee times everywhere, Cancún is simpler. If it wants the best golf, Los Cabos is worth the extra planning. [NOTA: cuando exista /journal/cabo-vs-cancun-golf, enlazarlo aquí]"
     },
     {
       "type": "h2",
@@ -455,7 +455,7 @@ export const LOS_CABOS_2027 = {
     {
       "type": "cta",
       "heading": "Plan your Los Cabos golf trip with us",
-      "text": "Tell us who's going and when. One of us builds the trip, the other picks the rounds, and we'll send a proposal with current prices for your dates.",
+      "text": "Tell us who's going and when. One of us builds the trip and the other picks the rounds, and we'll send a proposal with current prices for your dates.",
       "href": "/trip-builder",
       "label": "Start your trip"
     },
