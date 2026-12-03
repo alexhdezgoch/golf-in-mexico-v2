@@ -533,7 +533,7 @@ const TripBuilder = () => {
               </span>
               <div className="flex items-center gap-5 mb-7">
                 <img
-                  src="/founders/pablo/01.jpg"
+                  src="/images/pablo-golf-bag-avatar.jpg"
                   alt="Pablo De La Mora"
                   className="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover border-2 border-[var(--c-gold)] shrink-0"
                 />
