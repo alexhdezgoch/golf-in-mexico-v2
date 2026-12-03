@@ -488,6 +488,20 @@ const readingBlock = ({ b, people, prev, next, facts }) => {
   }
 };
 
+/* Reading mode is for phones and tablets; from 1024px the article keeps its standard layout (Pablo, 2026-12-02). */
+const WIDE = "(min-width: 1024px)";
+const useWide = () => {
+  const [w, setW] = useState(() => typeof window !== "undefined" && window.matchMedia(WIDE).matches);
+  useEffect(() => {
+    const m = window.matchMedia(WIDE);
+    const on = () => setW(m.matches);
+    on();
+    m.addEventListener("change", on);
+    return () => m.removeEventListener("change", on);
+  }, []);
+  return w;
+};
+
 /* Reading mode's section list: a bar under the site header that stays while reading, naming the section in view. */
 const ReadingNav = ({ items }) => {
   const [active, setActive] = useState(null);
@@ -598,10 +612,11 @@ export const RArticle = () => {
       // The questions the article answers, as production marks them up (lost in the redesign, back 2026-11-05).
       ...(a.body.some((b) => b.type === "faq") ? [faqSchema(a.body.filter((b) => b.type === "faq").map(({ q, a: ans }) => ({ q, a: ans })))] : [])] : [],
   });
+  const wide = useWide();
   const toc = useMemo(() => (a ? a.body.filter((b) => b.type === "h2" || b.type === "winner").map((b) => ({ id: slug(b.h2 || b.text), text: b.h2 || b.text })) : []), [a]);
   if (!a) return null;
   const related = getRelatedArticles(a.relatedArticles);
-  const rd = !!a.reading;
+  const rd = !!a.reading && !wide;
   const glance = a.body.find((x) => x.type === "table");
 
   return (
