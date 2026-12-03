@@ -408,8 +408,21 @@ const Block = ({ b, air, rd, people, prev, next, facts }) => {
 };
 
 
-const Voice = ({ v, people }) => {
+const Voice = ({ v, people, rd }) => {
   const photo = people?.find((x) => x.name === (v.who === "player" ? "José Islas" : "Pablo De La Mora"))?.photo;
+  if (rd) {
+    // Phones and tablets (Pablo, 2026-12-03): a quote must read as a quote, not another paragraph. Light, larger,
+    // green, set off by a green rule (the /about quote style); the name below in the site's eyebrow style.
+    return (
+      <figure>
+        <blockquote className="font-light text-[20px] leading-[1.45] text-[var(--r-green)] border-l-2 border-[var(--r-green)] pl-4">“{inline(v.text)}”</blockquote>
+        <figcaption className="mt-3 pl-4 flex items-center gap-2.5 r-eyebrow text-[#6b6552]">
+          {photo && <img src={photo} alt="" className="w-7 h-7 rounded-full object-cover shrink-0" />}
+          <span>{v.who === "player" ? "José Islas" : "Pablo De La Mora"} · {v.who === "player" ? "The player" : "The agent"}</span>
+        </figcaption>
+      </figure>
+    );
+  }
   return (
     <figure>
       {/* Every quote set the same way, regular weight (Pablo, 2026-12-03). */}
@@ -425,9 +438,9 @@ const Voice = ({ v, people }) => {
 const readingBlock = ({ b, people, prev, next, facts }) => {
   switch (b.type) {
     case "p":
-      return <p className={`${col} ${RD_BODY} mb-6`}>{inline(b.text)}</p>;
+      return <p className={`${col} ${RD_BODY} mb-5`}>{inline(b.text)}</p>;
     case "h2":
-      return <h2 id={slug(b.text)} className={`${col} ${RD_H2} mt-16 md:mt-24 mb-5`}>{b.text}</h2>;
+      return <h2 id={slug(b.text)} className={`${col} ${RD_H2} mt-[72px] mb-4`}>{b.text}</h2>;
     case "winner":
       // Headline, the pictures, the facts at a glance (from the comparison table), then the reasoning.
       return (
@@ -449,7 +462,7 @@ const readingBlock = ({ b, people, prev, next, facts }) => {
     case "voices":
       return (
         <div className={`${col} my-10 md:my-12 flex flex-col gap-7`}>
-          {b.items.map((v, i) => <Voice key={i} v={v} people={people} />)}
+          {b.items.map((v, i) => <Voice key={i} v={v} people={people} rd />)}
         </div>
       );
     case "worth":
@@ -560,10 +573,10 @@ const WinnerGroup = ({ b, rest, rd, people, facts, n, total }) => {
   const id = slug(b.h2);
   const vs = voices?.items || [];
   return (
-    <section className="mt-20 md:mt-[140px] mb-8 md:mb-14">
+    <section className={rd ? "mt-[72px] mb-5" : "mt-20 md:mt-[140px] mb-8 md:mb-14"}>
       <span className="r-eyebrow text-[var(--r-ink-soft)] block mb-4 tabular-nums">Pick {n} of {total}</span>
       <h2 id={id} className={rd ? RD_H2 : "scroll-mt-28 r-title text-[26px] md:text-[32px] leading-[1.1] text-[var(--r-green)]"}>{b.h2}</h2>
-      <p className="mt-4 text-[15px] text-[var(--r-ink-soft)]">from <span className="text-[34px] md:text-[44px] leading-none font-extrabold tabular-nums text-[var(--r-green)] align-[-0.08em]">{b.from}</span> per person</p>
+      <p className={`${rd ? "mt-2" : "mt-4"} text-[15px] text-[var(--r-ink-soft)]`}>from <span className="text-[34px] md:text-[44px] leading-none font-extrabold tabular-nums text-[var(--r-green)] align-[-0.08em]">{b.from}</span> per person</p>
       <div className="mt-8 md:mt-10"><Thumbs items={pics} aspect="aspect-[4/3] md:aspect-[3/2]" /></div>
       <div className="mt-10 md:mt-12 flex flex-col gap-8 md:grid md:grid-cols-[minmax(0,1fr)_200px] md:gap-12">
         {b.text && <p className={BODY}>{inline(b.text)}</p>}
@@ -573,7 +586,7 @@ const WinnerGroup = ({ b, rest, rd, people, facts, n, total }) => {
       <div className="mt-10 md:mt-12 border-t border-[rgba(30,57,43,0.15)]">
         {vs.map((v, i) => (
           <Fold key={i} name={id} title={`${who(v).first}'s take (${who(v).role})`}>
-            <Voice v={v} people={people} />
+            <Voice v={v} people={people} rd={rd} />
           </Fold>
         ))}
         {pkg && (
@@ -735,7 +748,7 @@ export const RArticle = () => {
         let k = i + 1;
         while (k < a.body.length && a.body[k].type === "p") { ps.push(a.body[k]); k += 1; }
         out.push(
-          <aside key={i} className="max-w-[64ch] mt-16 md:mt-24 mb-6 bg-[var(--r-cream-2)] px-6 md:px-8 py-7">
+          <aside key={i} className={`max-w-[64ch] ${rd ? "mt-[72px]" : "mt-16 md:mt-24"} mb-6 bg-[var(--r-cream-2)] px-6 md:px-8 py-7`}>
             <h2 id={slug(b.text)} className="scroll-mt-36 text-[15px] font-semibold text-[var(--r-green)] mb-3">{b.text}</h2>
             {ps.map((x, j) => <p key={j} className="r-body text-[15px] leading-[1.65] text-[var(--r-ink-soft)] mt-2">{inline(x.text)}</p>)}
           </aside>,
