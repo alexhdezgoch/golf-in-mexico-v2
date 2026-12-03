@@ -1,7 +1,7 @@
 // ------- PLANNING · WHO CAN PLAN A GOLF TRIP TO MEXICO (PREVIEW, NOT PUBLISHED) -------
 // Source text: CLAUDE CODE/blog/journal-articulo-1-who-can-plan.md ("Texto del artículo", FAQ and sources), 2026-12-03.
 // Simpler than Los Cabos (call of Dec 2): text, the options table, the 4 steps, two quotes, the checklist, FAQ, sources.
-// [VERIFICAR …] and [PROPUESTA …] notes stay highlighted until Pablo and José confirm them; photos are placeholders.
+// [VERIFICAR …] and [PROPUESTA …] notes stay highlighted until Pablo and José confirm them; photos from Pablo (2026-12-03).
 
 export const WHO_CAN_PLAN = {
   "slug": "who-can-plan-a-golf-trip-to-mexico",
@@ -11,7 +11,7 @@ export const WHO_CAN_PLAN = {
   "excerpt": "We're a golf agent and a pro golfer who live golf in Mexico. Who can plan your group's trip, how we do it, and how to check any planner.",
   "metaTitle": "Who Can Plan a Golf Trip to Mexico? A Golf Agent and a Pro",
   "metaDescription": "We're a golf agent and a pro golfer who live golf in Mexico. Who can plan your group's trip, how we do it, and how to check any planner.",
-  "heroPlaceholder": "[VERIFICAR] Cover photo: a group on a golf course (horizontal)",
+  "heroImage": "/images/journal/who-can-plan-cover-fairway-mountains.jpg",
   "author": {
     "name": "Pablo De La Mora",
     "role": "The agent"
@@ -147,6 +147,12 @@ export const WHO_CAN_PLAN = {
       ]
     },
     {
+      "type": "image",
+      "src": "/images/journal/who-can-plan-golf-bag-on-the-fairway.jpg",
+      "alt": "Two golfers choosing a club from a carry bag on a tree-lined fairway",
+      "caption": "Photo: GOLF° IN MEXICO°"
+    },
+    {
       "type": "h2",
       "text": "How each golfer pays"
     },
@@ -168,8 +174,9 @@ export const WHO_CAN_PLAN = {
     },
     {
       "type": "image",
-      "placeholder": "[VERIFICAR] Photo: Pablo and José at a tournament or on a course",
-      "alt": ""
+      "src": "/images/journal/who-can-plan-tee-by-the-lake.jpg",
+      "alt": "Two golfers waiting on a tee beside a lake",
+      "caption": "Photo: GOLF° IN MEXICO°"
     },
     {
       "type": "h2",
@@ -196,15 +203,15 @@ export const WHO_CAN_PLAN = {
         },
         {
           "title": "Public reviews",
-          "text": "[Trustpilot](https://www.trustpilot.com/review/golf-in-mexico.com) [VERIFICAR the link and the current number of reviews]."
+          "text": "[Trustpilot](https://www.trustpilot.com/review/golf-in-mexico.com)."
         },
         {
           "title": "The people who follow them",
-          "text": "Look at who follows us on [Instagram](https://www.instagram.com/golf.inmexico/) [VERIFICAR: link de la cuenta]: players such as Abraham Ancer and Álvaro Ortiz. [VERIFICAR: nombres; en el transcript se entiende \"Stepen Malvon, Abraham, Ángela Aora, Álvaro Ortiz\"]"
+          "text": "Look at who follows us on [Instagram](https://www.instagram.com/golf.inmexico/): players such as Abraham Ancer and Álvaro Ortiz. [VERIFICAR: nombres; en el transcript se entiende \"Stepen Malvon, Abraham, Ángela Aora, Álvaro Ortiz\"]"
         },
         {
           "title": "A company registered in Mexico",
-          "text": "[VERIFICAR whether you want to show it] Soluciones Deportivas BKT, S.A.S. de C.V."
+          "text": "Soluciones Deportivas BKT, S.A.S. de C.V."
         }
       ]
     },
