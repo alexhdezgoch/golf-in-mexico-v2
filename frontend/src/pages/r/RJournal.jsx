@@ -126,6 +126,17 @@ const Block = ({ b, air, rd, people, prev, next, facts }) => {
         </figure>
       );
     case "list":
+      // ordered: steps, numbered in the body text style (who-can-plan, 2026-12-03).
+      if (b.ordered) return (
+        <ol className={`${col} flex flex-col gap-4 mb-8`}>
+          {b.items.map((x, i) => (
+            <li key={i} className={`${BODY} grid grid-cols-[28px_1fr]`}>
+              <span aria-hidden="true" className="font-semibold text-[var(--r-green)] tabular-nums">{i + 1}.</span>
+              <span>{x.title && <strong className="font-semibold text-[var(--r-green)]">{x.title}: </strong>}{inline(x.text)}</span>
+            </li>
+          ))}
+        </ol>
+      );
       return (
         <ul className={`${col} flex flex-col gap-4 mb-8`}>
           {b.items.map((x, i) => (
@@ -785,10 +796,14 @@ export const RArticle = () => {
         </div>
       </header>
 
-      {/* The picture, full width */}
+      {/* The picture, full width; a draft without one shows its note in a cream band instead. */}
+      {a.heroImage ? (
       <div className="h-[62vh] md:h-[100vh] max-h-[900px] overflow-hidden bg-[var(--r-green)]">
         <img src={a.heroImage} alt={a.title} className="w-full h-full object-cover" />
       </div>
+      ) : a.heroPlaceholder ? (
+      <div className="h-[36vh] md:h-[50vh] bg-[var(--r-cream-2)] flex items-center justify-center p-6 text-center">{inline(a.heroPlaceholder)}</div>
+      ) : null}
 
       {/* Text beside the sticky jump list */}
       <div data-article-body className="px-5 md:px-10 pt-[70px] md:pt-[100px] pb-10">
