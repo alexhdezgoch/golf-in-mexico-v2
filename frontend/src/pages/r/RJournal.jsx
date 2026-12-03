@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useParams } from "react-router-dom";
 import { useSeo, breadcrumbSchema, articleSchema, faqSchema, SITE_URL } from "@/hooks/useSeo";
@@ -15,6 +15,12 @@ const slug = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").rep
 const typeLabel = (a) => (TYPES.find((t) => t.slug === a.articleType || t.slug === `${a.articleType}s`) || {}).label || a.articleType;
 
 const col = "max-w-[720px]";
+
+/* Reading mode (2026-12-02, articles marked "reading"): the brand's colours and typeface, set for reading first:
+   one column of about 65 characters, 17-18px regular text with 1.6 leading, darker ink, headings in sentence case,
+   whitespace instead of rules, and a sticky "Jump to" bar instead of the side list. */
+const RD_BODY = "r-body text-[17px] md:text-[18px] leading-[1.6] font-normal text-[#2b2820]";
+const RD_H2 = "scroll-mt-36 r-title normal-case tracking-[-0.01em] text-[26px] md:text-[32px] leading-[1.15] text-[var(--r-green)]";
 
 /* "[VERIFICAR …]", "[PROPUESTA …]" and "[NOTA …]" notes in a draft show highlighted, so whoever reviews it sees what still needs confirming; a published article has none. */
 const NOTE = /(\[(?:VERIFICAR|PROPUESTA|NOTA)[^\]]*\])/g;
@@ -41,7 +47,7 @@ const links = (text) =>
     : text;
 
 /* A winner's pictures (hotel first, then its courses): swipe or use the arrows; every picture stays in the HTML. */
-const Gallery = ({ items }) => {
+const Gallery = ({ items, aspect = "aspect-[4/3] md:aspect-[4/5]" }) => {
   const ref = useRef(null);
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -58,7 +64,7 @@ const Gallery = ({ items }) => {
       <div className="relative">
         <div ref={ref} data-lenis-prevent-horizontal className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide">
           {items.map((x) => (
-            <img key={x.src} src={x.src} alt={x.alt || ""} loading="lazy" className="snap-start shrink-0 w-full aspect-[4/5] object-cover bg-[var(--r-cream-2)]" style={x.position ? { objectPosition: x.position } : undefined} />
+            <img key={x.src} src={x.src} alt={x.alt || ""} loading="lazy" className={`snap-start shrink-0 w-full ${aspect} object-cover bg-[var(--r-cream-2)]`} style={x.position ? { objectPosition: x.position } : undefined} />
           ))}
         </div>
         {items.length > 1 && (
@@ -80,7 +86,11 @@ const Gallery = ({ items }) => {
   );
 };
 
-const Block = ({ b, air, people }) => {
+const Block = ({ b, air, rd, people, prev, next, facts }) => {
+  if (rd) {
+    const r = readingBlock({ b, people, prev, next, facts });
+    if (r !== undefined) return r;
+  }
   switch (b.type) {
     case "lead":
       // With a label, the lead is the article's short answer, set apart in a box at the top.
@@ -90,12 +100,12 @@ const Block = ({ b, air, people }) => {
           <p className="r-body text-[18px] md:text-[20px] leading-[1.6] text-[var(--r-green)]">{inline(b.text)}</p>
         </div>
       ) : (
-        <p className={`${col} r-body text-[19px] md:text-[21px] leading-[1.6] text-[var(--r-green)] mb-10`}>{inline(b.text)}</p>
+        <p className={`${col} r-body text-[20px] md:text-[21px] leading-[1.6] text-[var(--r-green)] mb-10`}>{inline(b.text)}</p>
       );
     case "p":
-      return <p className={`${air ? "max-w-[64ch]" : col} r-body text-[16px] leading-[1.8] ${air ? "mb-7" : "mb-6"}`}>{inline(b.text)}</p>;
+      return <p className={`${air ? "max-w-[64ch]" : col} r-body text-[16px] leading-[1.65] md:leading-[1.8] font-normal md:font-light ${air ? "mb-7" : "mb-6"}`}>{inline(b.text)}</p>;
     case "h2":
-      return <h2 id={slug(b.text)} className={`${col} scroll-mt-28 r-title text-[22px] md:text-[26px] text-[var(--r-green)] ${air ? "mt-28 md:mt-[140px] mb-8" : "mt-16 mb-6"}`}>{b.text}</h2>;
+      return <h2 id={slug(b.text)} className={`${col} scroll-mt-28 r-title text-[24px] md:text-[26px] text-[var(--r-green)] ${air ? "mt-16 md:mt-[140px] mb-6 md:mb-8" : "mt-16 mb-6"}`}>{b.text}</h2>;
     case "h3":
       return <h3 className={`${col} r-title text-[17px] text-[var(--r-green)] ${air ? "mt-14 mb-5" : "mt-10 mb-4"}`}>{b.text}</h3>;
     case "divider":
@@ -156,10 +166,10 @@ const Block = ({ b, air, people }) => {
     case "statement":
       // The short answer as an open statement (no box): large, centred, with air around it.
       return (
-        <div className="max-w-[680px] mx-auto text-center mt-6 md:mt-10 mb-24 md:mb-[140px]">
+        <div className="max-w-[680px] mx-auto text-center mt-6 md:mt-10 mb-16 md:mb-[140px]">
           <span className="r-eyebrow text-[var(--r-ink-soft)] block mb-6">{b.label}</span>
           <p className="r-body text-[20px] md:text-[24px] leading-[1.55] text-[var(--r-green)]">{inline(b.text)}</p>
-          {b.more && <p className="r-body text-[16px] md:text-[17px] leading-[1.75] text-[var(--r-ink)] text-left max-w-[60ch] mx-auto mt-8">{inline(b.more)}</p>}
+          {b.more && <p className="r-body text-[16px] md:text-[17px] leading-[1.65] md:leading-[1.75] font-normal md:font-light text-[var(--r-ink)] text-left max-w-[60ch] mx-auto mt-8">{inline(b.more)}</p>}
         </div>
       );
     case "picks":
@@ -181,24 +191,24 @@ const Block = ({ b, air, people }) => {
             <Gallery items={b.gallery} />
           ) : (
             <>
-              <img src={b.image} alt={b.alt || ""} loading="lazy" className="w-full aspect-[4/5] object-cover bg-[var(--r-cream-2)]" />
+              <img src={b.image} alt={b.alt || ""} loading="lazy" className="w-full aspect-[4/3] md:aspect-[4/5] object-cover bg-[var(--r-cream-2)]" />
               {b.caption && <figcaption className="mt-2 text-[13px] text-[var(--r-ink-soft)]">{inline(b.caption)}</figcaption>}
             </>
           )}
         </figure>
       );
       const text = (
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-4 md:gap-5">
           {!b.noEyebrow && <span className="r-eyebrow text-[var(--r-ink-soft)]">{b.n} · {b.category}</span>}
           <h2 id={slug(b.h2)} className="scroll-mt-28 r-title text-[24px] md:text-[28px] lg:text-[26px] leading-[1.15] text-[var(--r-green)]">{b.h2}</h2>
-          <span className="text-[14px] text-[var(--r-ink-soft)]">
-            from <span className="text-[22px] font-extrabold tabular-nums text-[var(--r-green)]">{b.from}</span> per person
+          <span className="text-[13px] md:text-[14px] text-[var(--r-ink-soft)]">
+            from <span className="text-[24px] md:text-[22px] font-extrabold tabular-nums text-[var(--r-green)]">{b.from}</span> per person
           </span>
-          {b.text && <p className="r-body text-[16px] leading-[1.8]">{inline(b.text)}</p>}
+          {b.text && <p className="r-body text-[16px] leading-[1.65] md:leading-[1.8] font-normal md:font-light">{inline(b.text)}</p>}
         </div>
       );
       return (
-        <section className="mt-28 md:mt-[150px] mb-10 md:mb-14 pt-14 md:pt-20 border-t border-[rgba(30,57,43,0.2)] flex flex-col gap-10 lg:flex-row lg:items-center lg:gap-12">
+        <section className="mt-16 md:mt-[150px] mb-8 md:mb-14 md:pt-20 md:border-t border-[rgba(30,57,43,0.2)] flex flex-col gap-6 md:gap-10 lg:flex-row lg:items-center lg:gap-12">
           {b.flip ? <>{text}{pic}</> : <>{pic}{text}</>}
         </section>
       );
@@ -206,13 +216,13 @@ const Block = ({ b, air, people }) => {
     case "worth":
       // Other hotels we'd consider: name and courses, two lines at most each.
       return (
-        <div className={`${col} my-14 md:my-16`}>
+        <div className={`${col} ${prev?.type === "packages" && prev.collapsed ? "hidden peer-open:block md:block mt-6 mb-10" : "my-10"} md:my-16`}>
           <span className="r-eyebrow text-[var(--r-ink-soft)] block mb-2">{b.label}</span>
           <ul className="border-t border-[rgba(30,57,43,0.2)]">
             {b.items.map((x) => (
               <li key={x.title} className="border-b border-[rgba(30,57,43,0.2)] py-5">
-                <span className="block r-title text-[15px] text-[var(--r-green)] mb-1.5">{x.title}</span>
-                <span className="block r-body text-[15px] max-w-[64ch]">{inline(x.text)}</span>
+                <span className="block r-title text-[16px] md:text-[15px] text-[var(--r-green)] mb-1.5">{x.title}</span>
+                <span className="block r-body text-[16px] md:text-[15px] font-normal md:font-light max-w-[64ch]">{inline(x.text)}</span>
               </li>
             ))}
           </ul>
@@ -274,7 +284,7 @@ const Block = ({ b, air, people }) => {
       // Stay and play packages side by side: a table from md up, a card per package on phones. The total per person is what readers scan for.
       const total = (x, big) =>
         x.total ? (
-          <span className={`font-extrabold tabular-nums text-[var(--r-green)] ${big ? "text-[26px] leading-none" : "text-[18px]"}`}>
+          <span className={`font-extrabold tabular-nums text-[var(--r-green)] ${big ? "text-[24px] leading-none" : "text-[18px]"}`}>
             <span className="r-eyebrow font-normal text-[var(--r-ink-soft)] mr-1.5 align-middle">from</span>{x.total}
           </span>
         ) : (
@@ -283,10 +293,10 @@ const Block = ({ b, air, people }) => {
       const Wrap = b.collapsed ? "details" : "figure";
       return (
         // collapsed: the price breakdown folds under "See the prices" (still in the page's HTML for search engines).
-        <Wrap className={`${col} ${b.collapsed ? "my-14 md:my-16 group border-y border-[rgba(30,57,43,0.2)] py-5" : "my-10"}`}>
+        <Wrap className={`${col} ${b.collapsed ? `my-8 md:my-16 group ${next?.type === "worth" ? "peer" : ""} border-y border-[rgba(30,57,43,0.2)] py-5` : "my-10"}`}>
           {b.collapsed ? (
             <summary className="r-hit cursor-pointer list-none flex justify-between items-center gap-4">
-              <span className="r-eyebrow text-[var(--r-green)]">See the prices · {b.caption}</span>
+              <span className={rd ? "text-[15px] font-semibold text-[var(--r-green)]" : "r-eyebrow text-[var(--r-green)]"}>{next?.type === "worth" && <span className="md:hidden">Prices and alternatives</span>}<span className={next?.type === "worth" ? "hidden md:inline" : ""}>{rd ? "See the price breakdown" : `See the prices · ${b.caption}`}</span></span>
               <span aria-hidden="true" className="text-[var(--r-green)] group-open:rotate-45 transition-transform">+</span>
             </summary>
           ) : (
@@ -328,7 +338,7 @@ const Block = ({ b, air, people }) => {
                   </div>
                   {x.tag && <span className="shrink-0 bg-[var(--r-green)] text-[var(--r-cream)] r-eyebrow px-2 py-0.5">{x.tag}</span>}
                 </div>
-                <p className="r-body text-[14px] mt-3">{x.courses}</p>
+                <p className="r-body text-[13px] font-normal mt-3">{x.courses}</p>
                 <div className="mt-4 pt-4 border-t border-[#e8e4d6] flex items-end justify-between gap-3">
                   <span className="text-[12px] text-[var(--r-ink-soft)] leading-[1.7]">Stay {x.stayPrice}<br />Golf {x.golf}</span>
                   <span className="text-right">{total(x, true)}</span>
@@ -336,21 +346,22 @@ const Block = ({ b, air, people }) => {
               </div>
             ))}
           </div>
-          {b.note && <p className="r-body text-[15px] leading-[1.7] mt-6 max-w-[64ch]">{inline(b.note)}</p>}
+          {b.note && <p className="r-body text-[16px] md:text-[15px] leading-[1.65] md:leading-[1.7] font-normal md:font-light mt-6 max-w-[64ch]">{inline(b.note)}</p>}
         </Wrap>
       );
     }
     case "voices":
       // "The agent" and "The player" in their own words, set like the destination guides' voices (GuideVoices.jsx).
       return (
-        <div className={`${col} my-16 md:my-20 grid gap-10 md:gap-12 ${b.items.length > 1 ? "md:grid-cols-2" : ""}`}>
+        <div className={`${col} my-10 md:my-20 grid gap-7 md:gap-12 border-t md:border-t-0 border-[rgba(30,57,43,0.2)] pt-7 md:pt-0 ${b.items.length > 1 ? "md:grid-cols-2" : ""}`}>
           {b.items.map((v, i) => (
-            <figure key={i} className="flex flex-col gap-4 border-t border-[rgba(30,57,43,0.2)] pt-6">
-              <figcaption className="flex items-center gap-3 r-eyebrow text-[var(--r-ink-soft)]">
-                {(() => { const p = people?.find((x) => x.name === (v.who === "player" ? "José Islas" : "Pablo De La Mora"))?.photo; return p ? <img src={p} alt="" className="w-9 h-9 rounded-full object-cover shrink-0" /> : null; })()}
-                {v.who === "player" ? "The player · José Islas" : "The agent · Pablo De La Mora"}
+            <figure key={i} className="flex flex-col gap-3 md:gap-4 md:border-t border-[rgba(30,57,43,0.2)] md:pt-6">
+              <figcaption className="flex items-center gap-3 text-[var(--r-ink-soft)]">
+                {(() => { const p = people?.find((x) => x.name === (v.who === "player" ? "José Islas" : "Pablo De La Mora"))?.photo; return p ? <img src={p} alt="" className="w-8 h-8 md:w-9 md:h-9 rounded-full object-cover shrink-0" /> : null; })()}
+                <span className="md:hidden text-[13px]"><span className="font-medium text-[var(--r-green)]">{v.who === "player" ? "José" : "Pablo"}</span> · {v.who === "player" ? "The player" : "The agent"}</span>
+                <span className="hidden md:inline r-eyebrow">{v.who === "player" ? "The player · José Islas" : "The agent · Pablo De La Mora"}</span>
               </figcaption>
-              <blockquote className="r-title normal-case text-[17px] md:text-[18px] leading-[1.45] text-[var(--r-green)]">“{inline(v.text)}”</blockquote>
+              <blockquote className="r-title normal-case text-[17px] md:text-[18px] leading-[1.45] font-semibold md:font-extrabold text-[var(--r-green)]">“{inline(v.text)}”</blockquote>
             </figure>
           ))}
         </div>
@@ -372,10 +383,10 @@ const Block = ({ b, air, people }) => {
     case "faq":
       return (
         <details className={`${col} group mb-0`}>
-          <summary className="r-hit cursor-pointer list-none flex justify-between gap-6 border-b border-[rgba(30,57,43,0.2)] py-5 r-title text-[14px] text-[var(--r-green)]">
+          <summary className="r-hit cursor-pointer list-none flex justify-between gap-6 border-b border-[rgba(30,57,43,0.2)] py-5 r-title text-[16px] md:text-[14px] leading-[1.3] md:leading-[1.08] text-[var(--r-green)]">
             {b.q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
           </summary>
-          <p className="r-body text-[15px] py-4 max-w-[64ch]">{inline(b.a)}</p>
+          <p className="r-body text-[16px] md:text-[15px] leading-[1.65] md:leading-[1.7] font-normal md:font-light py-4 max-w-[64ch]">{inline(b.a)}</p>
         </details>
       );
     case "cta":
@@ -394,6 +405,124 @@ const Block = ({ b, air, people }) => {
   }
 };
 
+
+const Voice = ({ v, people, lead }) => {
+  const photo = people?.find((x) => x.name === (v.who === "player" ? "José Islas" : "Pablo De La Mora"))?.photo;
+  return (
+    <figure className={lead ? "border-l-4 border-[var(--r-green)] pl-5" : "pl-6"}>
+      <blockquote className={lead ? "text-[20px] md:text-[22px] leading-[1.4] font-semibold text-[var(--r-green)]" : "text-[17px] md:text-[18px] leading-[1.6] text-[#2b2820]"}>“{inline(v.text)}”</blockquote>
+      <figcaption className="mt-3 flex items-center gap-2.5 text-[14px] text-[var(--r-ink-soft)]">
+        {photo && <img src={photo} alt="" className="w-7 h-7 rounded-full object-cover shrink-0" />}
+        <span><span className="font-medium text-[var(--r-green)]">{v.who === "player" ? "José Islas" : "Pablo De La Mora"}</span>, {v.who === "player" ? "the player" : "the agent"}</span>
+      </figcaption>
+    </figure>
+  );
+};
+
+const readingBlock = ({ b, people, prev, next, facts }) => {
+  switch (b.type) {
+    case "p":
+      return <p className={`${col} ${RD_BODY} mb-6`}>{inline(b.text)}</p>;
+    case "h2":
+      return <h2 id={slug(b.text)} className={`${col} ${RD_H2} mt-16 md:mt-24 mb-5`}>{b.text}</h2>;
+    case "winner":
+      // Headline, the pictures, the facts at a glance (from the comparison table), then the reasoning.
+      return (
+        <section className="mt-16 md:mt-24 mb-8 flex flex-col gap-5 md:gap-6">
+          <h2 id={slug(b.h2)} className={RD_H2}>{b.h2}</h2>
+          <figure>
+            {b.gallery ? <Gallery items={b.gallery} aspect="aspect-[4/3]" /> : <img src={b.image} alt={b.alt || ""} loading="lazy" className="w-full aspect-[4/3] object-cover bg-[var(--r-cream-2)]" />}
+          </figure>
+          <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2.5 bg-[var(--r-cream-2)] px-5 py-4 text-[15px] md:text-[16px] leading-[1.45]">
+            {facts && [["Best for", facts[0]], ["Where you stay", facts[1]], ["Where you play", facts[2]]].map(([k, v]) => (
+              <Fragment key={k}><dt className="text-[var(--r-ink-soft)]">{k}</dt><dd className="text-[var(--r-green)] font-medium">{inline(v)}</dd></Fragment>
+            ))}
+            <dt className="text-[var(--r-ink-soft)] self-baseline">From</dt>
+            <dd className="text-[var(--r-green)] self-baseline"><span className="text-[22px] font-extrabold tabular-nums">{b.from}</span> per person</dd>
+          </dl>
+          {b.text && <p className={RD_BODY}>{inline(b.text)}</p>}
+        </section>
+      );
+    case "voices":
+      return (
+        <div className={`${col} my-10 md:my-12 flex flex-col gap-7`}>
+          {b.items.map((v, i) => <Voice key={i} v={v} people={people} lead={i === 0} />)}
+        </div>
+      );
+    case "worth":
+      return (
+        <div className={`${col} ${prev?.type === "packages" && prev.collapsed ? "hidden peer-open:block md:block mt-6 mb-10" : "my-10"} md:my-12`}>
+          <span className="block text-[15px] font-semibold text-[var(--r-green)] mb-3">{b.label}</span>
+          <ul className="flex flex-col gap-5">
+            {b.items.map((x) => (
+              <li key={x.title}>
+                <span className="block text-[17px] font-semibold text-[var(--r-green)] mb-1">{x.title}</span>
+                <span className={`block ${RD_BODY}`}>{inline(x.text)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    case "faq":
+      return (
+        <details className={`${col} group`}>
+          <summary className="r-hit cursor-pointer list-none flex justify-between gap-6 border-b border-[rgba(30,57,43,0.15)] py-4 text-[17px] leading-[1.35] font-semibold text-[var(--r-green)]">
+            {b.q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
+          </summary>
+          <p className={`${RD_BODY} py-4`}>{inline(b.a)}</p>
+        </details>
+      );
+    case "statement":
+      return (
+        <div className="max-w-[680px] mx-auto text-center mt-6 md:mt-10 mb-16 md:mb-24">
+          <span className="r-eyebrow text-[var(--r-ink-soft)] block mb-6">{b.label}</span>
+          <p className="r-body text-[21px] md:text-[24px] leading-[1.5] font-normal text-[var(--r-green)]">{inline(b.text)}</p>
+          {b.more && <p className={`${RD_BODY} text-left mt-8`}>{inline(b.more)}</p>}
+        </div>
+      );
+    case "table":
+      // The comparison is shown, not only kept for search engines.
+      return <Block b={{ ...b, srOnly: false }} />;
+    default:
+      return undefined;
+  }
+};
+
+/* Reading mode's section list: a bar under the site header that stays while reading, naming the section in view. */
+const ReadingNav = ({ items }) => {
+  const [active, setActive] = useState(null);
+  const ref = useRef(null);
+  useEffect(() => {
+    // The section in view is the last heading above a line a third of the way down the screen.
+    const on = () => {
+      const line = window.innerHeight / 3;
+      let cur = null;
+      items.forEach((i) => { const el = document.getElementById(i.id); if (el && el.getBoundingClientRect().top < line) cur = i.id; });
+      setActive(cur);
+    };
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [items]);
+  const cur = items.find((i) => i.id === active);
+  return (
+    <nav aria-label="In this article" className="sticky top-[var(--rd-top,64px)] md:top-[76px] z-[40] -mx-5 md:mx-0 mb-10 bg-[var(--r-cream)] border-b border-[rgba(30,57,43,0.15)]">
+      <details ref={ref} className="group px-5 md:px-0">
+        <summary className="r-hit cursor-pointer list-none flex items-center justify-between gap-4 py-3 text-[14px]">
+          <span className="min-w-0 truncate"><span className="text-[var(--r-ink-soft)]">Jump to</span>{cur && <span className="text-[var(--r-green)] font-medium"> · {cur.text}</span>}</span>
+          <span aria-hidden="true" className="text-[var(--r-green)] text-[18px] leading-none group-open:rotate-45 transition-transform">+</span>
+        </summary>
+        <ol data-lenis-prevent className="pb-4 flex flex-col max-h-[60vh] overflow-y-auto">
+          {items.map((i) => (
+            <li key={i.id}>
+              <a href={`#${i.id}`} onClick={() => { if (ref.current) ref.current.open = false; }} className={`block py-2 text-[15px] ${active === i.id ? "text-[var(--r-green)] font-medium" : "text-[var(--r-ink-soft)] hover:text-[var(--r-green)]"}`}>{i.text}</a>
+            </li>
+          ))}
+        </ol>
+      </details>
+    </nav>
+  );
+};
 
 /* How far into a long article the reader is: a thin bar along the top (articles marked longRead). */
 const ReadingProgress = () => {
@@ -472,6 +601,8 @@ export const RArticle = () => {
   const toc = useMemo(() => (a ? a.body.filter((b) => b.type === "h2" || b.type === "winner").map((b) => ({ id: slug(b.h2 || b.text), text: b.h2 || b.text })) : []), [a]);
   if (!a) return null;
   const related = getRelatedArticles(a.relatedArticles);
+  const rd = !!a.reading;
+  const glance = a.body.find((x) => x.type === "table");
 
   return (
     <main data-testid="page-article" className="bg-[var(--r-cream)] text-[var(--r-ink)]">
@@ -491,7 +622,7 @@ export const RArticle = () => {
               a.author?.photo && <img src={a.author.photo} alt="" className="w-12 h-12 rounded-full object-cover ring-1 ring-[rgba(251,249,243,0.4)]" />
             )}
             <div className="text-left">
-              <div className="text-[14px] font-semibold">{a.authors ? a.authors.map((x) => x.name).join(" & ") : a.author?.name}</div>
+              <div className="text-[13px] md:text-[14px] font-semibold">{a.authors ? a.authors.map((x) => x.name).join(" & ") : a.author?.name}</div>
               <div className="text-[12px] opacity-75">{a.authors ? a.authors.map((x) => x.role).join(" & ") : a.author?.role} · {a.pricesChecked ? `Prices checked ${a.pricesChecked}` : `Updated ${a.updated}`} · {a.readTimeMinutes} min read</div>
             </div>
           </div>
@@ -505,17 +636,21 @@ export const RArticle = () => {
 
       {/* Text beside the sticky jump list */}
       <div data-article-body className="px-5 md:px-10 pt-[70px] md:pt-[100px] pb-10">
-        <div className="max-w-[1120px] mx-auto lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-[80px]">
+        <div className={rd ? "max-w-[720px] mx-auto" : "max-w-[1120px] mx-auto lg:grid lg:grid-cols-[minmax(0,1fr)_260px] lg:gap-[80px]"}>
+          {rd ? <ReadingNav items={toc} /> : (
           <details className="lg:hidden mb-10 border-y border-[rgba(30,57,43,0.2)] py-4">
             <summary className="r-hit cursor-pointer list-none r-eyebrow text-[var(--r-green)] flex justify-between">Jump to a section <span aria-hidden="true">+</span></summary>
             <ol className="mt-4 flex flex-col gap-2">
-              {toc.map((i) => <li key={i.id}><a href={`#${i.id}`} className="text-[14px] text-[var(--r-green)]">{i.text}</a></li>)}
+              {toc.map((i) => <li key={i.id}><a href={`#${i.id}`} className="text-[16px] text-[var(--r-green)]">{i.text}</a></li>)}
             </ol>
           </details>
-          <article className="min-w-0">{a.body.map((b, i) => <Block key={i} b={b} air={a.layout === "longread"} people={a.authors} />)}</article>
+          )}
+          <article className="min-w-0">{a.body.map((b, i) => <Block key={i} b={b} air={a.layout === "longread"} rd={rd} people={a.authors} prev={a.body[i - 1]} next={a.body[i + 1]} facts={rd && b.type === "winner" ? glance?.rows[a.body.slice(0, i).filter((x) => x.type === "winner").length] : undefined} />)}</article>
+          {!rd && (
           <aside className="hidden lg:block">
             <div className="sticky top-[110px]"><Jumper items={toc} /></div>
           </aside>
+          )}
         </div>
       </div>
 
