@@ -66,7 +66,7 @@ const RLanding = () => {
         </ul>
       </GreenBand>
 
-      <Split id="ad-fix" image="/media/team/pablo-tour.jpg" alt="Pablo De La Mora walking a PGA TOUR round with players" flip>
+      <Split id="ad-fix" image="/images/pablo-golf-bag-lake.jpg" alt="Pablo De La Mora walking with his golf bag" position="48% center" flip>
         <h2 className="r-title text-[26px] md:text-[32px] text-[var(--r-green)]">The Tour Standard</h2>
         <p className="r-body text-[16px] text-[var(--r-green)]">One coordinated itinerary. Zero logistical friction.</p>
         <ul className="flex flex-col gap-4">

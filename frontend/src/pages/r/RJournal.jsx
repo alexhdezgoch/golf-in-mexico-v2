@@ -19,7 +19,9 @@ const col = "max-w-[720px]";
 /* Reading mode (2026-12-02, articles marked "reading"): the brand's colours and typeface, set for reading first:
    one column of about 65 characters, 17-18px regular text with 1.6 leading, darker ink, headings in sentence case,
    whitespace instead of rules, and a sticky "Jump to" bar instead of the side list. */
-const RD_BODY = "r-body text-[17px] md:text-[18px] leading-[1.6] font-normal text-[#2b2820]";
+/* Running text in both modes: regular weight, full ink, 17/18px, airy leading (Pablo, 2026-12-03: design over length). */
+const BODY = "r-body text-[17px] md:text-[18px] leading-[1.7] font-normal text-[#2b2820]";
+const RD_BODY = BODY;
 const RD_H2 = "scroll-mt-36 r-title normal-case tracking-[-0.01em] text-[26px] md:text-[32px] leading-[1.15] text-[var(--r-green)]";
 
 /* "[VERIFICAR …]", "[PROPUESTA …]" and "[NOTA …]" notes in a draft show highlighted, so whoever reviews it sees what still needs confirming; a published article has none. */
@@ -103,7 +105,7 @@ const Block = ({ b, air, rd, people, prev, next, facts }) => {
         <p className={`${col} r-body text-[20px] md:text-[21px] leading-[1.6] text-[var(--r-green)] mb-10`}>{inline(b.text)}</p>
       );
     case "p":
-      return <p className={`${air ? "max-w-[64ch]" : col} r-body text-[16px] leading-[1.65] md:leading-[1.8] font-normal md:font-light ${air ? "mb-7" : "mb-6"}`}>{inline(b.text)}</p>;
+      return <p className={`${air ? "max-w-[64ch]" : col} ${BODY} ${air ? "mb-7" : "mb-6"}`}>{inline(b.text)}</p>;
     case "h2":
       return <h2 id={slug(b.text)} className={`${col} scroll-mt-28 r-title text-[24px] md:text-[26px] text-[var(--r-green)] ${air ? "mt-16 md:mt-[140px] mb-6 md:mb-8" : "mt-16 mb-6"}`}>{b.text}</h2>;
     case "h3":
@@ -169,7 +171,7 @@ const Block = ({ b, air, rd, people, prev, next, facts }) => {
         <div className="max-w-[680px] mx-auto text-center mt-6 md:mt-10 mb-16 md:mb-[140px]">
           <span className="r-eyebrow text-[var(--r-ink-soft)] block mb-6">{b.label}</span>
           <p className="r-body text-[20px] md:text-[24px] leading-[1.55] text-[var(--r-green)]">{inline(b.text)}</p>
-          {b.more && <p className="r-body text-[16px] md:text-[17px] leading-[1.65] md:leading-[1.75] font-normal md:font-light text-[var(--r-ink)] text-left max-w-[60ch] mx-auto mt-8">{inline(b.more)}</p>}
+          {b.more && <p className={`${BODY} text-left max-w-[60ch] mx-auto mt-8`}>{inline(b.more)}</p>}
         </div>
       );
     case "picks":
@@ -222,7 +224,7 @@ const Block = ({ b, air, rd, people, prev, next, facts }) => {
             {b.items.map((x) => (
               <li key={x.title} className="border-b border-[rgba(30,57,43,0.2)] py-5">
                 <span className="block r-title text-[16px] md:text-[15px] text-[var(--r-green)] mb-1.5">{x.title}</span>
-                <span className="block r-body text-[16px] md:text-[15px] font-normal md:font-light max-w-[64ch]">{inline(x.text)}</span>
+                <span className={`block ${BODY} max-w-[64ch]`}>{inline(x.text)}</span>
               </li>
             ))}
           </ul>
@@ -346,7 +348,7 @@ const Block = ({ b, air, rd, people, prev, next, facts }) => {
               </div>
             ))}
           </div>
-          {b.note && <p className="r-body text-[16px] md:text-[15px] leading-[1.65] md:leading-[1.7] font-normal md:font-light mt-6 max-w-[64ch]">{inline(b.note)}</p>}
+          {b.note && <p className={`${BODY} mt-6 max-w-[64ch]`}>{inline(b.note)}</p>}
         </Wrap>
       );
     }
@@ -386,7 +388,7 @@ const Block = ({ b, air, rd, people, prev, next, facts }) => {
           <summary className="r-hit cursor-pointer list-none flex justify-between gap-6 border-b border-[rgba(30,57,43,0.2)] py-5 r-title text-[16px] md:text-[14px] leading-[1.3] md:leading-[1.08] text-[var(--r-green)]">
             {b.q}<span aria-hidden="true" className="transition-transform group-open:rotate-45">+</span>
           </summary>
-          <p className="r-body text-[16px] md:text-[15px] leading-[1.65] md:leading-[1.7] font-normal md:font-light py-4 max-w-[64ch]">{inline(b.a)}</p>
+          <p className={`${BODY} py-4 max-w-[64ch]`}>{inline(b.a)}</p>
         </details>
       );
     case "cta":
@@ -500,34 +502,34 @@ const useWide = () => {
   return w;
 };
 
-/* A winner's pictures, set like Discovery Land's experiences (Pablo, 2026-12-03): one large picture, its caption,
-   and numbered thumbnails underneath (01. 02. 03.) to switch between the hotel and its courses. */
+/* A winner's pictures (Discovery Land's experiences, quieter in v8): one large picture and small thumbnails to switch it.
+   The photo credit stays in the HTML for screen readers; only a caption with real content ("Casa Hacienda, Cocobay") shows. */
+const capText = (c) => (c || "").replace(/\s*·?\s*Photo:.*$/, "").trim();
 const Thumbs = ({ items, aspect }) => {
   const [i, setI] = useState(0);
   const cur = items[i] || items[0];
+  const vis = capText(cur.caption);
   return (
-    <div>
+    <figure>
       <img src={cur.src} alt={cur.alt || ""} loading="lazy" className={`w-full ${aspect} object-cover bg-[var(--r-cream-2)]`} style={cur.position ? { objectPosition: cur.position } : undefined} />
-      {cur.caption && <p className="mt-2 text-[13px] text-[var(--r-ink-soft)]">{inline(cur.caption)}</p>}
+      {cur.caption && <figcaption className={vis ? "mt-2 text-[13px] text-[var(--r-ink-soft)]" : "sr-only"}>{vis ? inline(vis) : inline(cur.caption)}</figcaption>}
       {items.length > 1 && (
-        <div className="mt-4 flex gap-3">
+        <div className="mt-3 flex gap-2">
           {items.map((x, k) => (
-            <button key={x.src} type="button" onClick={() => setI(k)} aria-label={`Show photo ${k + 1}${x.alt ? `: ${x.alt}` : ""}`} aria-pressed={k === i} className="flex flex-col gap-1.5">
-              <span className={`text-[12px] tabular-nums text-left ${k === i ? "text-[var(--r-green)]" : "text-[var(--r-ink-soft)]"}`}>{String(k + 1).padStart(2, "0")}.</span>
-              <img src={x.src} alt="" loading="lazy" className={`w-16 h-16 md:w-[72px] md:h-[72px] object-cover transition-opacity ${k === i ? "opacity-100" : "opacity-50 hover:opacity-80"}`} style={x.position ? { objectPosition: x.position } : undefined} />
+            <button key={x.src} type="button" onClick={() => setI(k)} aria-label={`Show photo ${k + 1}${x.alt ? `: ${x.alt}` : ""}`} aria-pressed={k === i} className={`r-hit block border-b-2 pb-1 transition-colors ${k === i ? "border-[var(--r-green)]" : "border-transparent"}`}>
+              <img src={x.src} alt="" loading="lazy" className={`w-12 h-12 md:w-14 md:h-14 object-cover transition-opacity ${k === i ? "opacity-100" : "opacity-45 hover:opacity-80"}`} style={x.position ? { objectPosition: x.position } : undefined} />
             </button>
           ))}
         </div>
       )}
-    </div>
+    </figure>
   );
 };
 
-/* One row of a winner's folds: a hairline, a dot on the open one, one open at a time (Discovery Land's experiences). */
+/* One row of a winner's folds: a hairline, one open at a time. */
 const Fold = ({ name, title, open, children }) => (
   <details name={name} open={open} className="group border-b border-[rgba(30,57,43,0.15)]">
-    <summary className="r-hit cursor-pointer list-none flex items-center gap-3 py-4 text-[15px] font-medium text-[var(--r-green)]">
-      <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-[var(--r-green)] opacity-0 group-open:opacity-100 transition-opacity shrink-0" />
+    <summary className="r-hit cursor-pointer list-none flex items-center gap-3 py-4 text-[15px] md:text-[16px] font-medium text-[var(--r-green)]">
       <span className="flex-1">{title}</span>
       <span aria-hidden="true" className="text-[18px] leading-none group-open:rotate-45 transition-transform">+</span>
     </summary>
@@ -536,80 +538,63 @@ const Fold = ({ name, title, open, children }) => (
 );
 
 const Facts = ({ facts, from }) => (
-  <dl className="grid grid-cols-[auto_1fr] gap-x-5 gap-y-2.5 bg-[var(--r-cream-2)] px-5 py-4 text-[15px] md:text-[16px] leading-[1.45]">
+  <dl className="flex flex-col gap-4 text-[15px] leading-[1.45]">
     {facts && [["Best for", facts[0]], ["Where you stay", facts[1]], ["Where you play", facts[2]]].map(([k, v]) => (
-      <Fragment key={k}><dt className="text-[var(--r-ink-soft)]">{k}</dt><dd className="text-[var(--r-green)] font-medium">{inline(v)}</dd></Fragment>
+      <div key={k}><dt className="r-eyebrow text-[var(--r-ink-soft)] mb-1">{k}</dt><dd className="text-[var(--r-green)] font-medium">{inline(v)}</dd></div>
     ))}
-    <dt className="text-[var(--r-ink-soft)] self-baseline">From</dt>
-    <dd className="text-[var(--r-green)] self-baseline"><span className="text-[22px] font-extrabold tabular-nums">{from}</span> per person</dd>
+    {from && <div><dt className="r-eyebrow text-[var(--r-ink-soft)] mb-1">From</dt><dd className="text-[var(--r-green)]"><span className="text-[22px] font-extrabold tabular-nums">{from}</span> per person</dd></div>}
   </dl>
 );
 
-/* A winner with what follows it in the article (the two voices, the price breakdown and its notes, "Worth mentioning"):
-   the picture and the essentials on top, the rest folded in three rows underneath. Every word stays in the page's HTML. */
-const WinnerGroup = ({ b, rest, rd, people, facts }) => {
+const who = (v) => (v.who === "player" ? { name: "José Islas", first: "José", role: "the player" } : { name: "Pablo De La Mora", first: "Pablo", role: "the agent" });
+
+/* A winner and what follows it (v8, Pablo 2026-12-03: design for reading, every word kept):
+   "Pick n of 4", the title, the price large, one large picture, the reasoning beside its facts,
+   then the rest folded: Pablo's take, José's take, the price breakdown and "Worth mentioning". Same order on phone and desktop. */
+const WinnerGroup = ({ b, rest, rd, people, facts, n, total }) => {
   const voices = rest.find((x) => x.type === "voices");
   const pkg = rest.find((x) => x.type === "packages");
   const notes = rest.filter((x) => x.type === "p");
   const worth = rest.find((x) => x.type === "worth");
   const pics = b.gallery || [{ src: b.image, alt: b.alt, caption: b.caption }];
   const id = slug(b.h2);
-  const folds = (
-    <div className="border-t border-[rgba(30,57,43,0.15)]">
-      {voices && (
-        <Fold name={id} title="What we say" open>
-          <div className={`grid gap-6 ${voices.items.length > 1 ? "md:grid-cols-2 md:gap-10" : ""}`}>{voices.items.map((v, i) => <Voice key={i} v={v} people={people} />)}</div>
-        </Fold>
-      )}
-      {pkg && (
-        <Fold name={id} title={`Price breakdown · ${pkg.caption}`}>
-          <Block b={{ ...pkg, collapsed: false, caption: undefined, bare: true }} rd={rd} />
-          {notes.map((n, i) => <p key={i} className="r-body text-[16px] leading-[1.65] font-normal text-[#2b2820] mt-5 max-w-[64ch]">{inline(n.text)}</p>)}
-        </Fold>
-      )}
-      {worth ? (
-        <Fold name={id} title={worth.label}>
-          <ul className="flex flex-col gap-5">
-            {worth.items.map((x) => (
-              <li key={x.title}>
-                <span className="block text-[16px] font-semibold text-[var(--r-green)] mb-1">{x.title}</span>
-                <span className="block r-body text-[16px] leading-[1.65] font-normal text-[#2b2820] max-w-[64ch]">{inline(x.text)}</span>
-              </li>
-            ))}
-          </ul>
-        </Fold>
-      ) : (!rd && facts && (
-        <Fold name={id} title="At a glance"><Facts facts={facts} from={b.from} /></Fold>
-      ))}
-    </div>
-  );
-  if (rd) {
-    return (
-      <section className="mt-16 mb-8 flex flex-col gap-5">
-        <h2 id={id} className={RD_H2}>{b.h2}</h2>
-        <Thumbs items={pics} aspect="aspect-[4/3]" />
-        <Facts facts={facts} from={b.from} />
-        {b.text && <p className={RD_BODY}>{inline(b.text)}</p>}
-        <div className="mt-2">{folds}</div>
-      </section>
-    );
-  }
-  const pic = <div className="lg:w-[46%] lg:shrink-0"><Thumbs items={pics} aspect="aspect-[4/3] md:aspect-[4/5]" /></div>;
-  const text = (
-    <div className="flex flex-col gap-4 md:gap-5">
-      <h2 id={id} className="scroll-mt-28 r-title text-[24px] md:text-[28px] lg:text-[26px] leading-[1.15] text-[var(--r-green)]">{b.h2}</h2>
-      <span className="text-[13px] md:text-[14px] text-[var(--r-ink-soft)]">
-        from <span className="text-[24px] md:text-[22px] font-extrabold tabular-nums text-[var(--r-green)]">{b.from}</span> per person
-      </span>
-      {b.text && <p className="r-body text-[16px] leading-[1.65] md:leading-[1.8] font-normal md:font-light">{inline(b.text)}</p>}
-    </div>
-  );
+  const vs = voices?.items || [];
   return (
-    <section className="mt-16 md:mt-[150px] mb-8 md:mb-14 md:pt-20 md:border-t border-[rgba(30,57,43,0.2)]">
-      <div className="flex flex-col gap-6 md:gap-10 lg:flex-row lg:items-start lg:gap-12">
-        {b.flip ? <>{text}{pic}</> : <>{pic}{text}</>}
+    <section className="mt-20 md:mt-[140px] mb-8 md:mb-14">
+      <span className="r-eyebrow text-[var(--r-ink-soft)] block mb-4 tabular-nums">Pick {n} of {total}</span>
+      <h2 id={id} className={rd ? RD_H2 : "scroll-mt-28 r-title text-[26px] md:text-[32px] leading-[1.1] text-[var(--r-green)]"}>{b.h2}</h2>
+      <p className="mt-4 text-[15px] text-[var(--r-ink-soft)]">from <span className="text-[34px] md:text-[44px] leading-none font-extrabold tabular-nums text-[var(--r-green)] align-[-0.08em]">{b.from}</span> per person</p>
+      <div className="mt-8 md:mt-10"><Thumbs items={pics} aspect="aspect-[4/3] md:aspect-[3/2]" /></div>
+      <div className="mt-10 md:mt-12 flex flex-col gap-8 md:grid md:grid-cols-[minmax(0,1fr)_200px] md:gap-12">
+        {b.text && <p className={BODY}>{inline(b.text)}</p>}
+        {facts && <div className="border-t md:border-t-0 md:border-l border-[rgba(30,57,43,0.15)] pt-6 md:pt-0 md:pl-8"><Facts facts={facts} /></div>}
       </div>
-      <div className="mt-10 md:mt-12">{folds}</div>
+      {/* Each of us in his own fold, the role in brackets, so readers learn who brings what (Pablo, 2026-12-03). */}
+      <div className="mt-10 md:mt-12 border-t border-[rgba(30,57,43,0.15)]">
+        {vs.map((v, i) => (
+          <Fold key={i} name={id} title={`${who(v).first}'s take (${who(v).role})`}>
+            <Voice v={v} people={people} />
+          </Fold>
+        ))}
+        {pkg && (
+          <Fold name={id} title={`Price breakdown · ${pkg.caption}`}>
+            <Block b={{ ...pkg, collapsed: false, caption: undefined, bare: true }} rd={rd} />
+            {notes.map((x, i) => <p key={i} className={`${BODY} mt-5 max-w-[64ch]`}>{inline(x.text)}</p>)}
+          </Fold>
+        )}
+        {worth && (
+          <Fold name={id} title={worth.label}>
+            <ul className="flex flex-col gap-5">
+              {worth.items.map((x) => (
+                <li key={x.title}>
+                  <span className="block text-[16px] font-semibold text-[var(--r-green)] mb-1">{x.title}</span>
+                  <span className={`block ${BODY} max-w-[64ch]`}>{inline(x.text)}</span>
+                </li>
+              ))}
+            </ul>
+          </Fold>
+        )}
+      </div>
     </section>
   );
 };
@@ -668,7 +653,7 @@ const ReadingProgress = () => {
   }, []);
   // Portalled to <body>: a wrapper of the page sets containment, which would pin a "fixed" bar to the page instead of the screen.
   return createPortal(
-    <div aria-hidden="true" className="fixed top-0 inset-x-0 z-[70] h-[3px] pointer-events-none">
+    <div aria-hidden="true" className="fixed top-0 inset-x-0 z-[105] h-[3px] pointer-events-none">
       <div className="h-full bg-[var(--r-green)] origin-left" style={{ transform: `scaleX(${p})` }} />
     </div>,
     document.body,
@@ -734,14 +719,27 @@ export const RArticle = () => {
   const renderBody = () => {
     const out = [];
     let w = 0;
+    const winners = a.body.filter((x) => x.type === "winner").length;
     for (let i = 0; i < a.body.length; i += 1) {
       const b = a.body[i];
       if (b.type === "winner") {
         const rest = [];
         let k = i + 1;
         while (k < a.body.length && ["voices", "packages", "worth", "p"].includes(a.body[k].type)) { rest.push(a.body[k]); k += 1; }
-        out.push(<WinnerGroup key={i} b={b} rest={rest} rd={rd} people={a.authors} facts={glance?.rows[w]} />);
+        out.push(<WinnerGroup key={i} b={b} rest={rest} rd={rd} people={a.authors} facts={glance?.rows[w]} n={w + 1} total={winners} />);
         w += 1;
+        i = k - 1;
+      } else if (b.type === "h2" && b.aside) {
+        // A method note ("How we priced"): set apart small, in a cream box, so the picks stay the main thing.
+        const ps = [];
+        let k = i + 1;
+        while (k < a.body.length && a.body[k].type === "p") { ps.push(a.body[k]); k += 1; }
+        out.push(
+          <aside key={i} className="max-w-[64ch] mt-16 md:mt-24 mb-6 bg-[var(--r-cream-2)] px-6 md:px-8 py-7">
+            <h2 id={slug(b.text)} className="scroll-mt-36 text-[15px] font-semibold text-[var(--r-green)] mb-3">{b.text}</h2>
+            {ps.map((x, j) => <p key={j} className="r-body text-[15px] leading-[1.65] text-[var(--r-ink-soft)] mt-2">{inline(x.text)}</p>)}
+          </aside>,
+        );
         i = k - 1;
       } else {
         out.push(<Block key={i} b={b} air={a.layout === "longread"} rd={rd} people={a.authors} prev={a.body[i - 1]} next={a.body[i + 1]} />);

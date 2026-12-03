@@ -90,7 +90,7 @@ const RStartPlanning = () => {
         <div className="mx-auto max-w-[1100px] grid gap-12 md:grid-cols-2 md:gap-[30px]">
           <button type="button" data-testid="start-planning-option-call" onClick={() => (trackEvent("book_call_click", { source: "start-planning-option" }), setCal(true))} className="group flex flex-col text-left w-full">
             <span className="block overflow-hidden aspect-[4/3] bg-[var(--r-cream-2)]">
-              <img src="/founders/pablo/05.jpg" alt={es ? "Pablo De La Mora con dos jugadores en un evento de la USGA" : "Pablo De La Mora with two players at a USGA event"} width="769" height="1024" className="w-full h-full object-cover object-[center_40%] transition-transform duration-[900ms] group-hover:scale-[1.04]" />
+              <img src="/images/pablo-golf-bag-lake.jpg" alt={es ? "Pablo De La Mora caminando con su bolsa de golf" : "Pablo De La Mora walking with his golf bag"} width="2560" height="1439" className="w-full h-full object-cover object-[48%_center] transition-transform duration-[900ms] group-hover:scale-[1.04]" />
             </span>
             <span className="r-title text-[24px] md:text-[28px] text-[var(--r-green)] mt-6">{es ? "Habla con Pablo" : "Talk to Pablo"}</span>
             <span className="r-body text-[15px] mt-2">{es ? "Llamada de 15 minutos · propuesta en 36 horas" : "15-minute call · proposal within 36 hours"}</span>
