@@ -517,16 +517,14 @@ const useWide = () => {
 };
 
 /* A winner's pictures (Discovery Land's experiences, quieter in v8): one large picture and small thumbnails to switch it.
-   The photo credit stays in the HTML for screen readers; only a caption with real content ("Casa Hacienda, Cocobay") shows. */
-const capText = (c) => (c || "").replace(/\s*·?\s*Photo:.*$/, "").trim();
+   The caption shows under the picture with its photo credit ("Photo: Nobu Hotel Los Cabos"), small and grey (Pablo, 2026-12-03). */
 const Thumbs = ({ items, aspect }) => {
   const [i, setI] = useState(0);
   const cur = items[i] || items[0];
-  const vis = capText(cur.caption);
   return (
     <figure>
       <img src={cur.src} alt={cur.alt || ""} loading="lazy" className={`w-full ${aspect} object-cover bg-[var(--r-cream-2)]`} style={cur.position ? { objectPosition: cur.position } : undefined} />
-      {cur.caption && <figcaption className={vis ? "mt-2 text-[13px] text-[var(--r-ink-soft)]" : "sr-only"}>{vis ? inline(vis) : inline(cur.caption)}</figcaption>}
+      {cur.caption && <figcaption className="mt-2 text-[12px] md:text-[13px] text-[var(--r-ink-soft)]">{inline(cur.caption)}</figcaption>}
       {items.length > 1 && (
         <div className="mt-3 flex gap-2">
           {items.map((x, k) => (
