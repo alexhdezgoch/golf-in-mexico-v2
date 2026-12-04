@@ -103,7 +103,7 @@ export const ARTICLES = [
       { type: "cta", eyebrow: "Running a group trip to Cabo?", heading: "Tell us your group, your courses, your dates.", text: "We will handle the tee times, the access, and the logistics. You just show up.", href: "/start-planning", label: "Start planning your Cabo trip" },
     ],
     faqItems: [],
-    relatedArticles: ["how-to-plan-a-golf-trip-to-mexico"],
+    relatedArticles: ["how-to-plan-a-golf-trip-to-mexico", "best-golf-packages-los-cabos"],
   },
 
   // ------- PLANNING · HOW TO PLAN A GOLF TRIP TO MEXICO (STAFF GUIDE) -------
@@ -281,7 +281,7 @@ export const ARTICLES = [
       { type: "cta", eyebrow: "Not sure where to start?", heading: "Need access to courses you can't book online?", text: "That's exactly what we do. Whether you're looking to get on a private course in Mexico City, find the right corridor in Cabo for your budget, or build a full itinerary from scratch — we know where to look.", href: "/start-planning", label: "Get in touch and we'll help you plan it" },
     ],
     faqItems: [],
-    relatedArticles: ["the-bachelor-trip-cabo"],
+    relatedArticles: ["who-can-plan-a-golf-trip-to-mexico", "best-golf-packages-los-cabos", "the-bachelor-trip-cabo"],
   },
 
 ];

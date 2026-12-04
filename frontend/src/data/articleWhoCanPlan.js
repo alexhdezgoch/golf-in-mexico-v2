@@ -70,7 +70,7 @@ export const WHO_CAN_PLAN = {
           "text": "In Punta Mita, four of the five courses need a room key or a membership."
         },
         {
-          "text": "In Los Cabos, Twin Dolphin and Chileno Bay are for guests and members."
+          "text": "[In Los Cabos](/journal/best-golf-packages-los-cabos), Twin Dolphin and Chileno Bay are for guests and members."
         },
         {
           "text": "In Mexico City, the private clubs need a member to bring you."

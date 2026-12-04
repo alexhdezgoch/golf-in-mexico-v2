@@ -497,6 +497,7 @@ export const LOS_CABOS_2027 = {
   "faqItems": [],
   "relatedArticles": [
     "how-to-plan-a-golf-trip-to-mexico",
+    "who-can-plan-a-golf-trip-to-mexico",
     "the-bachelor-trip-cabo"
   ],
   "layout": "longread",
