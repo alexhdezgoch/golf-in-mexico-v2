@@ -109,7 +109,7 @@ const RAbout = () => {
         </div>
       </section>
 
-      <Picture src="/founders/pablo/02.jpg" alt={es ? "Un tee de salida en un evento del PGA TOUR" : "A tee box at a PGA TOUR event"} position="center 60%" />
+      <Picture src="/images/pablo-golf-bag-lake.jpg" alt={es ? "Pablo De La Mora caminando con su bolsa de golf junto a un lago" : "Pablo De La Mora walking with his golf bag by a lake"} position="48% center" />
 
       <Text id="about-pillars" title={es ? "Nuestros valores." : "Our values."}>
         {values.map(([t, , body]) => (
@@ -137,7 +137,7 @@ const RAbout = () => {
         </figure>
       </section>
 
-      <Split id="about-pablo" image="/pablo.jpg" alt="Pablo De La Mora" position="center 18%" flip>
+      <Split id="about-pablo" image="/images/pablo-golf-bag-lake.jpg" alt="Pablo De La Mora walking with his golf bag" position="48% center" flip>
         <span className="r-eyebrow text-[var(--r-ink-soft)]">{es ? "El Agente" : "The Agent"}</span>
         <h2 className="r-title text-[24px] md:text-[28px] text-[var(--r-green)]">Pablo De La Mora</h2>
         {(es ? ES.pablo : PABLO).map((p) => <p key={p.slice(0, 24)} className="r-body">{p}</p>)}

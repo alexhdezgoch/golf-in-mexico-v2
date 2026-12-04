@@ -14,7 +14,7 @@ const PABLO = {
     "WTA",
     "Sports Agent +5 years",
   ],
-  photo: "/pablo.jpg",
+  photo: "/images/pablo-golf-bag-lake.jpg",
   photoPosition: "center 22%",
   accent: "#2C4A2C",
   quote: [

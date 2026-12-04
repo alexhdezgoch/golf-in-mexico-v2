@@ -16,7 +16,7 @@ const FOUNDERS = [
       "Ten-plus PGA / Korn Ferry / PGA Tour Americas events worked",
     ],
     accent: "forest",
-    photo: "/pablo.jpg",
+    photo: "/images/pablo-golf-bag-lake.jpg",
     photoPosition: "center 22%",
     pull:
       "I have arranged travel for professional golfers, their families, and their sponsors — disciplined budgets, considered choices, the best experience possible.",

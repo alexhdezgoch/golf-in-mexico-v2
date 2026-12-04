@@ -184,6 +184,7 @@ const RGuideLosCabos = () => {
   });
   const caboTrips = trips.filter((t) => t.destination === "Los Cabos");
   const bachelor = ARTICLES.find((a) => a.slug === "the-bachelor-trip-cabo");
+  const packages = ARTICLES.find((a) => a.slug === "best-golf-packages-los-cabos");
   const linked = GUIDE.courses.filter((c) => c.slug && course(c.slug));
   const link = (name) => {
     const c = byName(name);
@@ -300,6 +301,7 @@ const RGuideLosCabos = () => {
           <CardRail label={es ? "Viajes en Los Cabos" : "Los Cabos trips"}>
             {caboTrips.map((t) => <Card titleAs="span" key={t.slug} href={L(`/trips/${t.slug}`)} image={t.photo || t.image} credit={t.photo ? t.photoCredit : undefined} eyebrow={tripTypeLabel(t.type, lang)} title={t.title} cta={es ? "Ver viaje" : "View trip"} />)}
             {bachelor && <Card titleAs="span" href={`/journal/${bachelor.slug}`} image={bachelor.heroImage} eyebrow="Journal" title={bachelor.title} cta={es ? "Leer (en inglés)" : "Read more"} />}
+            {packages && <Card titleAs="span" href={`/journal/${packages.slug}`} image={packages.heroImage} eyebrow="Journal" title={packages.title} cta={es ? "Leer (en inglés)" : "Read more"} />}
           </CardRail>
         </div>
       </section>

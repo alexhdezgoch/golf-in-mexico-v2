@@ -1,4 +1,6 @@
 // Editorial article dataset for /journal (no integrations).
+import { LOS_CABOS_2027 } from "./articleLosCabos2027";
+import { WHO_CAN_PLAN } from "./articleWhoCanPlan";
 // Ordering: destination filter > type priority > searchVolume desc.
 // Type priority: property > courses > packages > comparison > planning.
 
@@ -19,6 +21,11 @@ export const TYPES = [
 
 // articleType: courses | packages | planning | property | comparison
 export const ARTICLES = [
+  // Los Cabos 2027 packages (preview): data in articleLosCabos2027.js.
+  LOS_CABOS_2027,
+  // Who can plan a golf trip to Mexico (preview): data in articleWhoCanPlan.js.
+  WHO_CAN_PLAN,
+
   // ------- FEATURED · BACHELOR TRIP (FIRST-PERSON ESSAY) -------
   {
     slug: "the-bachelor-trip-cabo",
@@ -32,7 +39,7 @@ export const ARTICLES = [
     author: {
       name: "Pablo De La Mora",
       role: "Founder · GOLF° IN MEXICO°",
-      photo: "/founders/pablo/01.jpg",
+      photo: "/images/pablo-golf-bag-avatar.jpg",
     },
     destination: "los-cabos",
     destinationLabel: "Los Cabos",
@@ -96,7 +103,7 @@ export const ARTICLES = [
       { type: "cta", eyebrow: "Running a group trip to Cabo?", heading: "Tell us your group, your courses, your dates.", text: "We will handle the tee times, the access, and the logistics. You just show up.", href: "/start-planning", label: "Start planning your Cabo trip" },
     ],
     faqItems: [],
-    relatedArticles: ["how-to-plan-a-golf-trip-to-mexico"],
+    relatedArticles: ["how-to-plan-a-golf-trip-to-mexico", "best-golf-packages-los-cabos"],
   },
 
   // ------- PLANNING · HOW TO PLAN A GOLF TRIP TO MEXICO (STAFF GUIDE) -------
@@ -113,7 +120,7 @@ export const ARTICLES = [
     author: {
       name: "Pablo De La Mora",
       role: "Founder · GOLF° IN MEXICO°",
-      photo: "/founders/pablo/01.jpg",
+      photo: "/images/pablo-golf-bag-avatar.jpg",
     },
     destination: "planning",
     destinationLabel: "Planning",
@@ -274,7 +281,7 @@ export const ARTICLES = [
       { type: "cta", eyebrow: "Not sure where to start?", heading: "Need access to courses you can't book online?", text: "That's exactly what we do. Whether you're looking to get on a private course in Mexico City, find the right corridor in Cabo for your budget, or build a full itinerary from scratch — we know where to look.", href: "/start-planning", label: "Get in touch and we'll help you plan it" },
     ],
     faqItems: [],
-    relatedArticles: ["the-bachelor-trip-cabo"],
+    relatedArticles: ["who-can-plan-a-golf-trip-to-mexico", "best-golf-packages-los-cabos", "the-bachelor-trip-cabo"],
   },
 
 ];
@@ -314,5 +321,6 @@ export const filterArticles = (articles, destination, type) => {
   return pool;
 };
 
-export const getArticleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug);
+// An article can keep answering at an earlier URL (aliases) while its slug is decided.
+export const getArticleBySlug = (slug) => ARTICLES.find((a) => a.slug === slug) || ARTICLES.find((a) => a.aliases?.includes(slug));
 export const getRelatedArticles = (slugs = []) => slugs.map(getArticleBySlug).filter(Boolean);
