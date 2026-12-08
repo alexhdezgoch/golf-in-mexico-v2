@@ -265,3 +265,25 @@ export function shortGuide(slug) {
     verify: h.verifyBody ? { title: h.verifyTitle, body: h.verifyBody } : null,
   };
 }
+
+/* One course table with the fee columns (guide v3): each fee row joined to its course by the first two words of the name,
+   accents and case ignored. A fee row with no course row (Iberostar) takes its design from its course-type card.
+   Each row: [course object or name, design, who can play, green fee, twilight, hosted a tour event, source]. The page
+   (src/pages/r/RGuide.jsx) and llms-full.txt (scripts/generate-llms.mjs) both build their table from it (lote 4, 2026-12-08). */
+const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+export function courseFeeRows(g) {
+  const key = (n) => norm(n).split(/\s+/).slice(0, 2).join(" ");
+  const fees = (g.feeTable || []).map((r) => ({ k: key(r[0]), r }));
+  const used = new Set();
+  const rows = g.courses.map((c) => {
+    const f = fees.find((x) => norm(c.name).startsWith(x.k));
+    if (f) used.add(f.k);
+    return [c, c.design, c.access, f ? f.r[1] : c.fee, f ? f.r[2] : "—", c.tournament !== "—", f ? f.r[3] : "—"];
+  });
+  fees.filter((x) => !used.has(x.k)).forEach(({ k, r }) => {
+    const t = (g.types || []).find((tp) => tp.items.some((i) => norm(i.name).startsWith(k)));
+    const item = t && t.items.find((i) => norm(i.name).startsWith(k));
+    rows.push([item ? item.name : r[0], item && item.specs ? item.specs.split(" · ")[0] : "—", t && /resort/i.test(t.label) ? "Resort" : "—", r[1], r[2], false, r[3]]);
+  });
+  return rows;
+}
