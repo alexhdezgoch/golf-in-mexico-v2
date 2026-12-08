@@ -258,6 +258,7 @@ export function shortGuide(slug) {
       }),
     })).filter((t) => t.items.length),
     stay: h.stay ? { label: h.stayLabel, pre: h.stayH2Pre, em: h.stayH2Em, intro: h.stayIntro, items: h.stay.map((s) => [s.title, s.body]) } : null,
+    allIn: h.allInTable ? h.costs || null : null,
     feeTable: h.feeTable || null,
     feesCheckedOn: h.feesCheckedOn || null,
     driveTable: h.driveTable || null,

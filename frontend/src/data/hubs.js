@@ -463,7 +463,7 @@ const CANCUN = {
   sources: [
     "PGA Tour — Mayakoba Golf Classic / World Wide Technology Championship records (2007–2022)",
     "Korn Ferry Tour — Tulum Championship at PGA Riviera Maya (2025–2026)",
-    "World Golf Awards — Mexico's Best Golf Course 2024 (PGA Riviera Maya)",
+    "PGA Tour — Tulum Championship at PGA Riviera Maya tournament notes (April 14, 2026): hardest course on the 2025 Korn Ferry Tour, 73.49 scoring average",
     "Green fees checked with each course or the hotel that sells it, December 7, 2026: Mayakoba booking form, Puerto Cancun tee-time engine, Hard Rock Cancun rate page, Cancun Country Club rate table, and PGA Riviera Maya, Gran Coyote and Moon Palace directly",
   ],
   heroLabel: "Destination Guide · Riviera Maya",
@@ -530,7 +530,7 @@ const CANCUN = {
     { key: "gem",          label: "Local gem",            intro: "For the group that wants a great round on the water without paying tour-course prices." },
   ],
   courses: [
-    { type: "championship", tier: "public", verified: true, fee: "$309", name: "PGA Riviera Maya", difficulty: "4/5", bestFor: "Korn Ferry venue · cenotes", specs: "Robert Trent Jones Jr. · Par 72 · 7,272 yards · Tulum Country Club, near Akumal", photos: ["/images/soiqih16-92f4cd01-830e-40d0-b77b-71a908b90e27-1-105-c.webp"], note: "Routed through jungle, mangroves and natural lakes, with cenotes built into the design. It was named Mexico's Best Golf Course at the 2024 World Golf Awards and has hosted the Korn Ferry Tour's Tulum Championship since 2025. That year it played as the hardest course on the tour's schedule, with a scoring average of 73.49, and in 2026 the event was named the Korn Ferry Tour's Tournament of the Year. Open to outside players.", standout: "Cenotes built into the routing as design features." },
+    { type: "championship", tier: "public", verified: true, fee: "$309", name: "PGA Riviera Maya", difficulty: "4/5", bestFor: "Korn Ferry venue · cenotes", specs: "Robert Trent Jones Jr. · Par 72 · 7,272 yards · Tulum Country Club, near Akumal", photos: ["/images/soiqih16-92f4cd01-830e-40d0-b77b-71a908b90e27-1-105-c.webp"], note: "Routed through jungle, mangroves and natural lakes, with cenotes built into the design. It has hosted the Korn Ferry Tour's Tulum Championship since 2025. That year it played as the hardest course on the tour's schedule, with a scoring average of 73.49. Open to outside players.", standout: "Cenotes built into the routing as design features." },
     { type: "championship", tier: "resort", verified: true, fee: "$375 · twilight $280", name: "El Camaleón at Mayakoba", difficulty: "4/5", bestFor: "PGA Tour pedigree", specs: "Greg Norman · Par 72 · Playa del Carmen", photos: ["/images/newnok86-b9ce778b-517c-4a10-8f13-e5b8156efb2c-1-105-c.webp"], note: "The PGA Tour played here from 2007 to 2022. Norman routed it through jungle, mangroves and canals out to two holes on the ocean, and a natural cenote sits in the fairway of the opening hole, a 554-yard par 5. Outside players can book, and guests of the four Mayakoba hotels (Alila, Banyan Tree, Fairmont and Rosewood) get a lower rate. The course is closed January 7 to 18, 2027, for the Latin America Amateur Championship.", standout: "#1 — 554-yard par 5 with a natural cenote in the fairway." },
     { type: "championship", tier: "public", verified: true, fee: "$279", name: "Gran Coyote Golf", difficulty: "3/5", bestFor: "Jungle course near Playa", specs: "Nick Price · Par 71 · 7,000+ yards · Playa del Carmen", note: "Formerly Grand Coral. A jungle course 15 minutes from downtown Playa del Carmen and about 45 minutes from CUN. Carts are required; walking isn't allowed.", standout: "" },
     { type: "championship", tier: "public", verified: true, fee: "$190 · twilight $140", name: "El Tinto", difficulty: "3/5", bestFor: "Closest championship round to CUN", specs: "Nick Price · Par 72 · 7,435 yards · Cancun Country Club", photos: ["/images/e60z74y2-golf-in-mexico-5.webp"], note: "Opened in 2012 as TPC Cancun, with five lakes, more than 80 bunkers and mangroves. It's next to Riviera Cancun, about 7 minutes from the airport, which makes it the closest championship round to CUN.", standout: "" },
@@ -579,10 +579,10 @@ const CANCUN = {
     ["Food & beverage",          "$200",   "$900",    "Often included at an all-inclusive"],
     ["Total all-in (per person)","$2,260", "$6,754",  "Mid-season · 4 nights · 3 rounds"],
   ],
-  callouts: [
-    { icon: "🏨", label: "The all-inclusive setup", body: "Moon Palace has 27 Jack Nicklaus holes on the resort, and room, food and golf sit on one bill. That makes it the simplest setup for a group where each person pays their own way." },
-    { icon: "🌀", label: "The hurricane window",    body: "Hurricane season runs June 1 to November 30 and peaks from August to October. If your group books in this window, get travel insurance that covers hurricanes." },
-  ],
+  // Guide v3 (user, 2026-12-08): the lowest and highest all-in table takes the place of the Moon Palace and hurricane
+  // callouts; the hurricane note is a question below, and Moon Palace stays in Where to stay and the all-inclusive question.
+  callouts: [],
+  allInTable: true,
 
   logisticsLabel: "Step 4",
   logisticsH2Pre: "Getting there",
@@ -621,11 +621,12 @@ const CANCUN = {
   faqs: [
     { q: "How many golf courses are in Cancun and the Riviera Maya?", a: "Nine courses are worth a group's time, from Playa Mujeres north of Cancun to PGA Riviera Maya near Tulum, all within about an hour and a quarter of Cancun airport. The designers include Greg Norman (Playa Mujeres, El Camaleón), Jack Nicklaus (Moon Palace, Riviera Cancun), Tom Weiskopf (Puerto Cancun), Nick Price (El Tinto, Gran Coyote), Robert Trent Jones Jr. (PGA Riviera Maya) and Isao Aoki (Iberostar)." },
     { q: "What is El Camaleón at Mayakoba?", a: "El Camaleón at Mayakoba is a Greg Norman course in Playa del Carmen that hosted the PGA Tour from 2007 to 2022. Norman routed it through jungle, mangroves and canals out to two holes on the ocean, and a natural cenote sits in the fairway of the opening hole, a 554-yard par 5. It is open to outside players, with a lower rate for guests of the four Mayakoba hotels: Alila, Banyan Tree, Fairmont and Rosewood." },
-    { q: "What is the best golf course in Cancun?", a: "It depends on the round your group wants. For championship golf, PGA Riviera Maya, Mexico's Best Golf Course at the 2024 World Golf Awards and a Korn Ferry Tour venue since 2025, then El Camaleón at Mayakoba, the PGA Tour stop from 2007 to 2022. For golf on the resort, Moon Palace and its 27 Jack Nicklaus holes. And the local gem is Puerto Cancun, a Tom Weiskopf course on the water that costs about $110 less than El Camaleón." },
+    { q: "What is the best golf course in Cancun?", a: "It depends on the round your group wants. For championship golf, PGA Riviera Maya, the hardest course on the Korn Ferry Tour in 2025 and a tour venue since 2025, then El Camaleón at Mayakoba, the PGA Tour stop from 2007 to 2022. For golf on the resort, Moon Palace and its 27 Jack Nicklaus holes. And the local gem is Puerto Cancun, a Tom Weiskopf course on the water that costs about $110 less than El Camaleón." },
     { q: "Can tourists play El Camaleón at Mayakoba?", a: "Yes. The club takes visiting golfers through its own booking form: $375, or $280 at twilight, with a lower rate for guests of the four Mayakoba hotels (Alila, Banyan Tree, Fairmont and Rosewood). The course is closed January 7 to 18, 2027, for the Latin America Amateur Championship." },
     { q: "What is the all-inclusive golf option in Cancun?", a: "Moon Palace. It has 27 Jack Nicklaus holes on the resort, three nines played in any combination, so a group can play every day without a transfer. The green fee is $310, and room, food and golf sit on one bill, which is the simplest setup for a group where each person pays their own way." },
     { q: "Is Puerto Cancun Golf Club open to the public?", a: "Yes. Puerto Cancun Golf Club takes visitor tee times, no resort stay needed: $264 a round, or $162 at twilight. Tom Weiskopf designed it in 2013 between the Hotel Zone and downtown, through mangroves and canals and along the water, and the 18th, a par 5, finishes on an island green in the property's main canal." },
     { q: "What is the best time to play golf in Cancun?", a: "December to April, the dry season, with highs around 80 to 88°F and less humidity than summer. May to July is warmer and more humid, and hotel rates drop. Hurricane season runs June 1 to November 30 and peaks from August to October; if your group books in that window, get travel insurance that covers hurricanes." },
+    { q: "Is hurricane season a problem for a golf trip to Cancun?", a: "Hurricane season runs June 1 to November 30 and peaks from August to October. Most weeks are fine, but if your group books in this window, get travel insurance that covers hurricanes. December to April is the safest window for a golf trip." },
     { q: "How much does a golf trip to Cancun cost?", a: "Green fees run $190 at El Tinto to $375 at El Camaleón for 18 holes, with twilight from $140. The other big variable is the hotel, from an all-inclusive with golf on property to Mayakoba." },
   ],
 
