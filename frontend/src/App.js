@@ -17,7 +17,6 @@ import { captureAttribution } from "@/lib/attribution";
 import Home from "@/pages/Home";
 import RAbout from "@/pages/r/RAbout";
 import RDestinations from "@/pages/r/RDestinations";
-import LosCabos from "@/pages/LosCabos";
 import Privacy from "@/pages/r/RPrivacy";
 import RGallery from "@/pages/r/RGallery";
 import RStartPlanning from "@/pages/r/RStartPlanning";
@@ -42,12 +41,30 @@ function ServerPage() {
   return null;
 }
 
-// Generic destination hub — routes /destinations/:slug through the LosCabos layout with the matching data
-// The short guides (2026-11-03) for the five guides besides Los Cabos; any other hub keeps the earlier layout.
+// Generic destination hub: the short guides (2026-11-03) for the five guides besides Los Cabos, which has its own route.
+// Any other slug goes back to the server, which answers a real 404 (middleware.js). Before (lote 4, 2026-12-08) an
+// in-app link to an unknown destination showed the old Los Cabos hub with a canonical to /destinations/los-cabos.
 const SHORT_GUIDES = ["punta-mita", "mexico-city", "cancun-riviera-maya", "puerto-vallarta", "unique-destinations"];
+// The hand-off happens once per address: if the server answers with the app again (a local preview, or the middleware
+// could not read the sitemap), a plain not-found note shows instead of reloading forever.
+const UnknownDestination = () => {
+  const again = typeof window !== "undefined" && window.sessionStorage?.getItem("gim-unknown-destination") === window.location.pathname;
+  useEffect(() => {
+    if (again) document.title = "Page not found | GOLF° IN MEXICO°";
+    if (window.__PRERENDER__ || again) return;
+    try { window.sessionStorage.setItem("gim-unknown-destination", window.location.pathname); } catch (e) { return; }
+    window.location.replace(window.location.href);
+  }, [again]);
+  return again ? (
+    <main className="min-h-[60vh] flex flex-col items-center justify-center gap-4 px-6 text-center">
+      <h1 className="text-[28px]">Page not found</h1>
+      <a href="/destinations" className="underline underline-offset-2">All destinations</a>
+    </main>
+  ) : null;
+};
 const HubBySlug = () => {
   const { slug } = useParams();
-  return SHORT_GUIDES.includes(slug) ? <RGuide slug={slug} /> : <LosCabos slug={slug} />;
+  return SHORT_GUIDES.includes(slug) ? <RGuide slug={slug} /> : <UnknownDestination />;
 };
 
 // True both while the build-time prerenderer captures a route (window.__PRERENDER__,

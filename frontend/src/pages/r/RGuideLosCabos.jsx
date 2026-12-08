@@ -12,6 +12,7 @@ const GUIDE_ES = esData(GUIDE_ES_RAW);
 import { ARTICLES } from "@/data/articles";
 import { CABO } from "@/data/rcabo";
 import { GUIDE } from "@/data/rcaboGuide";
+import { ANSWER, DESCRIPTION, FACTS as FACTS_EN, CAN_PLAY, BEST, ACCESS, WHEN, FAQS, OVERVIEW, COSTS, LOGISTICS } from "@/data/rcaboPage";
 import { TOURNAMENTS, TOURNAMENTS_ES, noGD } from "@/data/rtournaments";
 import { GUIDE_AUTHORS } from "@/data/authors";
 import { trackLead } from "@/lib/analytics";
@@ -30,40 +31,8 @@ import { PhotoHero, TitleBlock, SectionIntro, CardRail, Card, Split, SoftenedCal
 const course = (slug) => siteCourses.courses.find((c) => c.slug === slug);
 const byName = (n) => GUIDE.courses.find((c) => c.name === n);
 const STATUS = { best: "First choice", good: "Transition", storm: "Hurricane season" };
-const faq = (start) => GUIDE.faqs.find(([q]) => q.startsWith(start));
 
-const ANSWER = "Los Cabos has 18 active championship golf courses — with 5 more under construction — along a dramatic 20-mile stretch where the Sonoran Desert meets the Sea of Cortez. Green fees range from $260 to $700 USD per round depending on course and season, with October through May delivering peak conditions.";
-
-const CAN_PLAY = [
-  ["Open to visitors", ["Solmar Golf Links", "Cabo del Sol Course", "Puerto Los Cabos", "Club Campestre San José", "Oleada Golf Links"], "Oleada: subject to outside-player availability. Cabo Real: closed for renovation (reopening date [VERIFICAR])."],
-  ["Hotel guests", ["Quivira", "Twin Dolphin", "Chileno Bay", "Diamante Dunes", "El Cardonal", "Palmilla"], "Quivira: Pueblo Bonito Oceanfront. Twin Dolphin: Montage Los Cabos. Chileno Bay: Auberge Chileno Bay. Diamante: guests and members. Palmilla: members and registered One&Only guests, on the Arroyo nine, the only nine open during the renovation."],
-  ["Members only", ["Cove Club", "El Dorado"], "Members and member-sponsored guests."],
-];
-
-const BEST = noGD(faq("Which is the best course")[1]);
-const ACCESS = "Private access here works on two routes: stay at the right hotel, or know the right member. The fastest way in is to book the matching resort.";
-
-const FAQS = [
-  ["Which golf courses in Los Cabos can I play?", `${ACCESS} Open to visitors: Solmar, Cabo del Sol Course, Puerto Los Cabos, Club Campestre and Oleada (subject to availability); Cabo Real is closed for renovation (reopening date [VERIFICAR]). Hotel guests: Quivira, Twin Dolphin, Chileno Bay, Diamante Dunes, El Cardonal and Palmilla, where members and registered One&Only guests play the Arroyo nine, the only nine open during the renovation. Members only: Cove Club and El Dorado.`],
-  ["Which is the best course in Los Cabos?", BEST],
-  faq("What is the best time"),
-  ["How much does a round of golf cost near luxury resorts in Los Cabos?", "Green fees range from $260 at Club Campestre San José to $700 at Twin Dolphin, caddie included. Quivira publishes $360–$465 from October to May and $306–$395 from June to September, with cart, practice facility and food included. Green fees as of 2026, confirmed in writing before you book."],
-  faq("How do I get access"),
-  faq("Do I need to bring"),
-  ["How do I get to the golf courses?", GUIDE.logistics[1][1]],
-  faq("Do I need to tip"),
-  faq("Is it safe"),
-  // Guide-level questions production ranked with, back on 2026-11-05 (course-specific ones stay on the course pages).
-  faq("Are the courses walkable"),
-  [faq("Why do so many golfers choose")[0], noGD(faq("Why do so many golfers choose")[1]).replace(/^Four of Mexico's top 10 courses\. /, "")],
-  [faq("What are the best golf courses in Cabo San Lucas")[0], noGD(faq("What are the best golf courses in Cabo San Lucas")[1])],
-  ["How much does a golf trip to Los Cabos cost?", "The main variables are hotel choice and course selection. Green fees range from $260 at Club Campestre San José to $700 at Twin Dolphin, caddie included. Green fees as of 2026, confirmed in writing before you book.", { href: "/destinations/los-cabos/golf-packages", label: "Los Cabos golf packages" }],
-];
-
-// The production guide's overview, what moves the price and Getting there (2026-11-05), from rcaboGuide.js.
-const OVERVIEW = { label: "The corridor", pre: "Los Cabos golf —", em: "what you need to understand first.", paragraphs: GUIDE.overview.map((p) => noGD(p)) };
-const COSTS = { label: "The math", pre: "In Los Cabos,", em: "the base camp sets the price.", callouts: [["The luxury variable", GUIDE.luxury], ["The twilight advantage", GUIDE.twilight]] };
-const LOGISTICS = { label: "On the ground", pre: "Getting there", em: "and between courses.", items: GUIDE.logistics };
+// The English answer, courses, questions and sections live in src/data/rcaboPage.js, which llms-full.txt also reads (lote 4, 2026-12-08).
 
 /* The guide in Spanish (user, 2026-11-16): the same sentences, in Spanish. The guide data comes from src/data/es. */
 const STATUS_ES = { best: "Primera opción", good: "Transición", storm: "Temporada de huracanes" };
@@ -163,7 +132,7 @@ const RGuideLosCabos = () => {
     title: es ? "Campos de golf en Cabo San Lucas | Diamante, Quivira y Cabo del Sol" : "Cabo San Lucas Golf Courses | Diamante, Quivira & Cabo del Sol",
     description: es
       ? "El Cardonal de Tiger Woods y las dunas de Diamante, Nicklaus en los acantilados de Quivira: 18 campos en Los Cabos, y cuáles están abiertos al público o piden ser huésped."
-      : "Tiger Woods's El Cardonal and the dunes at Diamante, Nicklaus on the cliffs at Quivira: 18 Los Cabos courses, and which open to visitors or need a room key.",
+      : DESCRIPTION,
     canonical: L("/destinations/los-cabos"),
     alternates: altLinks("/destinations/los-cabos"),
     image: "/og/guide-los-cabos.jpg",
@@ -197,7 +166,7 @@ const RGuideLosCabos = () => {
       <PhotoHero image="/images/w5pux6b7-golfinmexico-156.webp" alt={es ? "Golfistas en un fairway entre dunas en Los Cabos" : "Golfers on a dune-lined fairway in Los Cabos"} />
 
       {/* 1 · The answer, in two sentences, with three facts */}
-      <TitleBlock eyebrow={es ? "Guía de destino · Los Cabos" : "Destination guide · Los Cabos"} title={es ? "Golf en Los Cabos" : "Golf in Los Cabos"} facts={es ? [["Campos", "18 en operación · 5 en construcción"], ["Green fees", toMXN("$260 – $700 por ronda")], ["Mejores meses", "Octubre – mayo"]] : [["Courses", "18 active · 5 under construction"], ["Green fees", "$260 – $700 per round"], ["Best months", "October – May"]]}>
+      <TitleBlock eyebrow={es ? "Guía de destino · Los Cabos" : "Destination guide · Los Cabos"} title={es ? "Golf en Los Cabos" : "Golf in Los Cabos"} facts={es ? [["Campos", "18 en operación · 5 en construcción"], ["Green fees", toMXN("$260 – $700 por ronda")], ["Mejores meses", "Octubre – mayo"]] : FACTS_EN}>
         <p className="r-body text-[16px] max-w-[700px]">{es ? ANSWER_ES : ANSWER}</p>
         <p className="text-[12px] text-[var(--r-ink-soft)]">{G.byline} · {es ? "Actualizado" : "Updated"} {G.updated}</p>
       </TitleBlock>
@@ -261,7 +230,7 @@ const RGuideLosCabos = () => {
 
       {/* 5 · When to go */}
       <section id="season" data-testid="guide-months" className="py-[100px] scroll-mt-24">
-        <SectionIntro title={es ? "Cuándo jugar." : "When to play."}>{es ? faqEs("What is the best time")[1] : faq("What is the best time")[1]}</SectionIntro>
+        <SectionIntro title={es ? "Cuándo jugar." : "When to play."}>{es ? faqEs("What is the best time")[1] : WHEN}</SectionIntro>
         <div className="mt-[50px] px-5 md:px-10">
           <div className="mx-auto max-w-[1100px] grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 border-[10px] border-[#e8e4d6] bg-white">
             {CABO.months.map(([m0, s, note0], i) => { const [m, note] = es ? MONTHS_ES[i] : [m0, note0]; return (
