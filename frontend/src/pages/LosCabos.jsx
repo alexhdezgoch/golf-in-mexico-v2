@@ -213,7 +213,7 @@ const PHOTO_STRIP = [
 const COSTS = [
   ["Flights (commercial)",     "$280",  "$550",   "LAX · DFW · HOU direct"],
   ["Accommodation (4 nights)", "$600",  "$2,400", "Corridor luxury: $795/night"],
-  ["Green fees (3 rounds)",    "$650",  "$1,200", "Elite + public mix"],
+  ["Green fees (3 rounds)",    "$780",  "$1,200", "Elite + public mix"],
   ["Caddie tips",              "$120",  "$180",   "$40–$60/bag/round"],
   ["Club rentals (optional)",  "$0",    "$200",   "Premium sets at all shops"],
   ["Ground transport",         "$80",   "$250",   "Shuttle vs. private SUV"],

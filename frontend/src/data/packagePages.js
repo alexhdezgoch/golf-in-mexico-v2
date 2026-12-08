@@ -231,16 +231,16 @@ export const PUNTA_MITA = {
     rows: [
       { label: "Flights", gim: "$300–$520", hotel: "Same either way" },
       { label: "Accommodation", gim: "$1,140", hotel: "$2,200–$6,000" },
-      { label: "Green fees", gim: "$760", hotel: "$1,000" },
+      { label: "Green fees (2 rounds)", gim: "$756", hotel: "$756" },
       { label: "Club rentals", gim: "$150", hotel: "$150" },
       { label: "Caddies & carts", gim: "$210", hotel: "$210" },
       { label: "Ground transport", gim: "$0", hotel: "$0" },
       { label: "Food", gim: "$790", hotel: "$1,200" },
     ],
-    total: { label: "Total", gim: "$3,460 avg", hotel: "$7,070 avg" },
+    total: { label: "Total", gim: "$3,456 avg", hotel: "$6,826 avg" },
   },
   savingsTarget: 750,
-  savingsLabel: "Typically savings $750 per person in GIM Packages",
+  savingsLabel: "Typical savings per person in GIM Packages",
 
   proofHeading: "36 holes of Jack Nicklaus. One private peninsula.",
   proofCards: [
@@ -250,7 +250,7 @@ export const PUNTA_MITA = {
   ],
 
   faqs: [
-    { q: "How much does it cost to play golf in Punta Mita?", a: "Green fees run $325–$400 per round for hotel guests, varying by season and course. Villa-based group bookings cost less per person." },
+    { q: "How much does it cost to play golf in Punta Mita?", a: "Green fees run $378 per round (USD 300 + VAT and service) for hotel guests in high season, November to May. Villa-based group bookings cost less per person." },
     { q: "What is included in a Punta Mita golf package with Golf in Mexico?", a: "Green fees at both courses, villa accommodation, ground transport, and a private chef — meals at the beach club included. We provide a real all-inclusive experience, not just green fees and accommodation." },
     { q: "Can I play golf in Punta Mita without staying at one of the resort hotels?", a: "Yes. Pacífico and Bahía are accessible through Punta Mita Properties rentals, coordinated by a golf concierge." },
     { q: "How many players do I need for group pricing at Punta Mita?", a: "Group savings start to apply around 4 players — and scale from there." },
