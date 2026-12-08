@@ -47,8 +47,28 @@ const STAY_PHOTOS = {
     { src: "/media/course-refs/puerto-cancun-golf-club/01.jpg", credit: "Puerto Cancun Golf Club" },
   ],
 };
+/* One course table with the fee columns (guide v3): each fee row joined to its course by the first two words of the name,
+   accents and case ignored. A fee row with no course row (Iberostar) takes its design from its course-type card. */
+const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const feeRows = (g, es, link) => {
+  const key = (n) => norm(n).split(/\s+/).slice(0, 2).join(" ");
+  const fees = g.feeTable.map((r) => ({ k: key(r[0]), r }));
+  const used = new Set();
+  const rows = g.courses.map((c) => {
+    const f = fees.find((x) => norm(c.name).startsWith(x.k));
+    if (f) used.add(f.k);
+    return [link(c), c.design, c.access, f ? f.r[1] : c.fee, f ? f.r[2] : "—", c.tournament === "—" ? "—" : es ? "Sí" : "Yes", f ? f.r[3] : "—"];
+  });
+  fees.filter((x) => !used.has(x.k)).forEach(({ k, r }) => {
+    const t = (g.types || []).find((tp) => tp.items.some((i) => norm(i.name).startsWith(k)));
+    const item = t && t.items.find((i) => norm(i.name).startsWith(k));
+    rows.push([item ? item.name : r[0], item && item.specs ? item.specs.split(" · ")[0] : "—", t && /resort/i.test(t.label) ? "Resort" : "—", r[1], r[2], "—", r[3]]);
+  });
+  return rows;
+};
 // The photograph before the costs. A course with no photograph of its own gets a green block with its name, never another course's picture.
-const BREAKS = { "cancun-riviera-maya": ["/images/cancun/green-flag.webp"] };
+// [before the costs, after Step 1]; the close keeps photos[2], so no photograph shows twice.
+const BREAKS = { "cancun-riviera-maya": ["/images/cancun/green-flag.webp", "/images/cancun/bunker-blast.webp"] };
 
 /* Each guide in Spanish (user, 2026-11-16): shortGuide(slug) translated, same shape (src/data/es). */
 const ES_GUIDES = esData({ "punta-mita": esPuntaMita, "mexico-city": esMexicoCity, "cancun-riviera-maya": esCancun, "puerto-vallarta": esVallarta, "unique-destinations": esUnique });
@@ -133,7 +153,7 @@ const RGuide = ({ slug: forced }) => {
 
   return (
     <main data-testid="page-guide" className="bg-[var(--r-cream)] text-[var(--r-ink)]">
-      {!v3 && <PhotoHero image={photos[0] || g.heroPhoto || dest?.image} alt={es ? `Golf en ${g.name}` : `Golf in ${g.name}`} />}
+      <PhotoHero image={photos[0] || g.heroPhoto || dest?.image} alt={es ? `Golf en ${g.name}` : `Golf in ${g.name}`} />
 
       {/* 1 · The answer, with three facts */}
       <TitleBlock eyebrow={es ? `Guía de destino · ${g.name}` : `Destination guide · ${g.name}`} title={g.title} facts={g.facts}>
@@ -141,7 +161,8 @@ const RGuide = ({ slug: forced }) => {
         <p className="r-body text-[16px] max-w-[700px]">{g.answer}</p>
         {g.byline && <p className="text-[12px] text-[var(--r-ink-soft)]">{g.byline} · {es ? `Actualizado en ${g.updated || "noviembre de 2026"}` : `Updated ${g.updated || "November 2026"}`}</p>}
       </TitleBlock>
-      {v3 && <PhotoBreak src={photos[0] || g.heroPhoto || dest?.image} alt={es ? `Golf en ${g.name}` : `Golf in ${g.name}`} eager />}
+      {/* The full-width hero above, then a different large photograph under the three facts (user, 2026-12-08). */}
+      {v3 && <PhotoBreak src={photos[1]} alt={es ? `Un campo de golf en ${g.name}` : `A golf course in ${g.name}`} />}
 
       {/* 1b · The agent and the player (2026-11-05) */}
       <GuideVoices slug={slug} featured={v3} />
@@ -151,18 +172,31 @@ const RGuide = ({ slug: forced }) => {
       {v3 ? (
         <>
       <GuideOverview {...g.overview} center />
-      <PhotoBreak src={photos[1]} alt={es ? `Un campo de golf en ${g.name}` : `A golf course in ${g.name}`} />
-      {/* 2 · The courses: one line each, every name linked to its own page */}
+      <PhotoBreak src={(BREAKS[slug] || [])[1]} alt={es ? `Golf en ${g.name}` : `Golf in ${g.name}`} />
+      {/* 2 · The courses: one table with the green fee, twilight and source of each (user, 2026-12-08: no second fee table) */}
       <section id="courses" data-testid="guide-courses" className="pb-[100px] md:pb-[140px] scroll-mt-24">
         <SectionIntro title={es ? `Campos de golf en ${g.name}: green fees y acceso` : `${g.name} golf courses, green fees and access`} />
         <div className="mt-[50px]">
-          <Board
-            caption={es ? `Campos de golf en ${g.name}: diseño, quién puede jugar, green fee y torneos profesionales` : `${g.name} golf courses: design, who can play, green fee and professional tournaments hosted`}
-            head={es ? (unique ? ["Campo", "Dónde", "Diseño", "Quién puede jugar", "Green fee"] : ["Campo", "Diseño", "Quién puede jugar", "Green fee", "Sede de tour"]) : unique ? ["Course", "Where", "Design", "Who can play", "Green fee"] : ["Course", "Design", "Who can play", "Green fee", "Tour venue"]}
-            rows={g.courses.map((c) => (unique ? [link(c), c.place, c.design, c.access, c.fee] : [link(c), c.design, c.access, c.fee, c.tournament === "—" ? "—" : es ? "Sí" : "Yes"]))}
-            wide
-          />
-          <p className="r-body text-[12px] text-center text-[var(--r-ink-soft)] mt-5 px-6">{es ? `Green fees de 2026, confirmados por escrito antes de reservar. ${MXN_NOTE}` : "Green fees as of 2026, confirmed in writing before you book."}</p>
+          {g.feeTable ? (
+            <Board
+              caption={es ? `Campos de golf en ${g.name}: diseño, quién puede jugar, green fee, twilight, sede de tour y fuente` : `${g.name} golf courses: design, who can play, green fee, twilight, tour venue and source`}
+              head={es ? ["Campo", "Diseño", "Quién puede jugar", "Green fee", "Twilight", "Sede de tour", "Fuente"] : ["Course", "Design", "Who can play", "Green fee", "Twilight", "Tour venue", "Source"]}
+              rows={feeRows(g, es, link)}
+              wide
+            />
+          ) : (
+            <Board
+              caption={es ? `Campos de golf en ${g.name}: diseño, quién puede jugar, green fee y torneos profesionales` : `${g.name} golf courses: design, who can play, green fee and professional tournaments hosted`}
+              head={es ? (unique ? ["Campo", "Dónde", "Diseño", "Quién puede jugar", "Green fee"] : ["Campo", "Diseño", "Quién puede jugar", "Green fee", "Sede de tour"]) : unique ? ["Course", "Where", "Design", "Who can play", "Green fee"] : ["Course", "Design", "Who can play", "Green fee", "Tour venue"]}
+              rows={g.courses.map((c) => (unique ? [link(c), c.place, c.design, c.access, c.fee] : [link(c), c.design, c.access, c.fee, c.tournament === "—" ? "—" : es ? "Sí" : "Yes"]))}
+              wide
+            />
+          )}
+          <p className="r-body text-[12px] text-center text-[var(--r-ink-soft)] mt-5 px-6 max-w-[800px] mx-auto">
+            {g.feeTable
+              ? `${g.costs.intro || ""} ${es ? `Revisados el ${g.feesCheckedOn}. ${MXN_NOTE}` : `Checked ${g.feesCheckedOn}; confirmed in writing before you book.`}`.trim()
+              : es ? `Green fees de 2026, confirmados por escrito antes de reservar. ${MXN_NOTE}` : "Green fees as of 2026, confirmed in writing before you book."}
+          </p>
         </div>
         {unlinked.length > 0 && (
           <div className="mt-12 px-5 md:px-10">
@@ -252,26 +286,11 @@ const RGuide = ({ slug: forced }) => {
           <PhotoBreak src={(BREAKS[slug] || [])[0]} alt={es ? `Golf en ${g.name}` : `Golf in ${g.name}`} />
           <GuideCosts {...g.costs} boxed intro={g.allIn ? null : g.costs.intro} link={g.costs.packages && <a href={g.costs.packages} className="r-link self-center text-[var(--r-green)]">{es ? `Paquetes de golf en ${g.name}` : `${g.name} golf packages`}</a>}>
             {g.allIn && (
-              <div className="flex flex-col gap-6">
-                <h3 className="r-title text-[16px] text-[var(--r-green)] text-center px-6">{es ? "Costo all-in por persona: lo más bajo y lo más alto" : "All-in cost per person: lowest and highest"}</h3>
-                <Board
-                  caption={es ? `Costo all-in más bajo y más alto por persona en ${g.name}: 4 noches, 3 rondas` : `Lowest and highest all-in cost per person in ${g.name}: 4 nights, 3 rounds`}
-                  head={es ? ["Concepto", "Más bajo", "Más alto", "Notas"] : ["Item", "Lowest all-in", "Highest all-in", "Notes"]}
-                  rows={g.allIn}
-                />
-              </div>
-            )}
-            {g.feeTable && (
-              <div className="flex flex-col gap-6 mt-10">
-                <h3 className="r-title text-[16px] text-[var(--r-green)] text-center px-6">{es ? "Green fees, campo por campo" : "Green fees, course by course"}</h3>
-                {g.costs.intro && <p className="r-body text-[15px] text-center max-w-[700px] mx-auto px-6">{g.costs.intro}</p>}
-                <Board
-                  caption={es ? `Green fees en ${g.name}, campo por campo, con su fuente` : `${g.name} green fees, course by course, with their source`}
-                  head={es ? ["Campo", "Green fee", "Twilight", "Fuente"] : ["Course", "Green fee", "Twilight", "Source"]}
-                  rows={g.feeTable}
-                />
-                {g.feesCheckedOn && <p className="r-body text-[12px] text-center text-[var(--r-ink-soft)] px-6">{es ? `Revisados el ${g.feesCheckedOn}. Por jugador, 18 hoyos.` : `Checked ${g.feesCheckedOn}. Per player, 18 holes.`}</p>}
-              </div>
+              <Board
+                caption={es ? `Costo all-in más bajo y más alto por persona en ${g.name}: 4 noches, 3 rondas` : `Lowest and highest all-in cost per person in ${g.name}: 4 nights, 3 rounds`}
+                head={es ? ["Concepto", "Más bajo", "Más alto", "Notas"] : ["Item", "Lowest all-in", "Highest all-in", "Notes"]}
+                rows={g.allIn}
+              />
             )}
           </GuideCosts>
       {/* 5 · When to play */}
@@ -291,30 +310,7 @@ const RGuide = ({ slug: forced }) => {
       )}
 
 
-      {/* 4 · Tournament venues, then the guide's own answer on the best course */}
-      {g.hosts.length > 0 && (
-        <Split id="guide-tournaments" image={photos[1] || dest?.image || g.heroPhoto} alt={es ? `Un campo de golf en ${g.name}` : `A golf course in ${g.name}`} flip>
-          <h2 className="r-title text-[24px] md:text-[28px] text-[var(--r-green)]">{es ? "¿Qué campos han sido sede de torneos profesionales?" : "Which courses have hosted professional tournaments?"}</h2>
-          <ul className="flex flex-col gap-4 border-t border-[rgba(30,57,43,0.2)] pt-4">
-            {g.hosts.map((c) => (
-              <li key={c.name} className="flex flex-col gap-1">
-                <span className="r-title text-[14px] text-[var(--r-green)]">{link(c)}</span>
-                <span className="r-body text-[14px]">{c.tournament}</span>
-              </li>
-            ))}
-          </ul>
-        </Split>
-      )}
-      {g.best && (
-        <section data-testid="guide-best" className="px-6 py-[90px] bg-[var(--r-cream-2)]">
-          <div className="max-w-[760px] mx-auto flex flex-col items-center text-center gap-5">
-            <h2 className="r-title text-[24px] md:text-[28px] text-[var(--r-green)]">{es ? `¿Cuál es el mejor campo de ${g.name}?` : `Which is the best course in ${g.name}?`}</h2>
-            <p className="r-body text-[16px]">{g.best}</p>
-          </div>
-        </section>
-      )}
-
-
+      {/* Tournaments and best course: in the course table and the questions (user, 2026-12-08: no repeated sections) */}
           {g.verify && (
             <section id="how-we-verify" data-testid="guide-verify" className="px-6 py-[90px]">
               <div className="max-w-[760px] mx-auto flex flex-col gap-4">
