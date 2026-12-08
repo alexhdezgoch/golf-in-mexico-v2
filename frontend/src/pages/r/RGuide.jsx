@@ -27,7 +27,7 @@ import { PhotoHero, TitleBlock, SectionIntro, CardRail, Card, Split, SoftenedCal
 const GUIDE_PHOTOS = {
   "punta-mita": ["/images/0wmultbm-dji-0048.webp", "/images/jdd69nak-punta-mita-drone.webp", "/images/uibfbgsu-punta-mita.webp"],
   "mexico-city": ["/images/g6r7fp45-golfinmexico-062.webp", "/images/duzvawrv-img-3845.webp", "/images/7240pgi5-screenshot-2026-06-10-at-1-53-33-p-m.webp"],
-  "cancun-riviera-maya": ["/images/cancun/cancun-hero.webp", "/images/e9jy3mtt-6d0178a2-8a06-4752-bbe4-3ae6b5a70413-1-105-c.webp", "/images/newnok86-b9ce778b-517c-4a10-8f13-e5b8156efb2c-1-105-c.webp"],
+  "cancun-riviera-maya": ["/images/cancun/cancun-hero-flag.webp", "/images/e9jy3mtt-6d0178a2-8a06-4752-bbe4-3ae6b5a70413-1-105-c.webp", "/images/newnok86-b9ce778b-517c-4a10-8f13-e5b8156efb2c-1-105-c.webp"],
   "puerto-vallarta": ["/images/gyf4bofm-d104455e-21a3-4a8e-8a51-72fdb3b5b227-1-105-c.webp", "/images/3z3gpvuk-81f3f231-303b-42ae-969b-440d82c25c70-1-105-c.webp", "/images/jbqxmvek-b9218c30-f95e-41c2-a24a-a9867eb4de7c-1-105-c.webp"],
   "unique-destinations": ["/images/dhz92vfa-golfinmexico-001-2.webp"],
 };
