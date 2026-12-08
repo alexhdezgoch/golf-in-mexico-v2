@@ -589,8 +589,12 @@ const FAQ = ({ faqs = [] }) => {
    PAGE
    ═══════════════════════════════════════════════════════════════════ */
 
-const LosCabos = ({ slug = "los-cabos" }) => {
-  const data = getHubData(slug) || getHubData("los-cabos");
+// No fallback to Los Cabos for a slug without data (lote 4, 2026-12-08): it renders nothing, and App.js sends unknown
+// destinations to the server's 404. This layout is no longer routed; /destinations/los-cabos uses RGuideLosCabos.
+const LosCabos = ({ slug = "los-cabos" }) => (getHubData(slug) ? <LosCabosHub slug={slug} /> : null);
+
+const LosCabosHub = ({ slug }) => {
+  const data = getHubData(slug);
   const heroPhoto = HERO_PHOTOS[data.slug] || HERO_PHOTOS["los-cabos"];
   const QUICK_FACTS = data.quickFacts;
   const COURSES = data.courses || [];
