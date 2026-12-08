@@ -27,7 +27,7 @@ import { PhotoHero, TitleBlock, SectionIntro, CardRail, Card, Split, SoftenedCal
 const GUIDE_PHOTOS = {
   "punta-mita": ["/images/0wmultbm-dji-0048.webp", "/images/jdd69nak-punta-mita-drone.webp", "/images/uibfbgsu-punta-mita.webp"],
   "mexico-city": ["/images/g6r7fp45-golfinmexico-062.webp", "/images/duzvawrv-img-3845.webp", "/images/7240pgi5-screenshot-2026-06-10-at-1-53-33-p-m.webp"],
-  "cancun-riviera-maya": ["/images/xg8drvr6-img-3947.webp", "/images/e9jy3mtt-6d0178a2-8a06-4752-bbe4-3ae6b5a70413-1-105-c.webp", "/images/newnok86-b9ce778b-517c-4a10-8f13-e5b8156efb2c-1-105-c.webp"],
+  "cancun-riviera-maya": ["/images/cancun/cancun-hero.webp", "/images/e9jy3mtt-6d0178a2-8a06-4752-bbe4-3ae6b5a70413-1-105-c.webp", "/images/newnok86-b9ce778b-517c-4a10-8f13-e5b8156efb2c-1-105-c.webp"],
   "puerto-vallarta": ["/images/gyf4bofm-d104455e-21a3-4a8e-8a51-72fdb3b5b227-1-105-c.webp", "/images/3z3gpvuk-81f3f231-303b-42ae-969b-440d82c25c70-1-105-c.webp", "/images/jbqxmvek-b9218c30-f95e-41c2-a24a-a9867eb4de7c-1-105-c.webp"],
   "unique-destinations": ["/images/dhz92vfa-golfinmexico-001-2.webp"],
 };
@@ -119,12 +119,13 @@ const RGuide = ({ slug: forced }) => {
 
       {/* 1 · The answer, with three facts */}
       <TitleBlock eyebrow={es ? `Guía de destino · ${g.name}` : `Destination guide · ${g.name}`} title={g.title} facts={g.facts}>
+        {v3 && <span className="r-eyebrow text-[var(--r-ink-soft)]">{es ? "Respuesta corta" : "Short answer"}</span>}
         <p className="r-body text-[16px] max-w-[700px]">{g.answer}</p>
         {g.byline && <p className="text-[12px] text-[var(--r-ink-soft)]">{g.byline} · {es ? `Actualizado en ${g.updated || "noviembre de 2026"}` : `Updated ${g.updated || "November 2026"}`}</p>}
       </TitleBlock>
 
       {/* 1b · The agent and the player (2026-11-05) */}
-      <GuideVoices slug={slug} />
+      <GuideVoices slug={slug} featured={v3} />
 
       {/* Guide v3 order (2026-12-08, Cancún first): base → courses by type → where to stay → getting around → green fees
           → when to go → tournaments → how we verify → questions. Guides without the v3 data keep the order below. */}
@@ -216,9 +217,21 @@ const RGuide = ({ slug: forced }) => {
               />
             </div>
           )}
-          <GuideCosts {...g.costs} link={g.costs.packages && <a href={g.costs.packages} className="r-link self-start text-[var(--r-green)]">{es ? `Paquetes de golf en ${g.name}` : `${g.name} golf packages`}</a>} />
+          <GuideCosts {...g.costs} intro={g.allIn ? null : g.costs.intro} link={g.costs.packages && <a href={g.costs.packages} className="r-link self-start text-[var(--r-green)]">{es ? `Paquetes de golf en ${g.name}` : `${g.name} golf packages`}</a>}>
+            {g.allIn && (
+              <div className="-mx-5 md:-mx-10 flex flex-col gap-6">
+                <h3 className="r-title text-[16px] text-[var(--r-green)] px-5 md:px-10">{es ? "Costo all-in por persona: lo más bajo y lo más alto" : "All-in cost per person: lowest and highest"}</h3>
+                <Board
+                  caption={es ? `Costo all-in más bajo y más alto por persona en ${g.name}: 4 noches, 3 rondas` : `Lowest and highest all-in cost per person in ${g.name}: 4 nights, 3 rounds`}
+                  head={es ? ["Concepto", "Más bajo", "Más alto", "Notas"] : ["Item", "Lowest all-in", "Highest all-in", "Notes"]}
+                  rows={g.allIn}
+                />
+              </div>
+            )}
+          </GuideCosts>
           {g.feeTable && (
             <div className="pb-[100px] bg-[var(--r-cream-2)]">
+              {g.allIn && g.costs.intro && <p className="r-body text-[16px] max-w-[1100px] mx-auto px-5 md:px-10 mb-8">{g.costs.intro}</p>}
               <Board
                 caption={es ? `Green fees en ${g.name}, campo por campo, con su fuente` : `${g.name} green fees, course by course, with their source`}
                 head={es ? ["Campo", "Green fee", "Twilight", "Fuente"] : ["Course", "Green fee", "Twilight", "Source"]}
