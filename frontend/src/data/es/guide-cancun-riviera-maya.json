@@ -96,7 +96,7 @@
           "Jack Nicklaus"
         ],
         "label": "Jugable y relajado",
-        "greenFee": 249,
+        "greenFee": 250,
         "guestsOnly": false,
         "photo": {
           "src": "/media/course-refs/riviera-cancun-golf-resorts/01.jpg",
@@ -106,7 +106,7 @@
       "design": "Jack Nicklaus",
       "place": "Cancun · Riviera Maya",
       "tournament": "—",
-      "fee": "$249",
+      "fee": "$250 (tarifa temprana $200)",
       "access": "Público / resort",
       "tier": "public",
       "note": "Un diseño de Jack Nicklaus de 7,060 yardas, trazado sobre los contornos naturales del terreno, con vista al mar todo el recorrido. Está cerca del aeropuerto de Cancún, junto a El Tinto, pero son propiedades independientes: este es un trazado de campeonato de Nicklaus propio. La ronda antes del vuelo en el corredor. Abre de 7:00am a 4:00pm. Hay transporte desde la Zona Hotelera.",
@@ -169,7 +169,7 @@
       "fee": "$310",
       "access": "Resort (principalmente huéspedes de Palace Resorts)",
       "tier": "resort",
-      "note": "El primer campo de golf diseñado por Jack Nicklaus en Cancún. 27 hoyos con casi 11,000 yardas de juego en tres combinaciones de 18 hoyos: Dunes & Jungle, Jungle & Lakes y Lakes & Dunes. Formato todo incluido: carritos con GPS, snack bar con aire acondicionado, pro shop y restaurante completo. Tee times desde las 6:00am. Los huéspedes todo incluido juegan pagando solo el carrito ($38 la primera ronda, $19 las siguientes): la mejor relación valor-precio todo incluido del corredor si planeas 3+ rondas.",
+      "note": "El primer campo de golf diseñado por Jack Nicklaus en Cancún. 27 hoyos con casi 11,000 yardas de juego en tres combinaciones de 18 hoyos: Dunes & Jungle, Jungle & Lakes y Lakes & Dunes. Formato todo incluido: carritos con GPS, snack bar con aire acondicionado, pro shop y restaurante completo. Tee times desde las 6:00am. Los huéspedes todo incluido juegan pagando $38 solo el carrito [VERIFICAR] por ronda: la mejor relación valor-precio todo incluido del corredor si planeas 3+ rondas.",
       "standout": "Los nueve de Lakes, los más difíciles de los tres. Humedales nativos, bunkers bien colocados y corredores de selva hacen una prueba mucho más dura de lo que sugiere la tarjeta."
     },
     {
@@ -186,7 +186,7 @@
           "Robert Trent Jones II"
         ],
         "label": "Sede de Tour",
-        "greenFee": 200,
+        "greenFee": 309,
         "guestsOnly": false,
         "photo": {
           "src": "/media/courses/pga-riviera-maya-championship-course/01.jpg",
@@ -196,7 +196,7 @@
       "design": "Robert Trent Jones II",
       "place": "Cancun · Riviera Maya",
       "tournament": "Korn Ferry Tour desde 2025 (Tulum Championship)",
-      "fee": "$200",
+      "fee": "$309",
       "access": "Resort (propiedad socia de la PGA)",
       "tier": "public",
       "note": "En su primera semana diseñando este campo, RTJ Jr. llegó armado solo con un machete, sus pies y visión de rayos X. Los 290 acres tenían una selva tan cerrada que tuvo que diseñar con las plantas de los pies para saber dónde cortar. 27 hoyos tallados en piedra caliza, con fairways que salen de los contornos naturales de una selva densa mezclada con manglares. Agua natural, roca, cenotes y selva nativa son parte del diseño. Primer destino socio de la PGA of America en Latinoamérica (2019). Ganó Mejor Campo de Golf de México en los World Golf Awards 2024. Sede del Tulum Championship del Korn Ferry Tour desde 2025. A 60–70 min de CUN.",
@@ -216,7 +216,7 @@
           "Tom Weiskopf"
         ],
         "label": "Jugable y relajado",
-        "greenFee": null,
+        "greenFee": 264,
         "guestsOnly": false,
         "photo": {
           "src": "/media/course-refs/puerto-cancun-golf-club/01.jpg",
@@ -246,7 +246,7 @@
           "Nick Price"
         ],
         "label": "Top en México",
-        "greenFee": 269,
+        "greenFee": 279,
         "guestsOnly": false,
         "photo": {
           "src": "/media/courses/gran-coyote-golf-club/01.jpg",
@@ -256,7 +256,7 @@
       "design": "Nick Price",
       "place": "Cancun · Riviera Maya",
       "tournament": "—",
-      "fee": "$269",
+      "fee": "$279",
       "access": "Público / resort (Royal Resorts; reserva anticipada)",
       "tier": "public",
       "note": "Antes Grand Coral Golf Club. Nick Price puso mucho énfasis en el mínimo impacto ambiental: contrató biólogos y consultores ambientales para reducir el consumo de agua y proteger la fauna nativa. La selva cerrada entra en juego a lo largo de los fairways y exige precisión. Obstáculos de agua en varios hoyos y bunkers bien colocados cerca de los greens. El green fee incluye carrito compartido con GPS, bolas de práctica, instalaciones del club y acceso al beach club. 7 acres de lagos. Pasto Paspalum. A una hora de CUN.",
@@ -312,7 +312,7 @@
               "Jack Nicklaus"
             ],
             "label": "Jugable y relajado",
-            "greenFee": 249,
+            "greenFee": 250,
             "guestsOnly": false,
             "photo": {
               "src": "/media/course-refs/riviera-cancun-golf-resorts/01.jpg",
@@ -322,7 +322,7 @@
           "design": "Jack Nicklaus",
           "place": "Cancun · Riviera Maya",
           "tournament": "—",
-          "fee": "$249",
+          "fee": "$250 (tarifa temprana $200)",
           "access": "Público / resort",
           "tier": "public",
           "note": "Un diseño de Jack Nicklaus de 7,060 yardas, trazado sobre los contornos naturales del terreno, con vista al mar todo el recorrido. Está cerca del aeropuerto de Cancún, junto a El Tinto, pero son propiedades independientes: este es un trazado de campeonato de Nicklaus propio. La ronda antes del vuelo en el corredor. Abre de 7:00am a 4:00pm. Hay transporte desde la Zona Hotelera.",
@@ -372,7 +372,7 @@
               "Robert Trent Jones II"
             ],
             "label": "Sede de Tour",
-            "greenFee": 200,
+            "greenFee": 309,
             "guestsOnly": false,
             "photo": {
               "src": "/media/courses/pga-riviera-maya-championship-course/01.jpg",
@@ -382,7 +382,7 @@
           "design": "Robert Trent Jones II",
           "place": "Cancun · Riviera Maya",
           "tournament": "Korn Ferry Tour desde 2025 (Tulum Championship)",
-          "fee": "$200",
+          "fee": "$309",
           "access": "Resort (propiedad socia de la PGA)",
           "tier": "public",
           "note": "En su primera semana diseñando este campo, RTJ Jr. llegó armado solo con un machete, sus pies y visión de rayos X. Los 290 acres tenían una selva tan cerrada que tuvo que diseñar con las plantas de los pies para saber dónde cortar. 27 hoyos tallados en piedra caliza, con fairways que salen de los contornos naturales de una selva densa mezclada con manglares. Agua natural, roca, cenotes y selva nativa son parte del diseño. Primer destino socio de la PGA of America en Latinoamérica (2019). Ganó Mejor Campo de Golf de México en los World Golf Awards 2024. Sede del Tulum Championship del Korn Ferry Tour desde 2025. A 60–70 min de CUN.",
@@ -402,7 +402,7 @@
               "Tom Weiskopf"
             ],
             "label": "Jugable y relajado",
-            "greenFee": null,
+            "greenFee": 264,
             "guestsOnly": false,
             "photo": {
               "src": "/media/course-refs/puerto-cancun-golf-club/01.jpg",
@@ -432,7 +432,7 @@
               "Nick Price"
             ],
             "label": "Top en México",
-            "greenFee": 269,
+            "greenFee": 279,
             "guestsOnly": false,
             "photo": {
               "src": "/media/courses/gran-coyote-golf-club/01.jpg",
@@ -442,7 +442,7 @@
           "design": "Nick Price",
           "place": "Cancun · Riviera Maya",
           "tournament": "—",
-          "fee": "$269",
+          "fee": "$279",
           "access": "Público / resort (Royal Resorts; reserva anticipada)",
           "tier": "public",
           "note": "Antes Grand Coral Golf Club. Nick Price puso mucho énfasis en el mínimo impacto ambiental: contrató biólogos y consultores ambientales para reducir el consumo de agua y proteger la fauna nativa. La selva cerrada entra en juego a lo largo de los fairways y exige precisión. Obstáculos de agua en varios hoyos y bunkers bien colocados cerca de los greens. El green fee incluye carrito compartido con GPS, bolas de práctica, instalaciones del club y acceso al beach club. 7 acres de lagos. Pasto Paspalum. A una hora de CUN.",
@@ -510,7 +510,7 @@
           "fee": "$310",
           "access": "Resort (principalmente huéspedes de Palace Resorts)",
           "tier": "resort",
-          "note": "El primer campo de golf diseñado por Jack Nicklaus en Cancún. 27 hoyos con casi 11,000 yardas de juego en tres combinaciones de 18 hoyos: Dunes & Jungle, Jungle & Lakes y Lakes & Dunes. Formato todo incluido: carritos con GPS, snack bar con aire acondicionado, pro shop y restaurante completo. Tee times desde las 6:00am. Los huéspedes todo incluido juegan pagando solo el carrito ($38 la primera ronda, $19 las siguientes): la mejor relación valor-precio todo incluido del corredor si planeas 3+ rondas.",
+          "note": "El primer campo de golf diseñado por Jack Nicklaus en Cancún. 27 hoyos con casi 11,000 yardas de juego en tres combinaciones de 18 hoyos: Dunes & Jungle, Jungle & Lakes y Lakes & Dunes. Formato todo incluido: carritos con GPS, snack bar con aire acondicionado, pro shop y restaurante completo. Tee times desde las 6:00am. Los huéspedes todo incluido juegan pagando $38 solo el carrito [VERIFICAR] por ronda: la mejor relación valor-precio todo incluido del corredor si planeas 3+ rondas.",
           "standout": "Los nueve de Lakes, los más difíciles de los tres. Humedales nativos, bunkers bien colocados y corredores de selva hacen una prueba mucho más dura de lo que sugiere la tarjeta."
         }
       ]
@@ -562,7 +562,7 @@
           "Robert Trent Jones II"
         ],
         "label": "Sede de Tour",
-        "greenFee": 200,
+        "greenFee": 309,
         "guestsOnly": false,
         "photo": {
           "src": "/media/courses/pga-riviera-maya-championship-course/01.jpg",
@@ -572,7 +572,7 @@
       "design": "Robert Trent Jones II",
       "place": "Cancun · Riviera Maya",
       "tournament": "Korn Ferry Tour desde 2025 (Tulum Championship)",
-      "fee": "$200",
+      "fee": "$309",
       "access": "Resort (propiedad socia de la PGA)",
       "tier": "public",
       "note": "En su primera semana diseñando este campo, RTJ Jr. llegó armado solo con un machete, sus pies y visión de rayos X. Los 290 acres tenían una selva tan cerrada que tuvo que diseñar con las plantas de los pies para saber dónde cortar. 27 hoyos tallados en piedra caliza, con fairways que salen de los contornos naturales de una selva densa mezclada con manglares. Agua natural, roca, cenotes y selva nativa son parte del diseño. Primer destino socio de la PGA of America en Latinoamérica (2019). Ganó Mejor Campo de Golf de México en los World Golf Awards 2024. Sede del Tulum Championship del Korn Ferry Tour desde 2025. A 60–70 min de CUN.",
@@ -607,7 +607,7 @@
     ],
     [
       "¿Cuál es la opción de golf todo incluido en Cancún?",
-      "Moon Palace Golf Club tiene el paquete de golf todo incluido más fuerte de Cancún. Los huéspedes todo incluido pagan solo $38 la primera ronda y $19 las siguientes (más el carrito), en vez del green fee estándar de $310. Hard Rock Riviera Maya también incluye el golf en la tarifa de la habitación. Las cuentas del todo incluido salen si juegas 3+ rondas en tu estancia."
+      "Moon Palace Golf Club tiene el paquete de golf todo incluido más fuerte de Cancún. Los huéspedes todo incluido pagan $38 solo el carrito [VERIFICAR] por ronda, en vez del green fee estándar de $310. Hard Rock Riviera Maya también incluye el golf en la tarifa de la habitación. Las cuentas del todo incluido salen si juegas 3+ rondas en tu estancia."
     ],
     [
       "¿Cuál es la mejor época para jugar golf en Cancún?",
@@ -615,7 +615,7 @@
     ],
     [
       "¿Cuánto cuesta un viaje de golf a Cancún?",
-      "El green fee va de $190 a $375 por ronda, de El Tinto a El Camaleón en Mayakoba. La jugada del todo incluido es la variable clave: los huéspedes todo incluido de Moon Palace pagan $38 la primera ronda y $19 las siguientes (más el carrito). La otra variable es el hotel, desde un todo incluido con golf incluido hasta un hospedaje nivel Mayakoba más green fees por separado. Green fees vigentes en 2026, confirmados por escrito antes de reservar.",
+      "El green fee va de $190 a $375 por ronda, de El Tinto a El Camaleón en Mayakoba. La jugada del todo incluido es la variable clave: los huéspedes todo incluido de Moon Palace pagan $38 solo el carrito [VERIFICAR] por ronda. La otra variable es el hotel, desde un todo incluido con golf incluido hasta un hospedaje nivel Mayakoba más green fees por separado. Green fees vigentes en 2026, confirmados por escrito antes de reservar.",
       {
         "href": "/destinations/cancun-riviera-maya/golf-packages",
         "label": "Paquetes de golf en Cancún · Riviera Maya"
@@ -637,7 +637,7 @@
     {
       "slug": "puerto-cancun-golf-club",
       "q": "¿Puerto Cancun Golf Club está abierto al público?",
-      "a": "Sí. Puerto Cancun Golf Club es un campo de acceso público con reserva directa; no necesitas hospedarte en ningún resort. Tom Weiskopf diseñó el trazado de 7,241 yardas y par 72 en 2013, entre la Zona Hotelera de Cancún y el centro. El green fee es de $270 ($165 en twilight). Varios hoyos corren junto a la costa del Caribe y la marina de Puerto Cancún, y el par 4 del 18 cierra en un green en isla dentro del canal principal de la propiedad."
+      "a": "Sí. Puerto Cancun Golf Club es un club semiprivado que recibe tee times de visitantes; no necesitas hospedarte en ningún resort. Tom Weiskopf diseñó el trazado de 7,241 yardas y par 72 en 2013, entre la Zona Hotelera de Cancún y el centro. El green fee es de $264 ($162 en twilight). Varios hoyos corren junto a la costa del Caribe y la marina de Puerto Cancún, y el par 4 del 18 cierra en un green en isla dentro del canal principal de la propiedad."
     },
     {
       "slug": "pga-riviera-maya-championship-course",
@@ -663,7 +663,7 @@
     "callouts": [
       [
         "La jugada del todo incluido",
-        "Moon Palace, Iberostar y Hard Rock incluyen golf ilimitado en la tarifa de la habitación. Si vas a jugar 4+ rondas, las cuentas del todo incluido le ganan por mucho a una estancia en Mayakoba por separado. Moon Palace: $310 por separado, o $38 la primera ronda / $19 la siguiente para huéspedes todo incluido. El costo es la calidad de la propiedad. En la práctica, las rondas quedan pagadas al hacer check-in."
+        "Moon Palace, Iberostar y Hard Rock incluyen golf ilimitado en la tarifa de la habitación. Si vas a jugar 4+ rondas, las cuentas del todo incluido le ganan por mucho a una estancia en Mayakoba por separado. Moon Palace: $310 por separado, o $38 solo el carrito [VERIFICAR] por ronda para huéspedes todo incluido. El costo es la calidad de la propiedad. En la práctica, las rondas quedan pagadas al hacer check-in."
       ],
       [
         "La ventana de huracanes",
