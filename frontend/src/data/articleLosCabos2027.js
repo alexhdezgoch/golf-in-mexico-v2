@@ -192,7 +192,7 @@ export const LOS_CABOS_2027 = {
       "image": "/images/journal/los-cabos-2027/nobu.jpg",
       "alt": "Nobu Hotel Los Cabos",
       "caption": "Photo: Nobu Hotel Los Cabos",
-      "text": "Nobu is inside Diamante, and staying there opens both Diamante courses: [El Cardonal](/destinations/los-cabos/courses/diamante-el-cardonal), the first course Tiger Woods designed and a PGA Tour venue, and [Diamante Dunes](/destinations/los-cabos/courses/diamante-dunes-course), which many rank as the best course in Mexico. It was our easiest call: one of us said Nobu, and the other said \"completely agree.\"",
+      "text": "Nobu is inside Diamante, and staying there opens both Diamante courses [VERIFICAR]: [El Cardonal](/destinations/los-cabos/courses/diamante-el-cardonal), the first course Tiger Woods designed and a PGA Tour venue, and [Diamante Dunes](/destinations/los-cabos/courses/diamante-dunes-course), which many rank as the best course in Mexico. It was our easiest call: one of us said Nobu, and the other said \"completely agree.\"",
       "flip": true,
       "noEyebrow": true,
       "gallery": [
@@ -476,7 +476,7 @@ export const LOS_CABOS_2027 = {
     {
       "type": "faq",
       "q": "Which Los Cabos courses need a hotel stay?",
-      "a": "Quivira is for Pueblo Bonito guests, Twin Dolphin for Montage Los Cabos guests, Chileno Bay for Chileno Bay Resort guests, and the Diamante courses for people staying inside Diamante, such as at Nobu."
+      "a": "Quivira is for Pueblo Bonito guests, Twin Dolphin for Montage Los Cabos guests, Chileno Bay for Chileno Bay Resort guests, and the Diamante courses for people staying inside Diamante, such as at Nobu [VERIFICAR]."
     },
     {
       "type": "faq",

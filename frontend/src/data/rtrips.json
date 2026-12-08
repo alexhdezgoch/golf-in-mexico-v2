@@ -185,7 +185,7 @@
     "courseAccess": "Punta Mita Pacífico and Bahía are restricted to resort guests and members; access through a qualifying residence is arranged by GOLF° IN MEXICO°. Mandarina and Higuera are open to the public.",
     "arrivalAirport": "Puerto Vallarta (PVR)",
     "airportTransferTime": "45 min depending on traffic",
-    "typicalDriveToCourses": "5 to 15 min to Pacífico and Bahía; 15 to 25 min to Higuera; 40 to 60 min to Mandarina (approximate)",
+    "typicalDriveToCourses": "5 to 15 min to Pacífico and Bahía; about 15 min north to Higuera [VERIFICAR]; 40 to 60 min to Mandarina (approximate)",
     "gimReview": "Punta Mita has perfected the golf trip for 25+ years. Private villas, in-home dining, airport transport, and full service.",
     "nonGolferFriendly": "Yes: private villa, in-home dining and the Punta Mita beach clubs.",
     "photo": "/media/stays/punta-mita-rentals/01.jpg",
@@ -205,7 +205,7 @@
       {
         "name": "El Camaleón Mayakoba",
         "specs": "Greg Norman, par 72, 7,116 yds",
-        "description": "Greg Norman course through jungle, cenotes and mangrove-lined canals; former PGA TOUR venue and now LIV Golf's Mexico event.",
+        "description": "Greg Norman course through jungle, cenotes and mangrove-lined canals; former PGA TOUR venue that also hosted LIV Golf in 2023 and 2024.",
         "access": "Resort (visitor tee times)",
         "href": "/destinations/cancun-riviera-maya/courses/el-camaleon-mayakoba",
         "photo": "/media/courses/el-camaleon-mayakoba/01.jpg",
@@ -223,7 +223,7 @@
       {
         "name": "PGA Riviera Maya",
         "specs": "Robert Trent Jones II, par 72, 7,272 yds",
-        "description": "Robert Trent Jones II design on a former limestone quarry, with cenotes, jungle and mangroves in play.",
+        "description": "Robert Trent Jones II design with cenotes, jungle and mangroves in play.",
         "access": "Resort (PGA partner property)",
         "href": "/destinations/cancun-riviera-maya/courses/pga-riviera-maya-championship-course",
         "photo": "/media/courses/pga-riviera-maya-championship-course/01.jpg",
@@ -239,7 +239,7 @@
         "credit": null
       }
     ],
-    "overview": "A refined Riviera Maya base at Alila Mayakoba with El Camaleón as the anchor round. Greg Norman's course (2006, par 72, 7,116 yards) runs through jungle, cenotes and mangrove-lined canals, hosted the PGA TOUR's Mayakoba Golf Classic from 2007 to 2022 and now hosts LIV Golf's Mexico event. We chose Alila because staying inside Mayakoba is the most natural pairing with El Camaleón, with a quiet-luxury and wellness profile. Gran Coyote, PGA Riviera Maya (Robert Trent Jones II, par 72, 7,272 yards) and El Tinto (Nick Price, par 72, 7,439 yards) complete the itinerary. Golf is booked separately unless the offer states otherwise.",
+    "overview": "A refined Riviera Maya base at Alila Mayakoba with El Camaleón as the anchor round. Greg Norman's course (2006, par 72, 7,116 yards) runs through jungle, cenotes and mangrove-lined canals, hosted the PGA TOUR's Mayakoba Golf Classic from 2007 to 2022 and LIV Golf in 2023 and 2024. We chose Alila because staying inside Mayakoba is the most natural pairing with El Camaleón, with a quiet-luxury and wellness profile. Gran Coyote, PGA Riviera Maya (Robert Trent Jones II, par 72, 7,272 yards) and El Tinto (Nick Price, par 72, 7,439 yards) complete the itinerary. Golf is booked separately unless the offer states otherwise.",
     "whyWeChoseIt": "We selected Alila because staying inside Mayakoba creates the most natural pairing with El Camaleón while delivering a quiet luxury and wellness profile. El Camaleón is the signature round; Gran Coyote, PGA Riviera Maya and El Tinto broaden the trip without requiring a hotel change.",
     "season": "November to April",
     "golfRounds": 4,
@@ -258,7 +258,7 @@
     "arrivalAirport": "Cancún (CUN)",
     "airportTransferTime": "35 to 45 min",
     "typicalDriveToCourses": "5 to 15 min to El Camaleón and Gran Coyote; 35 to 60 min to PGA Riviera Maya and El Tinto (approximate)",
-    "gimReview": "El Camaleón is the reason to stay here: jungle, cenotes and mangroves on the course, and a quiet-luxury resort on the property for the rest of the day. The course hosted the PGA TOUR's Mayakoba Golf Classic from 2007 to 2022 and now hosts LIV Golf's Mexico event. Gran Coyote, PGA Riviera Maya and El Tinto can be added without changing hotels.",
+    "gimReview": "El Camaleón is the reason to stay here: jungle, cenotes and mangroves on the course, and a quiet-luxury resort on the property for the rest of the day. The course hosted the PGA TOUR's Mayakoba Golf Classic from 2007 to 2022 and LIV Golf in 2023 and 2024. Gran Coyote, PGA Riviera Maya and El Tinto can be added without changing hotels.",
     "nonGolferFriendly": "Yes: spa with temazcal, beach club, six restaurants and bars, and excursions.",
     "photo": "/media/stays/alila-mayakoba/01.jpg",
     "photoCredit": "Alila Mayakoba"
@@ -286,7 +286,7 @@
       {
         "name": "Riviera Cancún Golf & Resorts",
         "specs": "Jack Nicklaus, par 72, 7,060 yds",
-        "description": "Jack Nicklaus course through mangroves, lakes and canals in the Cancún Hotel Zone.",
+        "description": "Jack Nicklaus course through mangroves, lakes and canals.",
         "access": "Public / resort",
         "href": "/destinations/cancun-riviera-maya/courses/riviera-cancun-golf-resorts",
         "photo": "/media/course-refs/riviera-cancun-golf-resorts/01.jpg",
@@ -439,8 +439,8 @@
         "credit": "Puerto Los Cabos Golf Club"
       }
     ],
-    "overview": "A private-villa Cabo trip for groups, managed as one experience: accommodation, meals, daily golf transportation and a flexible multi-course plan. Cabo del Sol (Tom Weiskopf, par 72, 7,008 yards) and Cabo Real (Robert Trent Jones II, par 71, 6,848 yards) provide convenient anchor rounds, with Solmar (Greg Norman) and Oleada available to expand the itinerary. We selected Cocobay because its villa inventory keeps larger groups under one roof and lets us coordinate meals, cleaning, transport and golf together. Green fees are not part of the villa rate: we recommend the courses and book each round at its own fee. The final proposal specifies meal service and transportation.",
-    "whyWeChoseIt": "We selected Cocobay because its villa inventory supports larger groups under one roof and allows us to coordinate meals, cleaning, transportation and golf as one managed experience. Cabo del Sol and Cabo Real provide convenient anchor rounds, with Solmar and Oleada available to expand the itinerary.",
+    "overview": "A private-villa Cabo trip for groups, managed as one experience: accommodation, meals, daily golf transportation and a flexible multi-course plan. Cabo del Sol (Tom Weiskopf, par 72, 7,008 yards) is a convenient anchor round. Cabo Real is closed for renovation (reopening date [VERIFICAR]), so we suggest Club Campestre San José (Questro, the same operator) instead, with Solmar (Greg Norman) and Oleada available to expand the itinerary. We selected Cocobay because its villa inventory keeps larger groups under one roof and lets us coordinate meals, cleaning, transport and golf together. Green fees are not part of the villa rate: we recommend the courses and book each round at its own fee. The final proposal specifies meal service and transportation.",
+    "whyWeChoseIt": "We selected Cocobay because its villa inventory supports larger groups under one roof and allows us to coordinate meals, cleaning, transportation and golf as one managed experience. Cabo del Sol and Club Campestre San José provide convenient anchor rounds (Cabo Real is closed for renovation), with Solmar and Oleada available to expand the itinerary.",
     "season": "November to April",
     "golfRounds": 4,
     "included": [
@@ -456,7 +456,7 @@
       "Caddie fees where the course requires them (confirmed in your itinerary)",
       "Travel insurance"
     ],
-    "courseAccess": "Cabo del Sol Course and Solmar are open to the public. Cabo Real tee times are arranged and confirmed by GOLF° IN MEXICO°. Oleada tee times are arranged and confirmed by GOLF° IN MEXICO°.",
+    "courseAccess": "Cabo del Sol Course and Solmar are open to the public. Club Campestre San José tee times are arranged and confirmed by GOLF° IN MEXICO°; Cabo Real is closed for renovation (reopening date [VERIFICAR]). Oleada tee times are arranged and confirmed by GOLF° IN MEXICO°.",
     "arrivalAirport": "Los Cabos (SJD)",
     "airportTransferTime": "45 to 60 min depending on the villa location (approximate)",
     "typicalDriveToCourses": "Depends on the villa location; confirmed in your itinerary",

@@ -29,8 +29,8 @@ export const ARTICLES = [
   // ------- FEATURED · BACHELOR TRIP (FIRST-PERSON ESSAY) -------
   {
     slug: "the-bachelor-trip-cabo",
-    title: "How I Planned My Bachelor Golf Trip in Cabo San Lucas as a Tour Agent",
-    h1: "How I Planned My Bachelor Golf Trip in Cabo San Lucas as a Tour Agent",
+    title: "How I Planned My Bachelor Golf Trip in Cabo San Lucas as a Former Sports Agent",
+    h1: "How I Planned My Bachelor Golf Trip in Cabo San Lucas as a Former Sports Agent",
     subtitle: "Twelve men. Four days. Two rounds at Solmar and Diamante Dunes. How this trip became the exact operational blueprint for GOLF° IN MEXICO°.",
     metaTitle: "Bachelor Golf Trip Cabo: Solmar & Diamante Dunes",
     metaDescription: "A golf agent's first-person account of a twelve-man bachelor trip to Cabo, Solmar Links and members-only Diamante Dunes, and how it started GOLF° IN MEXICO°.",

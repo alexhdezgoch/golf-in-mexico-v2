@@ -8,7 +8,7 @@ export const TOURNAMENTS = {
   "club-de-golf-mexico": "World Cup of Golf 1967, won by Jack Nicklaus and Arnold Palmer",
   "bosque-real-country-club": "LPGA MasterCard Classic 2005–2009",
   "el-camaleon-mayakoba": "PGA TOUR · Mayakoba Golf Classic 2007–2022",
-  "pga-riviera-maya-championship-course": "Korn Ferry Tour 2025, its first event in Mexico",
+  "pga-riviera-maya-championship-course": "Korn Ferry Tour since 2025 (Tulum Championship)",
   "vidanta-vallarta-course": "PGA TOUR · Mexico Open at VidantaWorld, since 2022",
   "vista-vallarta-nicklaus-course": "WGC-World Cup 2002",
 };
@@ -21,6 +21,6 @@ export const TOURNAMENTS_ES = {
   ...TOURNAMENTS,
   "club-de-golf-chapultepec": "Abierto Mexicano (18 veces) · WGC-Mexico Championship 2017–2020 · LIV Golf Mexico City 2025–2026",
   "club-de-golf-mexico": "World Cup of Golf 1967, ganada por Jack Nicklaus y Arnold Palmer",
-  "pga-riviera-maya-championship-course": "Korn Ferry Tour 2025, su primer evento en México",
+  "pga-riviera-maya-championship-course": "Korn Ferry Tour desde 2025 (Tulum Championship)",
   "vidanta-vallarta-course": "PGA TOUR · Mexico Open at VidantaWorld, desde 2022",
 };
