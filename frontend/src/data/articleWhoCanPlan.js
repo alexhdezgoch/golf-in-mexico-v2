@@ -234,7 +234,7 @@ export const WHO_CAN_PLAN = {
     {
       "type": "faq",
       "q": "Does it cost anything to have you plan the trip?",
-      "a": "No. Planning is free until the trip is right."
+      "a": "Not to plan it. Proposals are free until the trip is right, and our planning fee is charged only when you book."
     },
     {
       "type": "faq",
