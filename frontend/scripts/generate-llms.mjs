@@ -306,6 +306,110 @@ function renderHubFull(h) {
   return md.trim() + "\n";
 }
 
+/* Each destination guide as its page shows it (lote 4, 2026-12-08): the same data module and the same section order,
+   so the questions, courses and fees an assistant reads are the ones on the page. The five short guides come from
+   shortGuide() (src/data/rguides.js, the data of src/pages/r/RGuide.jsx); Los Cabos from src/data/rcaboPage.js and
+   rcaboGuide.js (the data of src/pages/r/RGuideLosCabos.jsx). renderHubFull above is kept for hubs without a guide page. */
+const cell = (s) => clean(s).replace(/\|/g, "/");
+const table = (head, rows) => `| ${head.map(cell).join(" | ")} |\n| ${head.map(() => "---").join(" | ")} |\n${rows.map((r) => `| ${r.map(cell).join(" | ")} |`).join("\n")}\n\n`;
+const courseLink = (c) => (c && typeof c === "object" ? (c.page?.href ? `[${clean(c.name)}](${BASE}${c.page.href})` : clean(c.name)) : clean(c));
+
+function renderGuideFull(g, courseFeeRows, region) {
+  const url = `${BASE}/destinations/${g.slug}`;
+  let md = `## ${clean(g.name)}${region ? ` — ${clean(region)}` : ""}\n\n**URL:** ${url}\n\n`;
+  if (g.seoDescription) md += para(g.seoDescription);
+  md += para(g.answer);
+  if (g.facts?.length) md += `### Quick facts\n\n${g.facts.map(([k, v]) => `- **${clean(k)}:** ${clean(v)}`).join("\n")}\n\n`;
+
+  const voices = GUIDE_VOICES[g.slug] || [];
+  if (voices.length) {
+    md += `### The agent and the player\n\n`;
+    for (const v of voices) md += para(`${v.role}, ${v.name}: "${v.text}"`);
+  }
+
+  const section = (title, body) => (body ? `### ${clean(title)}\n\n${body}` : "");
+  const heading = (s, fallback) => clean([s?.pre, s?.em].filter(Boolean).join(" ")) || fallback;
+  const overview = () => section(heading(g.overview, "Overview"), (g.overview?.paragraphs || []).map(para).join(""));
+  const unique = g.slug === "unique-destinations";
+  const courses = () => {
+    let b;
+    if (g.feeTable) {
+      b = table(["Course", "Design", "Who can play", "Green fee", "Twilight", "Tour venue", "Source"], courseFeeRows(g).map(([c, d, a, fee, tw, tour, src]) => [courseLink(c), d, a, fee, tw, tour ? "Yes" : "—", src]));
+      b += para(`${g.costs.intro || ""} Checked ${g.feesCheckedOn}; confirmed in writing before you book.`);
+    } else {
+      b = unique
+        ? table(["Course", "Where", "Design", "Who can play", "Green fee"], g.courses.map((c) => [courseLink(c), c.place, c.design, c.access, c.fee]))
+        : table(["Course", "Design", "Who can play", "Green fee", "Tour venue"], g.courses.map((c) => [courseLink(c), c.design, c.access, c.fee, c.tournament === "—" ? "—" : "Yes"]));
+      b += para(g.feesNote || "Green fees as of 2026, confirmed in writing before you book.");
+    }
+    for (const c of g.courses.filter((x) => !x.page && x.note)) b += para(`${clean(c.name)}: ${c.note}`);
+    return section(`${g.name} golf courses, green fees and access`, b);
+  };
+  const costs = () => {
+    let b = g.allIn ? "" : g.costs?.intro ? para(g.costs.intro) : "";
+    for (const [t, x] of g.costs?.callouts || []) b += para(`${clean(t)}: ${x}`);
+    if (g.allIn) b += table(["Item", "Lowest all-in", "Highest all-in", "Notes"], g.allIn);
+    if (b && g.costs?.packages) b += para(`${g.name} golf packages: ${BASE}${g.costs.packages}`);
+    return section(heading(g.costs, "Costs"), b);
+  };
+  const logistics = () => {
+    let b = (g.logistics?.items || []).map(([t, x]) => para(`${clean(t)}: ${x}`)).join("");
+    if (g.driveTable) b += table(["From CUN to", "Area", "Time"], g.driveTable);
+    return section(heading(g.logistics, "Getting there"), b);
+  };
+  const seasons = () => section("When to play", (g.seasonsIntro ? para(g.seasonsIntro) : "") + (g.seasons || []).map(([t, sub, b]) => para(`${clean(t)} (${clean(sub)}): ${b}`)).join("") + (g.months ? g.months.map(([m, s, n]) => `- ${m} (${s}): ${clean(n)}`).join("\n") + "\n\n" : ""));
+  const canPlay = () => section("Which courses can I play?", (g.access || []).map(para).join("") + (g.groups || []).map(([k, list, note]) => `- **${clean(k)}:** ${list.map(courseLink).join(", ")}${note ? `. ${clean(note)}` : ""}`).join("\n") + "\n\n");
+  const hosts = () => section("Which courses have hosted professional tournaments?", (g.hosts || []).map((c) => `- ${courseLink(c)}: ${clean(c.tournament)}`).join("\n") + (g.hosts?.length ? "\n\n" : ""));
+  const best = () => (g.best ? section(`Which is the best course in ${g.name}?`, para(g.best)) : "");
+
+  if (g.types?.length) {
+    // Guide v3 order (src/pages/r/RGuide.jsx): overview → course table → courses by type → where to stay → getting there → costs → when to play → how we verify.
+    md += overview() + courses();
+    md += section("The courses, by the kind of round you want", g.types.map((t) => `#### ${clean(t.label)}\n\n${para(t.intro)}${t.items.map((c) => para(`${courseLink(c)} (${clean(c.specs)}): ${c.note}`)).join("")}`).join(""));
+    if (g.stay) md += section(heading(g.stay, "Where to stay"), (g.stay.intro ? para(g.stay.intro) : "") + g.stay.items.map(([t, b]) => para(`${clean(t)}: ${b}`)).join(""));
+    md += logistics() + costs() + seasons();
+    if (g.verify) md += section(g.verify.title, para(g.verify.body));
+  } else {
+    md += courses() + (g.groups?.length > 1 ? canPlay() : "") + overview() + costs() + hosts() + best() + seasons() + logistics();
+  }
+
+  if (g.faqs?.length) {
+    md += `### FAQ\n\n`;
+    for (const [q, a, more] of g.faqs) md += `**${clean(q)}**\n\n${para(`${a}${more ? ` Full trip budgets: ${more.label} (${BASE}${more.href}).` : ""}`)}`;
+  }
+  if (g.sources?.length) md += `### Sources\n\n${g.sources.map((s) => `- ${clean(s)}`).join("\n")}\n\n`;
+  return md.trim() + "\n";
+}
+
+/* The Los Cabos guide in the shape renderGuideFull reads, from the page's own data modules. */
+function caboGuide({ page, guide, cabo, tournaments, siteCourses }) {
+  const href = (slug) => siteCourses.courses.find((c) => c.slug === slug)?.href;
+  const course = (c) => ({ name: c.name, page: c.slug && href(c.slug) ? { href: href(c.slug) } : null, design: c.design, access: c.access, fee: c.fee, tournament: tournaments[c.slug] || "—", note: "" });
+  const byName = (n) => guide.courses.find((c) => c.name === n);
+  const courses = guide.courses.map(course);
+  return {
+    slug: "los-cabos",
+    name: "Los Cabos",
+    seoDescription: page.DESCRIPTION,
+    answer: page.ANSWER,
+    facts: page.FACTS,
+    courses,
+    feesNote: guide.feesNote,
+    access: [page.ACCESS],
+    groups: page.CAN_PLAY.map(([k, names, note]) => [k, names.map((n) => (byName(n) ? course(byName(n)) : n)), note]),
+    overview: page.OVERVIEW,
+    costs: { ...page.COSTS, packages: "/destinations/los-cabos/golf-packages" },
+    hosts: courses.filter((c) => c.tournament !== "—"),
+    best: page.BEST,
+    seasonsIntro: page.WHEN,
+    seasons: [],
+    months: cabo.months.map(([m, s, n]) => [m, { best: "First choice", good: "Transition", storm: "Hurricane season" }[s] || s, n]),
+    logistics: page.LOGISTICS,
+    faqs: page.FAQS,
+    sources: guide.sources || [],
+  };
+}
+
 function renderArticleFull(a) {
   const url = `${BASE}/journal/${a.slug}`;
   let md = `## ${clean(a.title)}\n\n`;
@@ -441,7 +545,10 @@ function renderLandingFull(l) {
 // ── build the three files ──────────────────────────────────────────────────
 async function main() {
   const hubsMod = await loadData("hubs.js");
-  GUIDE_SLUG = (await loadData("rguides.js")).GUIDE_SLUG || {};
+  const guidesMod = await loadData("rguides.js");
+  GUIDE_SLUG = guidesMod.GUIDE_SLUG || {};
+  const caboPage = await loadData("rcaboPage.js");
+  const caboData = { page: caboPage, guide: (await loadData("rcaboGuide.js")).GUIDE, cabo: (await loadData("rcabo.js")).CABO, tournaments: (await loadData("rtournaments.js")).TOURNAMENTS };
   GUIDE_VOICES = (await loadData("guideVoices.js")).GUIDE_VOICES || {};
   const articlesMod = await loadData("articles.js");
   const landingsMod = await loadData("landings.js");
@@ -533,7 +640,14 @@ async function main() {
   full += `## Contact\n\n${para(CONTACT)}---\n\n`;
 
   full += `# Destination Guides\n\n`;
-  for (const h of hubs) full += renderHubFull(h) + "\n---\n\n";
+  // Each guide from its page data; a hub with no guide page keeps the hub text.
+  const siteCoursesFull = JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/siteCourses.json"), "utf8"));
+  const guideCounts = [];
+  for (const h of hubs) {
+    const g = h.slug === "los-cabos" ? caboGuide({ ...caboData, siteCourses: siteCoursesFull }) : guidesMod.shortGuide(h.slug);
+    full += (g ? renderGuideFull(g, guidesMod.courseFeeRows, h.region) : renderHubFull(h)) + "\n---\n\n";
+    if (g) guideCounts.push(`${h.slug} ${g.faqs.length} FAQs`);
+  }
 
   if (landings.length) {
     full += `# Trip Pages\n\n`;
@@ -657,7 +771,7 @@ async function main() {
   console.log(
     `✓ llms.txt        (${hubs.length} destinations, ${landings.length} trip pages, ${articles.length} articles)`,
   );
-  console.log(`✓ llms-full.txt   (~${words.toLocaleString()} words)`);
+  console.log(`✓ llms-full.txt   (~${words.toLocaleString()} words; guides: ${guideCounts.join(", ")})`);
   console.log(
     `✓ sitemap.xml     (${urls.length} URLs, ` +
       (lastmodTrustworthy
