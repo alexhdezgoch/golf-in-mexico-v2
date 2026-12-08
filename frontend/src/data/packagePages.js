@@ -127,7 +127,7 @@ export const LOS_CABOS = {
 
   faqs: [
     { q: "Can I play the signature courses if I'm not staying at the right resort?", a: "Access is arranged through our relationships — ask us before assuming a course is unavailable." },
-    { q: "Why do so many golfers choose Los Cabos?", a: "Three courses on Golf Digest's World 100 Greatest list. Seven of Mexico's top 10 courses. Championship designs by Nicklaus, Woods, Norman, Love III and Fazio — in one 20-mile corridor. 350 sunny days a year (Los Cabos Tourism Board). Direct flights from 30+ US cities — the flight from LAX is under three hours, shorter than driving from Los Angeles to Palm Springs." },
+    { q: "Why do so many golfers choose Los Cabos?", a: "Two courses on Golf Digest's World's 100 Greatest list (2026–2027). Championship designs by Nicklaus, Woods, Norman, Love III and Fazio — in one 20-mile corridor. About 300 sunny days a year. Direct flights from 30+ US cities — the flight from LAX is under three hours, shorter than driving from Los Angeles to Palm Springs." },
     { q: "Is it safe to travel to Los Cabos?", a: "Yes. Los Cabos is one of the safest tourist destinations in Mexico. The resort corridor and courses have excellent security infrastructure — the destination has invested close to $50 million in security upgrades and operates a real-time network with local hotels. Standard travel precautions apply, as with any international destination. The 38% repeat-visitor rate among luxury travelers is one of the strongest signals of destination confidence." },
   ],
 
