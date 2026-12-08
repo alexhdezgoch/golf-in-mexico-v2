@@ -21,12 +21,12 @@ export const CANCUN = {
   canonical: "/destinations/cancun-riviera-maya/golf-packages",
   seoTitle: "Cancun Golf Packages — Book Your Golf Trip | Golf in Mexico°",
   seoDescription:
-    "A Cancun golf trip priced, assembled and booked by a former PGA Tour agent. Three package tiers, airport transfer included, all three Cancun courses in one trip.",
+    "A Cancun golf trip priced, assembled and booked by a golf insider. Three package tiers, airport transfer included, all three Cancun courses in one trip.",
 
   heroLabel: "Cancún",
   h1: "Cancún Golf Package — Book Your Golf Trip with Our Exclusive Perks",
   heroSub:
-    "We have tailored a golf trip designed to deliver maximum value for your Cancun golf trip—priced, assembled, and booked directly by a former PGA Tour agent rather than a call center representative reading from a rate card.",
+    "We have tailored a golf trip designed to deliver maximum value for your Cancun golf trip—priced, assembled, and booked directly by a former sports agent who worked five years inside PGA Tour and LIV Golf events rather than a call center representative reading from a rate card.",
   perks: PERKS,
   heroPhotos: [
     "/images/cancun/bunker-blast.webp",
@@ -80,12 +80,12 @@ export const LOS_CABOS = {
   canonical: "/destinations/los-cabos/golf-packages",
   seoTitle: "Cabo Golf Packages — Book Your Golf Trip | Golf in Mexico°",
   seoDescription:
-    "A Los Cabos golf trip priced, assembled and booked by a former PGA Tour agent. Three package tiers across a 20-mile corridor of Nicklaus, Woods, Norman and Fazio designs.",
+    "A Los Cabos golf trip priced, assembled and booked by a golf insider. Three package tiers across a 20-mile corridor of Nicklaus, Woods, Norman and Fazio designs.",
 
   heroLabel: "Los Cabos",
   h1: "Cabo Golf Package — Book Your Golf Trip with Our Exclusive Perks",
   heroSub:
-    "We have tailored a golf trip designed to deliver maximum value for your Cabo golf trip—priced, assembled, and booked directly by a former PGA Tour agent rather than a call center representative reading from a rate card.",
+    "We have tailored a golf trip designed to deliver maximum value for your Cabo golf trip—priced, assembled, and booked directly by a former sports agent who worked five years inside PGA Tour and LIV Golf events rather than a call center representative reading from a rate card.",
   perks: PERKS,
   // Pablo's Cabo set (received 2026-09-01) — 5 photos, so the 5 hero
   // slides map 1:1 (the old 4-photo array made slide 5 repeat slide 1).
@@ -142,12 +142,12 @@ export const PUERTO_VALLARTA = {
   canonical: "/destinations/puerto-vallarta/golf-packages",
   seoTitle: "Puerto Vallarta Golf Packages — Book Your Trip | Golf in Mexico°",
   seoDescription:
-    "A Puerto Vallarta golf trip priced and booked by a former PGA Tour agent. Seven courses within 45 minutes of PVR, including the Mexico Open venue at Vidanta.",
+    "A Puerto Vallarta golf trip priced and booked by a golf insider. Seven courses within 45 minutes of PVR, including the Mexico Open venue at Vidanta.",
 
   heroLabel: "Puerto Vallarta",
   h1: "Puerto Vallarta Golf Package — Book Your Golf Trip with Our Exclusive Perks",
   heroSub:
-    "We have tailored a golf trip designed to deliver maximum value for your Puerto Vallarta golf trip — priced, assembled, and booked directly by a former PGA Tour agent rather than a call center representative reading from a rate card.",
+    "We have tailored a golf trip designed to deliver maximum value for your Puerto Vallarta golf trip — priced, assembled, and booked directly by a former sports agent who worked five years inside PGA Tour and LIV Golf events rather than a call center representative reading from a rate card.",
   perks: PERKS,
   heroPhotos: [
     "/images/puerto-vallarta/fairway-walk.webp",
@@ -207,12 +207,12 @@ export const PUNTA_MITA = {
   canonical: "/destinations/punta-mita/golf-packages",
   seoTitle: "Punta Mita Golf Packages — Book Your Golf Trip | Golf in Mexico°",
   seoDescription:
-    "A Punta Mita golf trip priced, assembled and booked by a former PGA Tour agent. Private villas, 36 holes of Jack Nicklaus, and full concierge service on one peninsula.",
+    "A Punta Mita golf trip priced, assembled and booked by a golf insider. Private villas, 36 holes of Jack Nicklaus, and full concierge service on one peninsula.",
 
   heroLabel: "Punta Mita",
   h1: "Punta Mita Golf — Book Your Golf Trip with Our Exclusive Perks",
   heroSub:
-    "Punta Mita has perfected the golf trip for 25+ years. Private villas, in-home dining, airport transport, and full service—priced, assembled, and booked directly by a former PGA Tour agent.",
+    "Punta Mita has perfected the golf trip for 25+ years. Private villas, in-home dining, airport transport, and full service—priced, assembled, and booked directly by a former sports agent who worked five years inside PGA Tour and LIV Golf events.",
   perks: ["Exclusive PM Partner", "Better Tee Time Rates", "Airport Pick-Up", "Full-Time Concierge"],
   heroPhotos: [
     "/images/punta-mita/package/hero-coastline-aerial.webp",

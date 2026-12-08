@@ -194,7 +194,7 @@ const STAY_AND_PLAY = {
   h1Em: "to play Punta Mita.",
 
   heroAnswer:
-    "Pacifico and Bahia accept players staying in Punta Mita villas, not only Four Seasons and St. Regis guests. We're partners with the peninsula's official rental agency — they curate the stay, we curate the golf. For a group, it is usually the cheaper way in and always the better one.",
+    "Pacifico and Bahia accept players staying in Punta Mita villas, not only Four Seasons and St. Regis guests. We're partners with the peninsula's official rental agency [VERIFICAR] — they curate the stay, we curate the golf. For a group, it is usually the cheaper way in and always the better one.",
 
   heroPhoto: "/images/punta-mita/punta-mita-golfers-coastal-tee.webp",
   heroAlt:
@@ -244,7 +244,7 @@ const STAY_AND_PLAY = {
   accessH2Em: "The room is not the only key.",
   accessParagraphs: [
     "Punta Mita is a private peninsula, and the gate does not open for a tee time. That much is true, and it's why the round is genuinely uncrowded. What isn't true is that the Four Seasons is the only way through it.",
-    "Pacifico and Bahia also accept outside players through Punta Mita villa rentals — coordinated by a golf concierge rather than by the resort front desk. That's the door we hold. We're partners with the peninsula's official rental agency: they handle the villa, we handle the golf.",
+    "Pacifico and Bahia also accept outside players through Punta Mita villa rentals — coordinated by a golf concierge rather than by the resort front desk. That's the door we hold. We're partners with the peninsula's official rental agency [VERIFICAR]: they handle the villa, we handle the golf.",
     "For one or two players, the room's usually simpler. From about four rooms or eight players, the villa route starts to win on price and stops being close.",
   ],
 

@@ -86,8 +86,8 @@
       "architects": [
         "Robert Trent Jones II"
       ],
-      "label": "Signature Views",
-      "greenFee": 260,
+      "label": "Closed for renovation",
+      "greenFee": null,
       "guestsOnly": false,
       "photo": {
         "src": "/media/course-refs/cabo-real-golf-course/01.jpg",
@@ -1133,7 +1133,7 @@
     {
       "name": "PGA México",
       "logo": "/media/partners/pga-mexico.jpg",
-      "role": "Endorsed by Mexico's association of golf professionals",
+      "role": "Endorsed by Mexico's association of golf professionals [VERIFICAR]",
       "href": "https://pgam.com.mx/",
       "round": true
     },

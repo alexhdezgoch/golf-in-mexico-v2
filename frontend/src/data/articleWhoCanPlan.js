@@ -129,7 +129,7 @@ export const WHO_CAN_PLAN = {
           "text": "Within 36 hours we send you options, with the stay, the courses and the final price. Planning is free until it's right."
         },
         {
-          "text": "Each golfer registers and pays their own share. We act as the group leader, so everyone can see who's in and how the plan changes. From the first tee time until you're home, you have one contact."
+          "text": "We split the costs per golfer so everyone knows their share, and we act as the group leader, keeping everyone updated on who's in and how the plan changes. From the first tee time until you're home, you have one contact."
         }
       ]
     },
@@ -166,7 +166,7 @@ export const WHO_CAN_PLAN = {
     },
     {
       "type": "p",
-      "text": "Pablo has traveled for golf more than 20 times for work, recruiting players, going with them to PGA Tour events and on corporate trips, including the Masters and the Players Championship. On every one he had a budget to stretch, which taught him where to stay and when a rental beats a hotel."
+      "text": "Pablo has traveled for golf more than 20 times for work, recruiting players, going with them to PGA Tour events and on corporate trips, including the Masters and the Players Championship [VERIFICAR]. On every one he had a budget to stretch, which taught him where to stay and when a rental beats a hotel."
     },
     {
       "type": "p",
@@ -191,11 +191,11 @@ export const WHO_CAN_PLAN = {
       "items": [
         {
           "title": "Named people you can look up",
-          "text": "Pablo De La Mora is a sports agent with five years inside PGA Tour, LIV Golf, LPGA and WTA events. José Islas is a professional golfer with four Mexican Tour wins."
+          "text": "Pablo De La Mora is a sports agent with five years inside PGA Tour, LIV Golf, LPGA and WTA events. José Islas is a professional golfer and PGA Tour Americas winner [VERIFICAR]."
         },
         {
           "title": "An endorsement from a golf body",
-          "text": "PGA México, the association of Mexico's golf professionals, endorses us."
+          "text": "PGA México, the association of Mexico's golf professionals, endorses us [VERIFICAR]."
         },
         {
           "title": "The supplier they use to book hotels",
@@ -216,7 +216,7 @@ export const WHO_CAN_PLAN = {
       "items": [
         {
           "who": "player",
-          "text": "I've played junior, amateur and professional golf in twenty countries, and Mexico plays differently. A booking site gives you a tee time, but it can't tell you which round your group will remember."
+          "text": "I've played junior, amateur and professional golf in twenty countries [VERIFICAR], and Mexico plays differently. A booking site gives you a tee time, but it can't tell you which round your group will remember."
         }
       ]
     },
@@ -239,7 +239,7 @@ export const WHO_CAN_PLAN = {
     {
       "type": "faq",
       "q": "Is GOLF° IN MEXICO° a real company?",
-      "a": "Yes. Pablo De La Mora and José Islas run it, and PGA México endorses it. Clients pay hotels, villas and courses directly."
+      "a": "Yes. Pablo De La Mora and José Islas run it, and PGA México endorses it [VERIFICAR]. Clients pay hotels, villas and courses directly."
     },
     {
       "type": "faq",

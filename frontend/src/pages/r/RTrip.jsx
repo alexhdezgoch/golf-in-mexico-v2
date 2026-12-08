@@ -16,13 +16,13 @@ const FAQS_ES = [
   ["¿Cuándo recibo mi viaje?", "En menos de 36 horas, por correo, y por WhatsApp si dejaste tu número: tu itinerario 100% personalizado y su cotización. El viaje de esta página es tu mejor opción, un ejemplo para revisar mientras tanto."],
   ["¿Tengo que agendar una llamada?", "No, tu viaje llega de todas formas. La llamada es para revisar la propuesta paso a paso con Pablo, preguntar lo que quieras y hacer cambios. Es gratis, sin compromiso, y tu viaje personalizado está listo para ella."],
   ["¿Qué incluye el precio?", "El estimado es por golfista: estancia, green fees e impuestos. Los vuelos no están incluidos. Cada precio se confirma por escrito antes de reservar."],
-  ["¿Cómo funcionan los pagos?", "Cada golfista paga su parte y tiene su propio espacio para verla, y todo el grupo ve el viaje completo en un solo lugar. Los hoteles y villas se reservan a través de nuestros socios, agencias registradas, los factura cada propiedad y se confirman a tu nombre. Coordinamos cada pago, tee times incluidos."],
+  ["¿Cómo funcionan los pagos?", "Dividimos los costos por golfista para que cada quien sepa su parte, y compartimos el plan completo del viaje con todo el grupo. Los hoteles y villas se reservan a través de nuestros socios, agencias registradas, los factura cada propiedad y se confirman a tu nombre. Coordinamos cada pago, tee times incluidos."],
 ];
 const FAQS = [
   ["When do I get my trip?", "Within 36 hours, by email, and by WhatsApp if you left your number: your 100% personalized itinerary and its quote. The trip on this page is your best match, an example to review in the meantime."],
   ["Do I need to book a call?", "No, your trip arrives either way. The call is for going through the proposal step by step with Pablo, asking anything and making changes. It is free, with no commitment, and your personalized trip is ready for it."],
   ["What does the price include?", "The estimate is per golfer: stay, green fees and taxes. Flights are not included. Every price is confirmed in writing before you book."],
-  ["How do payments work?", "Each golfer pays their own share and has their own space to see it, and the whole group sees the full trip in one place. Hotels and villas are booked through our registered host agency partners, billed by each property and confirmed in your name. We coordinate every payment, tee times included."],
+  ["How do payments work?", "We split the costs per golfer so everyone knows their share, and we share the full trip plan with the whole group. Hotels and villas are booked through our registered host agency partners, billed by each property and confirmed in your name. We coordinate every payment, tee times included."],
 ];
 
 /* Meta description: whole sentences of the overview that fit in 160 characters, else cut at a word. */

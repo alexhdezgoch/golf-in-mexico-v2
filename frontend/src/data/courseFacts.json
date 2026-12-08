@@ -34,9 +34,9 @@
  "cabo-real-golf-course": {
   "name": "Cabo Real Golf Course",
   "design": "Robert Trent Jones II",
-  "fee": "$260",
-  "access": "Public / resort",
-  "note": "Robert Trent Jones II design with elevated tees and greens that climb from the sea toward the foothills, and panoramic ocean views.",
+  "fee": "Closed for renovation",
+  "access": "Closed for renovation (reopening date [VERIFICAR])",
+  "note": "Robert Trent Jones II design with elevated tees and greens that climb from the sea toward the foothills, and panoramic ocean views. Closed since September 28, 2026 for a full renovation by its operator, Questro; reopening date [VERIFICAR].",
   "standout": ""
  },
  "chileno-bay-golf-club": {
@@ -44,7 +44,7 @@
   "design": "Tom Fazio",
   "fee": "$518",
   "access": "Private (members and guests of Chileno Bay Resort & Residences)",
-  "note": "Tom Fazio's only Cabo design — built on graceful, flowing landforms intended to simulate rolling ocean waves. An ocean view from every hole. Back-to-back par 5s at holes 6 and 7. Two driveable short par 4s. The par-4 18th tumbles downhill to an infinity-edge green at 512 yards from the tips. Auberge Chileno Bay resort guests only.",
+  "note": "A Tom Fazio design — built on graceful, flowing landforms intended to simulate rolling ocean waves. An ocean view from every hole. Back-to-back par 5s at holes 6 and 7. Two driveable short par 4s. The par-4 18th tumbles downhill to an infinity-edge green at 512 yards from the tips. Auberge Chileno Bay resort guests only.",
   "standout": "#18 — 512 yards downhill to an infinity-edge green."
  },
  "club-campestre-san-jose": {
@@ -52,7 +52,7 @@
   "design": "Nicklaus Design",
   "fee": "$260",
   "access": "Semi-private / resort",
-  "note": "Best value on the corridor. Weaves through rugged desert arroyos with the Sierra de la Laguna mountains framing every shot. The truest sense of Baja's inland topography. Always described as the best value on the corridor — and consistently in top condition. Partner courses with Puerto Los Cabos and Cabo Real for combo packages. Fee includes practice balls, cart, water.",
+  "note": "Best value on the corridor. Weaves through rugged desert arroyos with the Sierra de la Laguna mountains framing every shot. The truest sense of Baja's inland topography. Always described as the best value on the corridor — and consistently in top condition. Partner course with Puerto Los Cabos for combo packages. Fee includes practice balls, cart, water.",
   "standout": "#7 — Demanding approach over a deep arroyo crossing."
  },
  "club-de-golf-avandaro": {
@@ -68,7 +68,7 @@
   "design": "Willie Smith and Alex Smith",
   "fee": "$600",
   "access": "Private: you play with a member. Estimate of $500 green fee + $100 member fee per person per round; confirmation needed",
-  "note": "The most historically important golf course in Mexico. Designed in 1921 by U.S. Open champion Willie Smith and completed by his brother Alex; redesigned by Percy Clifford in 1972. Mexican Open host 18 times, WGC-Mexico Championship 4 times (2017–2020), LIV Golf Mexico City in 2025 and 2026. At 7,800 feet above sea level, tight tree-lined fairways and undulating terrain make club selection a constant negotiation. The uphill trio of holes 15–17 is among the most demanding closing stretches in Mexican golf. Greens are small, very fast, severely sloped. Local knowledge is the differentiator. Member invitation only. No public tee times.",
+  "note": "The most historically important golf course in Mexico. Designed in 1921 by U.S. Open champion Willie Smith and completed by his brother Alex; redesigned by Percy Clifford in 1972. Mexican Open host 18 times, WGC-Mexico Championship 4 times (2017–2020), LIV Golf Mexico City in 2025 and 2026. At 7,350 feet (2,240 m) above sea level, tight tree-lined fairways and undulating terrain make club selection a constant negotiation. The uphill trio of holes 15–17 is among the most demanding closing stretches in Mexican golf. Greens are small, very fast, severely sloped. Local knowledge is the differentiator. Member invitation only. No public tee times.",
   "standout": "#17 — par 3, 167 yards. Water front and left. A miss left costs a number."
  },
  "club-de-golf-malanquin": {
@@ -84,7 +84,7 @@
   "design": "Lawrence Hughes and Percy Clifford",
   "fee": "",
   "access": "Private: you play with a member. Estimate of $500 green fee + $100 member fee per person per round; confirmation needed",
-  "note": "The most prestigious private club in Mexico. Founded in 1947 in the Tlalpan corridor of southern CDMX, the course was designed by Percy Clifford — the architect responsible for shaping a generation of Mexican golf. Tight tree-lined fairways at 2,260 meters above sea level, with downtown Mexico City visible from multiple elevated tees. Hosted the World Cup of Golf in 1958 and 1968. Member invitation only; no public tee times. The dress code, the caddie program, and the clubhouse protocol set the standard the rest of the country still measures itself against.",
+  "note": "The most prestigious private club in Mexico. Founded in 1951 [VERIFICAR] in the Tlalpan corridor of southern CDMX, the course was designed by Lawrence Hughes and Percy Clifford — Clifford being the architect responsible for shaping a generation of Mexican golf. Tight tree-lined fairways at 2,260 meters above sea level, with downtown Mexico City visible from multiple elevated tees. Hosted the World Cup of Golf in 1958 and 1967. Member invitation only; no public tee times. The dress code, the caddie program, and the clubhouse protocol set the standard the rest of the country still measures itself against.",
   "standout": "Elevated tees with the CDMX skyline framing the fairway — the most photographed view in Mexican golf."
  },
  "costa-palmas-golf-club": {
@@ -100,7 +100,7 @@
   "design": "Davis Love III",
   "fee": "$500",
   "access": "Resort-private (Diamante guests and members)",
-  "note": "A true links experience framed by massive white sand dunes on the Pacific side of Cabo San Lucas. Walks and plays like a classic British course — with 340 days of sunshine. The standard by which all Cabo courses are measured.",
+  "note": "A true links experience framed by massive white sand dunes on the Pacific side of Cabo San Lucas. Walks and plays like a classic British course — with about 300 days of sunshine. The standard by which all Cabo courses are measured.",
   "standout": "#17 — Par 3 with target semi-obscured by sand and scrub. The 590-yard par-5 18th plays to a shelf green perched 50 feet above the fairway."
  },
  "diamante-el-cardonal": {
@@ -116,8 +116,8 @@
   "design": "Greg Norman",
   "fee": "$375",
   "access": "Resort (visitor tee times; special rates for Mayakoba guests)",
-  "note": "The signature course of Caribbean golf in Mexico. Hosted the PGA Tour Mayakoba Golf Classic from 2007 to 2022 — the only PGA Tour event in Mexico during that run. Norman's routing weaves through three distinct ecosystems: mangrove, jungle, and beach, with a cenote crossing on the par-3 7th that is unlike any hole in the country. Limestone walls drop to the cenote below; the green floats above it. Access limited to guests of the Mayakoba resort hotels: Andaz, Banyan Tree, Fairmont, and Rosewood Mayakoba. Green fees include transportation.",
-  "standout": "#7 — Par 3 over a natural cenote with limestone walls and clear Caribbean water below the green. The most photographed hole in the Riviera Maya."
+  "note": "The signature course of Caribbean golf in Mexico. Hosted the PGA Tour Mayakoba Golf Classic from 2007 to 2022. Norman's routing weaves through three distinct ecosystems: mangrove, jungle, and beach, with a natural cenote in the fairway of the par-5 1st, an opening hole unlike any in the country. Open to outside players, with a lower rate for guests of the four Mayakoba resort hotels: Alila Mayakoba (formerly Andaz, reopened as Alila in February 2026), Banyan Tree, Fairmont, and Rosewood Mayakoba. Green fees include transportation.",
+  "standout": "#1 — Par-5 opening hole with a natural cenote in the fairway."
  },
  "el-coral": {
   "name": "Coral",
@@ -140,7 +140,7 @@
   "design": "David Fleming",
   "fee": "$165",
   "access": "Resort (Four Seasons Resort Tamarindo)",
-  "note": "David Fleming's nine holes at Four Seasons Resort Tamarindo on Jalisco's Costalegre, through tropical jungle and along a rocky Pacific coastline.",
+  "note": "David Fleming's 18-hole, par-72 course at Four Seasons Resort Tamarindo on Jalisco's Costalegre, through tropical jungle and along a rocky Pacific coastline.",
   "standout": ""
  },
  "el-tigre-golf-club": {
@@ -156,7 +156,7 @@
   "design": "Nick Price",
   "fee": "$190",
   "access": "Semi-private / resort",
-  "note": "18 holes, par 72, 6,791 yards — designed by Nick Price, who took advantage of the area's abundant environmental resources. Sits on the same property as Riviera Cancun Golf Club but is its own standalone layout. The vertical movement and natural rockwork make it one of the more distinctive inland rounds in the region. Open 7:00am to 4:00pm. Transportation available from Hotel Zone.",
+  "note": "18 holes, par 72, 7,435 yards from the back tees — designed by Nick Price, who took advantage of the area's abundant environmental resources. Sits at Cancun Country Club near the airport, next to Riviera Cancún Golf Club, which is a separate property. The vertical movement and natural rockwork make it one of the more distinctive inland rounds in the region. Open 7:00am to 4:00pm. Transportation available from Hotel Zone.",
   "standout": "The natural rock features integrated into the routing — limestone outcrops left in place as part of the course architecture rather than removed."
  },
  "gran-coyote-golf-club": {
@@ -164,7 +164,7 @@
   "design": "Nick Price",
   "fee": "$269",
   "access": "Public / resort (Royal Resorts; advance booking)",
-  "note": "Formerly Grand Coral Golf Club. Nick Price laid heavy emphasis on minimal environmental impact — employing biologists and environmental consultants to determine how to minimize water consumption and protect native wildlife. The dense jungle comes into play along the fairways, requiring accuracy to navigate. Water hazards on several holes, strategically placed bunkers near the greens. Green fee includes shared cart with GPS, range balls, clubhouse facilities, and beach club access. 7 acres of lakes. Paspalum grass. 30 min from CUN.",
+  "note": "Formerly Grand Coral Golf Club. Nick Price laid heavy emphasis on minimal environmental impact — employing biologists and environmental consultants to determine how to minimize water consumption and protect native wildlife. The dense jungle comes into play along the fairways, requiring accuracy to navigate. Water hazards on several holes, strategically placed bunkers near the greens. Green fee includes shared cart with GPS, range balls, clubhouse facilities, and beach club access. 7 acres of lakes. Paspalum grass. About an hour from CUN.",
   "standout": "#5 signature hole · #7 at nearly 600 yards with angled green · closing four holes described as the hardest finish in the region."
  },
  "higuera-golf-club": {
@@ -235,16 +235,16 @@
   "name": "Palmilla Golf Club",
   "design": "Jack Nicklaus",
   "fee": "",
-  "access": "Resort (One&Only Palmilla guests; the Arroyo nine stays open during the 2026 renovation)",
-  "note": "The course that started the modern Tourist Corridor in 1992. Three interchangeable nines (Mountain, Arroyo, Ocean) — the first Jack Nicklaus Signature Design in Latin America. The Ocean nine, added in 1997, features a 600-foot elevation drop from tee to green. Outside play season- and time-dependent; preferred rates for One&Only Palmilla guests.",
-  "standout": "Ocean #3 — Par 4 dropping 150 feet to a beachfront green steps from the crashing Sea of Cortez. The most photographed hole at Palmilla."
+  "access": "Members and registered One&Only Palmilla guests (only the Arroyo nine is open during the renovation)",
+  "note": "The course that started the modern Tourist Corridor in 1992. Three nines (Mountain, Arroyo, Ocean) — the first Jack Nicklaus Signature Design in Latin America. The Mountain and Ocean nines are closed for the Fry/Straka renovation, which runs through about 2028; only the Arroyo nine is open, for members and registered One&Only Palmilla guests.",
+  "standout": ""
  },
  "pga-riviera-maya-championship-course": {
   "name": "PGA Riviera Maya",
   "design": "Robert Trent Jones II",
   "fee": "$200",
   "access": "Resort (PGA partner property)",
-  "note": "During RTJ Jr.'s first week designing this course, he came armed with only a machete, his feet, and x-ray vision. The 290 acres were so dense with jungle he needed to design with the soles of his feet to know where to cut. 27 holes cut deep into a limestone quarry, with fairways emerging from the natural contours of a dense jungle combined with mangroves. Natural water, rock, cenotes, and native jungle are integral design elements. First PGA of America partner destination in Latin America (2019). Won Best Golf Course in Mexico at the 2024 World Golf Awards. Host of Mexico's first Korn Ferry Tour event in 2025. 90 min from CUN.",
+  "note": "During RTJ Jr.'s first week designing this course, he came armed with only a machete, his feet, and x-ray vision. The 290 acres were so dense with jungle he needed to design with the soles of his feet to know where to cut. 27 holes cut through limestone, with fairways emerging from the natural contours of a dense jungle combined with mangroves. Natural water, rock, cenotes, and native jungle are integral design elements. First PGA of America partner destination in Latin America (2019). Won Best Golf Course in Mexico at the 2024 World Golf Awards. Home of the Korn Ferry Tour's Tulum Championship since 2025. 60–70 min from CUN.",
   "standout": "Cenotes integrated into the course as architectural features — not water hazards to avoid but genuine design elements that make this the most technically distinctive round in the region."
  },
  "playa-mujeres-golf-club": {
@@ -260,7 +260,7 @@
   "design": "Tom Weiskopf",
   "fee": "$264",
   "access": "Semi-private (tee times by reservation)",
-  "note": "Situated between Cancun's hotel zone and the downtown area. Tom Weiskopf's design allows the natural beauty of the tropical landscape to be the star. Several holes play along the shoreline and Marina — almost every hole offers views of the Caribbean. Stretches to just over 7,200 yards from the back tees. The 18th green is situated on an island in Puerto Cancun's major canal. The par-4 14th plays parallel to the Caribbean shoreline for more than 400 yards. Golf Advisor Top 10 in Mexico every year 2020–2024. Toptracer at the driving range.",
+  "note": "Situated between Cancun's hotel zone and the downtown area. Tom Weiskopf's design allows the natural beauty of the tropical landscape to be the star. Several holes play along the shoreline and Marina — almost every hole offers views of the Caribbean. Stretches to just over 7,200 yards from the back tees. The 18th green is situated on an island in Puerto Cancun's major canal. The par-4 14th plays parallel to the Caribbean shoreline for more than 400 yards. Toptracer at the driving range.",
   "standout": "#18 — Island green in Puerto Cancun's main canal. The most dramatic closing hole in Cancun proper."
  },
  "puerto-los-cabos-golf-club": {
@@ -308,7 +308,7 @@
   "design": "Jack Nicklaus",
   "fee": "$249",
   "access": "Public / resort",
-  "note": "A Jack Nicklaus design at 7,060 yards, carved using the terrain's natural contours, with ocean views throughout. Located near Cancun airport on the same property as El Tinto — but a separate, standalone Nicklaus championship layout. The pre-flight round on the corridor. Open 7:00am to 4:00pm. Transportation available from Hotel Zone.",
+  "note": "A Jack Nicklaus design at 7,060 yards, carved using the terrain's natural contours, with ocean views throughout. Located near Cancun airport, next to El Tinto but on a separate property — a standalone Nicklaus championship layout. The pre-flight round on the corridor. Open 7:00am to 4:00pm. Transportation available from Hotel Zone.",
   "standout": "#14 and #15 — the Nicklaus signature stretch. Two strategic risk-reward holes back-to-back along the natural ridgeline."
  },
  "solmar-golf-links": {
@@ -372,7 +372,7 @@
   "design": "Greg Norman",
   "fee": "$280",
   "access": "Resort (Vidanta tee times subject to availability)",
-  "note": "The only active PGA Tour venue in Puerto Vallarta. Designed by Greg Norman. Host of the Mexico Open at VidantaWorld since 2022 — an official PGA Tour event awarding 500 FedEx Cup points to the winner. Jon Rahm won in 2022, Tony Finau in 2023, Jake Knapp in 2024. The 2026 event moves to October 29–November 1 with a $6 million purse. \"Renovation of the Year\" by Golf Inc. magazine in 2022. Wall-to-wall paspalum, layout winds along the Ameca River with views of the Sierra Madre. 15 lakes. 49 bunkers. The longest golf cart suspension bridge in the world — 560 feet spanning the Ameca River — connects the clubhouse to the course. Hole 10 was ranked the toughest on the 2023 PGA Tour. Open to Vidanta resort guests and public with advance booking. Caddies mandatory and paid in cash at the course (Single $28 · 2-some $45 · 3-some $56 · 4-some $67).",
+  "note": "The only active PGA Tour venue in Puerto Vallarta. Designed by Greg Norman. Host of the Mexico Open at VidantaWorld since 2022 — an official PGA Tour event awarding 500 FedEx Cup points to the winner. Jon Rahm won in 2022, Tony Finau in 2023, Jake Knapp in 2024, Brian Campbell in 2025 and Andrew Novak in 2026. The event is held each autumn; 2027 dates [VERIFICAR]. \"Renovation of the Year\" by Golf Inc. magazine in 2022. Wall-to-wall paspalum, layout winds along the Ameca River with views of the Sierra Madre. 15 lakes. 49 bunkers. The longest golf cart suspension bridge in the world — 560 feet spanning the Ameca River — connects the clubhouse to the course. Hole 10 played as the hardest hole that week in 2023 [VERIFICAR]. Open to Vidanta resort guests and public with advance booking. Caddies mandatory and paid in cash at the course (Single $28 · 2-some $45 · 3-some $56 · 4-some $67).",
   "standout": "#7 — driveable par 4 at 297 yards. Water left, bunkers right. One of the most discussed risk-reward holes on the Mexico Open schedule."
  },
  "vista-vallarta-nicklaus-course": {
@@ -380,7 +380,7 @@
   "design": "Jack Nicklaus and Chet Williams",
   "fee": "$319",
   "access": "Public / resort",
-  "note": "The most prestigious public course in the Puerto Vallarta corridor. Perched at the property's highest elevation — breathtaking views of Puerto Vallarta, the Marina, and Banderas Bay from nearly every tee box. Grassy hillsides, dense forests of palm and giant ficus trees, natural creeks and arroyos. True to Nicklaus style: wildly undulating greens balanced by generous driving areas. Host of the 2002 WGC-World Cup. Course record: 62, Phil Mickelson. Rating: 73.8 · Slope: 144. 15 min from PVR.",
+  "note": "The most prestigious public course in the Puerto Vallarta corridor. Perched at the property's highest elevation — breathtaking views of Puerto Vallarta, the Marina, and Banderas Bay from nearly every tee box. Grassy hillsides, dense forests of palm and giant ficus trees, natural creeks and arroyos. True to Nicklaus style: wildly undulating greens balanced by generous driving areas. Host of the 2002 WGC-World Cup. Course record: 62, Phil Mickelson [VERIFICAR]. Rating: 73.8 · Slope: 144. 15 min from PVR.",
   "standout": "#3 — par 5, 550 yards. Three strong shots required. Elevation rises with every swing. The most demanding hole on the Banderas Bay corridor."
  },
  "vista-vallarta-weiskopf-course": {
