@@ -87,6 +87,17 @@ const FAQ_KEYS = {
 // opens the gate, and the question it answered. Package prices and the $100 add-on fee are left out (no fee before the call).
 const stayAndPlay = (LANDINGS || []).find((l) => l.slug === "stay-and-play");
 const EXTRA = {
+  // Guide v3 (2026-12-08): the measured AI questions this guide answers itself. They name one course, so they are added
+  // here, where the course-page rule above does not move them.
+  "cancun-riviera-maya": {
+    faqs: [
+      ["Can I play PGA Riviera Maya if I'm not staying at the resort?", "Yes. PGA Riviera Maya takes outside players, at $309 a round. It's a Robert Trent Jones Jr. course at Tulum Country Club, a little over an hour south of Cancun airport, and it has hosted the Korn Ferry Tour's Tulum Championship since 2025."],
+      ["How far is PGA Riviera Maya from Cancun airport?", "About 60 to 70 minutes by car on Highway 307. Tulum International (TQO) is closer. Most groups play it on a day they're already based in Playa del Carmen or Tulum, not on arrival day."],
+      ["Which Riviera Maya resorts have hosted PGA Tour events?", "Mayakoba. El Camaleón hosted a PGA Tour event from 2007 to 2022, first as the Mayakoba Golf Classic and last as the World Wide Technology Championship, before the event moved to Los Cabos in 2023. PGA Riviera Maya has hosted a Korn Ferry Tour event, the Tulum Championship, since 2025, and it's on the schedule through at least 2027."],
+      ["What are green fees at Cancun and Riviera Maya golf courses?", "From $190 at El Tinto to $375 at El Camaleón for 18 holes, with twilight from $140. PGA Riviera Maya is $309 and Moon Palace $310. Iberostar quotes on request."],
+      ["Can each golfer in the group pay separately?", "Yes. When GOLF° IN MEXICO° plans the trip, each golfer pays the hotel, courses and transfers directly, so the group leader doesn't spend time collecting money. Proposals are free, and our planning fee is charged only when you book."],
+    ],
+  },
   "punta-mita": {
     access: stayAndPlay?.accessParagraphs || [],
     faqs: (stayAndPlay?.faqs || []).filter((f) => /without staying/i.test(f.q)).map((f) => [f.q, f.a]),
@@ -128,6 +139,8 @@ const tripCost = (q) => /how much does a golf trip/i.test(q);
 // Only deletions, plus two headings: "Here is exactly what you will spend" promised a budget table the guide no longer has.
 // Sentences with a trip budget total, a Golf Digest ranking or a promise of future guides come out.
 const DROP = /under \$1,500 per person all-in|Full guides land quarterly/i;
+// A sentence still marked [VERIFICAR] in the course data never reaches the page (guide v3, 2026-12-08).
+const unverified = (t = "") => t.split(/(?<=[.!?])\s+/).filter((x) => !/\[VERIFICAR\]/.test(x)).join(" ").trim();
 const clean = (t = "") => noGD(t).split(/(?<=[.!?])\s+/).filter((x) => !DROP.test(x)).join(" ").trim();
 const COSTS_H2 = { "punta-mita": ["In Punta Mita,", "the hotel is the main cost — not the golf."] };
 
@@ -136,7 +149,7 @@ const COSTS_H2 = { "punta-mita": ["In Punta Mita,", "the hotel is the main cost 
 const PACKAGES = { "cancun-riviera-maya": "/destinations/cancun-riviera-maya/golf-packages", "puerto-vallarta": "/destinations/puerto-vallarta/golf-packages", "punta-mita": "/destinations/punta-mita/golf-packages" };
 const COST_FAQ = {
   "mexico-city": (fee) => `Green fees in Mexico City run ${fee} per round. The constraint is rarely the green fee. It is access. Coordinating a round at Chapultepec requires a member contact; a round at Amanali or Avandaro requires a resort booking. Green fees as of 2026, confirmed in writing before you book.`,
-  "cancun-riviera-maya": (fee) => `Green fees run ${fee} per round, from El Tinto to El Camaleón at Mayakoba. The all-inclusive arbitrage is the key variable: Moon Palace all-inclusive guests pay a $38 cart fee only [VERIFICAR] per round. The other variable is the hotel, from an all-inclusive resort with bundled golf to Mayakoba-level accommodation plus standalone green fees. Green fees as of 2026, confirmed in writing before you book.`,
+  "cancun-riviera-maya": (fee) => `Green fees run ${fee} per round, from El Tinto to El Camaleón at Mayakoba, with twilight from $140. The other big variable is the hotel, from an all-inclusive with golf on property, like Moon Palace, to Mayakoba. Green fees checked with each course in December 2026, confirmed in writing before you book.`,
   "puerto-vallarta": (fee) => `Green fees run ${fee} per round, from The Lakes to Vista Vallarta Nicklaus — 16–36% below Cabo or Punta Mita for comparable design pedigrees ($299–$319 vs $378–$465). The primary variable is accommodation. Green fees as of 2026, confirmed in writing before you book.`,
 };
 
@@ -163,7 +176,7 @@ export function shortGuide(slug) {
         return {
           name: FACTS[s]?.name || c.name, slug: s, page, design: FACTS[s]?.design || (c.specs || "").split(" · ")[0], place: h.name, tournament: (s && TOURNAMENTS[s]) || "—",
           fee: FACTS[s]?.fee || "Quote on request", access: FACTS[s]?.access || ACCESS[c.tier] || "", tier: c.tier,
-          note: noGD(FACTS[s]?.note || ""), standout: FACTS[s]?.standout || "",
+          note: unverified(noGD(FACTS[s]?.note || "")), standout: FACTS[s]?.standout || "",
         };
       });
 
@@ -174,7 +187,7 @@ export function shortGuide(slug) {
       const tier = /private|member/i.test(f.access || "") ? "private" : c.guestsOnly ? "resort" : "public";
       courses.push({
         name: f.name || c.name, slug: c.slug, page: c, design: f.design || c.architect || "—", place: h.name, tournament: TOURNAMENTS[c.slug] || "—",
-        fee: f.fee || "Quote on request", access: f.access || ACCESS[tier], tier, note: noGD(f.note || ""), standout: f.standout || "",
+        fee: f.fee || "Quote on request", access: f.access || ACCESS[tier], tier, note: unverified(noGD(f.note || "")), standout: f.standout || "",
       });
     });
   }
@@ -233,5 +246,22 @@ export function shortGuide(slug) {
     newsletter: h.playbookBody,
     newsletterTitle: `${h.playbookH3Pre || "Stay in the loop on"} ${h.playbookH3Em || ""}`.trim(),
     heroPhoto: h.heroPhoto,
+    // Guide v3 sections (2026-12-08). Only guides that set them get them; the others render as before.
+    updated: h.updated || null,
+    dateModified: h.dateModified || null,
+    types: (h.courseTypes || []).map((t) => ({
+      label: t.label,
+      intro: t.intro,
+      items: (h.courses || []).filter((c) => c.type === t.key).map((c) => {
+        const s = SLUG[c.name] || null;
+        return { name: c.name, page: s ? bySlug(s) : null, specs: c.specs, fee: c.fee, note: c.note };
+      }),
+    })).filter((t) => t.items.length),
+    stay: h.stay ? { label: h.stayLabel, pre: h.stayH2Pre, em: h.stayH2Em, intro: h.stayIntro, items: h.stay.map((s) => [s.title, s.body]) } : null,
+    allIn: h.allInTable ? h.costs || null : null,
+    feeTable: h.feeTable || null,
+    feesCheckedOn: h.feesCheckedOn || null,
+    driveTable: h.driveTable || null,
+    verify: h.verifyBody ? { title: h.verifyTitle, body: h.verifyBody } : null,
   };
 }
