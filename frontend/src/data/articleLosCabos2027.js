@@ -14,7 +14,7 @@ export const LOS_CABOS_2027 = {
   "subtitle": "We're a golf agent and a professional golfer. We picked one winner for each kind of trip, and we'll tell you what we'd skip.",
   "excerpt": "We're a golf agent and a professional golfer. We picked one winner for each kind of trip, and we'll tell you what we'd skip.",
   "metaTitle": "Best Golf Packages in Los Cabos for 2027: Our Picks",
-  "metaDescription": "We're a golf agent and a pro golfer. Our picks for the best Los Cabos golf packages in 2027, by kind of trip. From $1,427 per person.",
+  "metaDescription": "We're a golf agent and a pro golfer. Our picks for the best Los Cabos golf packages in 2027, by kind of trip. From $1,522 per person.",
   "heroImage": "/images/journal/los-cabos-2027/hero-cabo-island-green.jpg",
   "author": {
     "name": "Pablo De La Mora",
@@ -49,7 +49,7 @@ export const LOS_CABOS_2027 = {
       "type": "statement",
       "label": "The quick answer",
       "text": "The best golf package in Los Cabos depends on the kind of trip.",
-      "more": "Our picks: Pueblo Bonito Rosé for an all-inclusive with Quivira (from $2,383 per person), Nobu Hotel Los Cabos for couples and championship golf at El Cardonal and Diamante Dunes (from $2,708), a Cocobay villa for large groups that want everything taken care of (from $1,427), and Montage Los Cabos or Chileno Bay Resort for a curated high-end trip with a private course (from $3,977). Each price covers 4 nights and 3 rounds in February 2027, checked on December 2, 2026."
+      "more": "Our picks: Pueblo Bonito Rosé for an all-inclusive with Quivira (from $2,383 per person), Nobu Hotel Los Cabos for couples and championship golf at El Cardonal and Diamante Dunes (from $2,803), a Cocobay villa for large groups that want everything taken care of (from $1,522), and Montage Los Cabos or Chileno Bay Resort for a curated high-end trip with a private course (from $3,977). Each price covers 4 nights and 3 rounds in February 2027, checked on December 2, 2026."
     },
     {
       "type": "table",
@@ -77,13 +77,13 @@ export const LOS_CABOS_2027 = {
           "Couples and championship golf",
           "Nobu Hotel Los Cabos",
           "El Cardonal, Diamante Dunes, Oleada",
-          "$2,708"
+          "$2,803"
         ],
         [
           "Large groups, everything taken care of",
           "Villa Pentgarden, Cocobay",
           "Solmar, Oleada, Cabo del Sol",
-          "$1,427"
+          "$1,522"
         ],
         [
           "Curated high end",
@@ -188,7 +188,7 @@ export const LOS_CABOS_2027 = {
       "n": "02",
       "category": "Stay and play",
       "h2": "Best stay and play: Nobu Hotel Los Cabos",
-      "from": "$2,708",
+      "from": "$2,803",
       "image": "/images/journal/los-cabos-2027/nobu.jpg",
       "alt": "Nobu Hotel Los Cabos",
       "caption": "Photo: Nobu Hotel Los Cabos",
@@ -234,19 +234,19 @@ export const LOS_CABOS_2027 = {
           "stay": "Nobu Hotel Los Cabos",
           "courses": "El Cardonal, Diamante Dunes, Oleada",
           "stayPrice": "$1,408",
-          "golf": "$1,300",
-          "total": "$2,708"
+          "golf": "$1,395",
+          "total": "$2,803"
         }
       ],
       "collapsed": true,
-      "from": "$2,708"
+      "from": "$2,803"
     },
     {
       "type": "winner",
       "n": "03",
       "category": "Group of 8",
       "h2": "Best for a group of 8: a villa in Cocobay",
-      "from": "$1,427",
+      "from": "$1,522",
       "image": "/media/stays/cocobay-villa/01.jpg",
       "alt": "Casa Hacienda, Cocobay",
       "caption": "Casa Hacienda, Cocobay · Photo: Cocobay",
@@ -288,24 +288,24 @@ export const LOS_CABOS_2027 = {
           "detail": "5 bedrooms, near the beach",
           "courses": "Solmar, Oleada, Cabo del Sol",
           "stayPrice": "$342",
-          "golf": "$1,085",
-          "total": "$1,427"
+          "golf": "$1,180",
+          "total": "$1,522"
         },
         {
           "stay": "Villa Casa Torote, Cocobay",
           "detail": "4 bedrooms",
           "courses": "Solmar, Oleada, Cabo del Sol",
           "stayPrice": "$437",
-          "golf": "$1,085",
-          "total": "$1,522"
+          "golf": "$1,180",
+          "total": "$1,617"
         }
       ],
       "collapsed": true,
-      "from": "$1,427"
+      "from": "$1,522"
     },
     {
       "type": "p",
-      "text": "The villa price covers cleaning and taxes. Meals, the chef, a driver and golf bookings are extra, and the Pentgarden rate for these dates is non-refundable. Even so, it's about $592 less per person than the cheapest all-inclusive on this list."
+      "text": "The villa price covers cleaning and taxes. Meals, the chef, a driver and golf bookings are extra, and the Pentgarden rate for these dates is non-refundable. Even so, it's about $860 less per person than the cheapest all-inclusive on this list."
     },
     {
       "type": "worth",
@@ -466,12 +466,12 @@ export const LOS_CABOS_2027 = {
     {
       "type": "faq",
       "q": "What is the best golf package in Los Cabos?",
-      "a": "It depends on the trip. Pueblo Bonito Rosé is the best all-inclusive (from $2,383 per person with Quivira), Nobu Hotel Los Cabos is the best stay and play (from $2,708 with El Cardonal and Diamante Dunes), a Cocobay villa is best for groups of 8 (from $1,427), and Montage Los Cabos or Chileno Bay Resort lead the high end (from $3,977). Prices are for 4 nights and 3 rounds in February 2027, checked December 2, 2026."
+      "a": "It depends on the trip. Pueblo Bonito Rosé is the best all-inclusive (from $2,383 per person with Quivira), Nobu Hotel Los Cabos is the best stay and play (from $2,803 with El Cardonal and Diamante Dunes), a Cocobay villa is best for groups of 8 (from $1,522), and Montage Los Cabos or Chileno Bay Resort lead the high end (from $3,977). Prices are for 4 nights and 3 rounds in February 2027, checked December 2, 2026."
     },
     {
       "type": "faq",
       "q": "How much does a 4-night golf trip to Los Cabos cost?",
-      "a": "From $1,427 per person for 4 nights and 3 rounds in a shared villa, and from $2,383 at an all-inclusive that includes Quivira. Flights, transfers and tips are extra."
+      "a": "From $1,522 per person for 4 nights and 3 rounds in a shared villa, and from $2,383 at an all-inclusive that includes Quivira. Flights, transfers and tips are extra."
     },
     {
       "type": "faq",
