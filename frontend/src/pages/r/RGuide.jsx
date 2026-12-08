@@ -32,6 +32,24 @@ const GUIDE_PHOTOS = {
   "unique-destinations": ["/images/dhz92vfa-golfinmexico-001-2.webp"],
 };
 
+/* Guide v3 (user, 2026-12-08, after reveriesafaris.com/safari-itineraries/family-safari): text, then a large contained
+   photograph, then portrait cards, a light box, the green band and a full-width photo close, with more room between them. */
+const PhotoBreak = ({ src, alt, eager }) =>
+  src ? (
+    <figure className="px-5 md:px-10 pb-[100px] md:pb-[140px]">
+      <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} className="mx-auto block w-full max-w-[1100px] aspect-[3/2] object-cover" />
+    </figure>
+  ) : null;
+const STAY_PHOTOS = {
+  "cancun-riviera-maya": [
+    { src: "/media/stays/alila-mayakoba/01.jpg", credit: "Alila Mayakoba" },
+    { src: "/media/stays/moon-palace-the-grand/01.jpg", credit: "Moon Palace The Grand – Cancun" },
+    { src: "/media/course-refs/puerto-cancun-golf-club/01.jpg", credit: "Puerto Cancun Golf Club" },
+  ],
+};
+// The photograph before the costs. A course with no photograph of its own gets a green block with its name, never another course's picture.
+const BREAKS = { "cancun-riviera-maya": ["/images/cancun/green-flag.webp"] };
+
 /* Each guide in Spanish (user, 2026-11-16): shortGuide(slug) translated, same shape (src/data/es). */
 const ES_GUIDES = esData({ "punta-mita": esPuntaMita, "mexico-city": esMexicoCity, "cancun-riviera-maya": esCancun, "puerto-vallarta": esVallarta, "unique-destinations": esUnique });
 
@@ -115,7 +133,7 @@ const RGuide = ({ slug: forced }) => {
 
   return (
     <main data-testid="page-guide" className="bg-[var(--r-cream)] text-[var(--r-ink)]">
-      <PhotoHero image={photos[0] || g.heroPhoto || dest?.image} alt={es ? `Golf en ${g.name}` : `Golf in ${g.name}`} />
+      {!v3 && <PhotoHero image={photos[0] || g.heroPhoto || dest?.image} alt={es ? `Golf en ${g.name}` : `Golf in ${g.name}`} />}
 
       {/* 1 · The answer, with three facts */}
       <TitleBlock eyebrow={es ? `Guía de destino · ${g.name}` : `Destination guide · ${g.name}`} title={g.title} facts={g.facts}>
@@ -123,6 +141,7 @@ const RGuide = ({ slug: forced }) => {
         <p className="r-body text-[16px] max-w-[700px]">{g.answer}</p>
         {g.byline && <p className="text-[12px] text-[var(--r-ink-soft)]">{g.byline} · {es ? `Actualizado en ${g.updated || "noviembre de 2026"}` : `Updated ${g.updated || "November 2026"}`}</p>}
       </TitleBlock>
+      {v3 && <PhotoBreak src={photos[0] || g.heroPhoto || dest?.image} alt={es ? `Golf en ${g.name}` : `Golf in ${g.name}`} eager />}
 
       {/* 1b · The agent and the player (2026-11-05) */}
       <GuideVoices slug={slug} featured={v3} />
@@ -131,9 +150,10 @@ const RGuide = ({ slug: forced }) => {
           → when to go → tournaments → how we verify → questions. Guides without the v3 data keep the order below. */}
       {v3 ? (
         <>
-      <GuideOverview {...g.overview} />
+      <GuideOverview {...g.overview} center />
+      <PhotoBreak src={photos[1]} alt={es ? `Un campo de golf en ${g.name}` : `A golf course in ${g.name}`} />
       {/* 2 · The courses: one line each, every name linked to its own page */}
-      <section id="courses" data-testid="guide-courses" className="pb-[100px] scroll-mt-24">
+      <section id="courses" data-testid="guide-courses" className="pb-[100px] md:pb-[140px] scroll-mt-24">
         <SectionIntro title={es ? `Campos de golf en ${g.name}: green fees y acceso` : `${g.name} golf courses, green fees and access`} />
         <div className="mt-[50px]">
           <Board
@@ -156,31 +176,34 @@ const RGuide = ({ slug: forced }) => {
             </dl>
           </div>
         )}
-        {linked.length > 0 && (
-          <div className="mt-[70px]">
-            <CardRail label={es ? `Campos de ${g.name}` : `${g.name} course pages`}>
-              {linked.map((c) => <Card key={c.slug} titleAs="span" href={c.page.href} image={c.page.photo?.src} credit={c.page.photo?.credit} eyebrow={unique ? c.place : c.design} title={c.page.name} cta={es ? "Ver campo" : "View course"} />)}
-            </CardRail>
-          </div>
-        )}
       </section>
 
-
-          <section data-testid="guide-types" className="py-[100px] bg-[var(--r-cream-2)] px-5 md:px-10 scroll-mt-24" id="course-types">
+          <section data-testid="guide-types" className="py-[100px] md:py-[140px] bg-[var(--r-cream-2)] px-5 md:px-10 scroll-mt-24" id="course-types">
             <SectionIntro title={es ? "Los campos, según la ronda que busca tu grupo" : "The courses, by the kind of round you want"} />
-            <div className="mt-[50px] mx-auto max-w-[1100px] flex flex-col gap-16">
+            <div className="mt-[70px] mx-auto max-w-[1200px] flex flex-col gap-[100px]">
               {g.types.map((tp) => (
-                <div key={tp.label} className="flex flex-col gap-6">
-                  <div className="flex flex-col gap-2 border-t-2 border-[var(--r-green)] pt-5">
-                    <h3 className="r-title text-[20px] text-[var(--r-green)]">{tp.label}</h3>
+                <div key={tp.label} className="flex flex-col gap-10">
+                  <div className="max-w-[700px] mx-auto flex flex-col items-center text-center gap-3">
+                    <h3 className="r-title text-[22px] md:text-[26px] text-[var(--r-green)]">{tp.label}</h3>
                     <p className="r-body text-[15px]">{tp.intro}</p>
                   </div>
-                  <ol className="grid gap-8 md:grid-cols-2">
-                    {tp.items.map((c, i) => (
-                      <li key={c.name} className="flex flex-col gap-2 border-t border-[rgba(30,57,43,0.2)] pt-4">
-                        <span className="r-title text-[16px] text-[var(--r-green)]">{tp.items.length > 1 ? `${i + 1}. ` : ""}{c.page ? <a href={c.page.href} className="underline underline-offset-2 hover:opacity-70">{c.name}</a> : c.name}</span>
-                        <span className="text-[12px] font-semibold text-[var(--r-ink-soft)]">{c.specs}</span>
-                        <p className="r-body text-[14px]">{c.note}</p>
+                  <ol className={`grid gap-x-8 gap-y-14 ${tp.items.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : tp.items.length === 3 ? "sm:grid-cols-2 lg:grid-cols-3" : tp.items.length === 2 ? "sm:grid-cols-2 max-w-[800px] mx-auto w-full" : "max-w-[380px] mx-auto w-full"}`}>
+                    {tp.items.map((c) => (
+                      <li key={c.name} className="flex flex-col">
+                        {!c.page?.photo?.src && (
+                          <div aria-hidden="true" className="aspect-[2/3] bg-[var(--r-green)] flex items-center justify-center p-8 text-center">
+                            <span className="r-title text-[20px] text-[var(--r-cream)]">{c.name}</span>
+                          </div>
+                        )}
+                        {c.page?.photo?.src && (
+                          <a href={c.page.href} className="group relative block aspect-[2/3] overflow-hidden bg-[var(--r-cream)]">
+                            <img src={c.page.photo.src} alt={c.name} loading="lazy" className="w-full h-full object-cover transition-transform duration-[900ms] group-hover:scale-[1.04]" />
+                            {c.page?.photo?.credit && <span className="absolute left-2 bottom-2 text-[11px] text-white/85 bg-black/30 px-1.5 py-0.5">{c.page.photo.credit}</span>}
+                          </a>
+                        )}
+                        <span className="r-eyebrow text-[var(--r-ink-soft)] mt-6">{c.specs}</span>
+                        <span className="r-title text-[19px] text-[var(--r-green)] mt-3">{c.page ? <a href={c.page.href} className="hover:opacity-70">{c.name}</a> : c.name}</span>
+                        <p className="r-body text-[14px] mt-3">{c.note}</p>
                       </li>
                     ))}
                   </ol>
@@ -189,27 +212,36 @@ const RGuide = ({ slug: forced }) => {
             </div>
           </section>
           {g.stay && (
-            <section id="where-to-stay" data-testid="guide-stay" className="px-5 md:px-10 py-[100px] scroll-mt-24">
-              <div className="max-w-[1100px] mx-auto flex flex-col gap-10">
-                <div className="max-w-[760px] flex flex-col gap-4">
+            <section id="where-to-stay" data-testid="guide-stay" className="px-5 md:px-10 py-[100px] md:py-[140px] scroll-mt-24">
+              <div className="max-w-[1200px] mx-auto flex flex-col gap-[70px]">
+                <div className="max-w-[760px] mx-auto flex flex-col items-center text-center gap-4">
                   {g.stay.label && <span className="r-eyebrow text-[var(--r-ink-soft)]">{g.stay.label}</span>}
                   <h2 className="r-title text-[26px] md:text-[34px] text-[var(--r-green)]">{[g.stay.pre, g.stay.em].filter(Boolean).join(" ")}</h2>
                   {g.stay.intro && <p className="r-body text-[16px]">{g.stay.intro}</p>}
                 </div>
-                <div className="grid gap-10 md:grid-cols-3">
-                  {g.stay.items.map(([st, sb]) => (
-                    <div key={st} className="flex flex-col gap-2 border-t border-[rgba(30,57,43,0.2)] pt-4">
-                      <h3 className="r-title text-[16px] text-[var(--r-green)]">{st}</h3>
-                      <p className="r-body text-[15px]">{sb}</p>
-                    </div>
-                  ))}
+                <div className="grid gap-x-8 gap-y-14 md:grid-cols-3">
+                  {g.stay.items.map(([st, sb], i) => {
+                    const ph = (STAY_PHOTOS[slug] || [])[i];
+                    return (
+                      <div key={st} className="flex flex-col">
+                        {ph && (
+                          <div className="relative aspect-[2/3] overflow-hidden bg-[var(--r-cream-2)]">
+                            <img src={ph.src} alt={st} loading="lazy" className="w-full h-full object-cover" />
+                            <span className="absolute left-2 bottom-2 text-[11px] text-white/85 bg-black/30 px-1.5 py-0.5">{ph.credit}</span>
+                          </div>
+                        )}
+                        <h3 className="r-title text-[19px] text-[var(--r-green)] mt-6">{st}</h3>
+                        <p className="r-body text-[15px] mt-3">{sb}</p>
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </section>
           )}
-          <GuideLogistics {...g.logistics} />
+          <GuideLogistics {...g.logistics} center />
           {g.driveTable && (
-            <div className="pb-[100px] -mt-[40px]">
+            <div className="pb-[100px] md:pb-[140px]">
               <Board
                 caption={es ? "Tiempo en auto desde el aeropuerto de Cancún (CUN) a cada campo" : "Drive time from Cancun airport (CUN) to each course"}
                 head={es ? ["Desde CUN a", "Zona", "Tiempo"] : ["From CUN to", "Area", "Time"]}
@@ -217,10 +249,11 @@ const RGuide = ({ slug: forced }) => {
               />
             </div>
           )}
-          <GuideCosts {...g.costs} intro={g.allIn ? null : g.costs.intro} link={g.costs.packages && <a href={g.costs.packages} className="r-link self-start text-[var(--r-green)]">{es ? `Paquetes de golf en ${g.name}` : `${g.name} golf packages`}</a>}>
+          <PhotoBreak src={(BREAKS[slug] || [])[0]} alt={es ? `Golf en ${g.name}` : `Golf in ${g.name}`} />
+          <GuideCosts {...g.costs} boxed intro={g.allIn ? null : g.costs.intro} link={g.costs.packages && <a href={g.costs.packages} className="r-link self-center text-[var(--r-green)]">{es ? `Paquetes de golf en ${g.name}` : `${g.name} golf packages`}</a>}>
             {g.allIn && (
-              <div className="-mx-5 md:-mx-10 flex flex-col gap-6">
-                <h3 className="r-title text-[16px] text-[var(--r-green)] px-5 md:px-10">{es ? "Costo all-in por persona: lo más bajo y lo más alto" : "All-in cost per person: lowest and highest"}</h3>
+              <div className="flex flex-col gap-6">
+                <h3 className="r-title text-[16px] text-[var(--r-green)] text-center px-6">{es ? "Costo all-in por persona: lo más bajo y lo más alto" : "All-in cost per person: lowest and highest"}</h3>
                 <Board
                   caption={es ? `Costo all-in más bajo y más alto por persona en ${g.name}: 4 noches, 3 rondas` : `Lowest and highest all-in cost per person in ${g.name}: 4 nights, 3 rounds`}
                   head={es ? ["Concepto", "Más bajo", "Más alto", "Notas"] : ["Item", "Lowest all-in", "Highest all-in", "Notes"]}
@@ -228,21 +261,22 @@ const RGuide = ({ slug: forced }) => {
                 />
               </div>
             )}
+            {g.feeTable && (
+              <div className="flex flex-col gap-6 mt-10">
+                <h3 className="r-title text-[16px] text-[var(--r-green)] text-center px-6">{es ? "Green fees, campo por campo" : "Green fees, course by course"}</h3>
+                {g.costs.intro && <p className="r-body text-[15px] text-center max-w-[700px] mx-auto px-6">{g.costs.intro}</p>}
+                <Board
+                  caption={es ? `Green fees en ${g.name}, campo por campo, con su fuente` : `${g.name} green fees, course by course, with their source`}
+                  head={es ? ["Campo", "Green fee", "Twilight", "Fuente"] : ["Course", "Green fee", "Twilight", "Source"]}
+                  rows={g.feeTable}
+                />
+                {g.feesCheckedOn && <p className="r-body text-[12px] text-center text-[var(--r-ink-soft)] px-6">{es ? `Revisados el ${g.feesCheckedOn}. Por jugador, 18 hoyos.` : `Checked ${g.feesCheckedOn}. Per player, 18 holes.`}</p>}
+              </div>
+            )}
           </GuideCosts>
-          {g.feeTable && (
-            <div className="pb-[100px] bg-[var(--r-cream-2)]">
-              {g.allIn && g.costs.intro && <p className="r-body text-[16px] max-w-[1100px] mx-auto px-5 md:px-10 mb-8">{g.costs.intro}</p>}
-              <Board
-                caption={es ? `Green fees en ${g.name}, campo por campo, con su fuente` : `${g.name} green fees, course by course, with their source`}
-                head={es ? ["Campo", "Green fee", "Twilight", "Fuente"] : ["Course", "Green fee", "Twilight", "Source"]}
-                rows={g.feeTable}
-              />
-              {g.feesCheckedOn && <p className="r-body text-[12px] text-center text-[var(--r-ink-soft)] mt-5 px-6">{es ? `Revisados el ${g.feesCheckedOn}. Por jugador, 18 hoyos.` : `Checked ${g.feesCheckedOn}. Per player, 18 holes.`}</p>}
-            </div>
-          )}
       {/* 5 · When to play */}
       {g.seasons.length > 0 && (
-        <section id="season" data-testid="guide-season" className="py-[100px] scroll-mt-24">
+        <section id="season" data-testid="guide-season" className="py-[100px] md:py-[140px] scroll-mt-24">
           <SectionIntro title={es ? "Cuándo jugar." : "When to play."} />
           <div className="mt-[50px] px-5 md:px-10 mx-auto max-w-[1100px] grid gap-8 md:grid-cols-3">
             {g.seasons.map(([t, sub, b]) => (
@@ -438,7 +472,7 @@ const RGuide = ({ slug: forced }) => {
         </section>
       )}
 
-      <SoftenedCall id="guide-close" titleAs="p" image={photos[2] || dest?.image || g.heroPhoto} title={es ? "Planeación gratis hasta que tu viaje de golf quede perfecto." : "Free planning until your golf trip is right."}>
+      <SoftenedCall id="guide-close" titleAs="p" sharp={v3} image={photos[2] || dest?.image || g.heroPhoto} title={es ? "Planeación gratis hasta que tu viaje de golf quede perfecto." : "Free planning until your golf trip is right."}>
         <p className="r-body text-[14px]">{es ? "Beneficios que no consigues reservando directo. Planeado por un agente de golf y un golfista profesional mexicanos." : "Perks you won't get booking direct. Planned by a golf agent and a pro golfer from Mexico."}</p>
         <Concierge id="guide-close" className="r-btn r-btn-light mt-2" />
       </SoftenedCall>
