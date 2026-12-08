@@ -67,7 +67,7 @@ export const GUIDE_SLUG = SLUG;
 const OFFICIAL_FEE = {
   "Mandarina Golf Club": "$280 (2026 external guests)",
   "El Tinto": "$190 · twilight $140",
-  "Moon Palace Golf Club": "$350 · twilight $190",
+  "Moon Palace Golf Club": "$310",
   "Marina Vallarta Golf Club": "$229 morning · $169 midday · $99 twilight",
 };
 
@@ -136,8 +136,8 @@ const COSTS_H2 = { "punta-mita": ["In Punta Mita,", "the hotel is the main cost 
 const PACKAGES = { "cancun-riviera-maya": "/destinations/cancun-riviera-maya/golf-packages", "puerto-vallarta": "/destinations/puerto-vallarta/golf-packages", "punta-mita": "/destinations/punta-mita/golf-packages" };
 const COST_FAQ = {
   "mexico-city": (fee) => `Green fees in Mexico City run ${fee} per round. The constraint is rarely the green fee. It is access. Coordinating a round at Chapultepec requires a member contact; a round at Amanali or Avandaro requires a resort booking. Green fees as of 2026, confirmed in writing before you book.`,
-  "cancun-riviera-maya": (fee) => `Green fees run ${fee} per round, from El Tinto to El Camaleón at Mayakoba. The all-inclusive arbitrage is the key variable: Moon Palace all-inclusive guests pay $38 for the first round and $19 for subsequent rounds (plus cart fee). The other variable is the hotel, from an all-inclusive resort with bundled golf to Mayakoba-level accommodation plus standalone green fees. Green fees as of 2026, confirmed in writing before you book.`,
-  "puerto-vallarta": (fee) => `Green fees run ${fee} per round, from The Lakes to Vista Vallarta Nicklaus — 30–40% below Cabo or Punta Mita for comparable design pedigrees. The primary variable is accommodation. Green fees as of 2026, confirmed in writing before you book.`,
+  "cancun-riviera-maya": (fee) => `Green fees run ${fee} per round, from El Tinto to El Camaleón at Mayakoba. The all-inclusive arbitrage is the key variable: Moon Palace all-inclusive guests pay a $38 cart fee only [VERIFICAR] per round. The other variable is the hotel, from an all-inclusive resort with bundled golf to Mayakoba-level accommodation plus standalone green fees. Green fees as of 2026, confirmed in writing before you book.`,
+  "puerto-vallarta": (fee) => `Green fees run ${fee} per round, from The Lakes to Vista Vallarta Nicklaus — 16–36% below Cabo or Punta Mita for comparable design pedigrees ($299–$319 vs $378–$465). The primary variable is accommodation. Green fees as of 2026, confirmed in writing before you book.`,
 };
 
 /** One guide's data, from the published hub plus the rules above. */

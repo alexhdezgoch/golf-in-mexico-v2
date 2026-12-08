@@ -13,7 +13,7 @@
    SOURCES for the Punta Mita copy below:
      - "Punta Mita — Inputs + E-E-A-T (v4)", Pablo De La Mora, 2026-08-12
      - GOLF° IN MEXICO° field research, Pablo De La Mora & José Islas
-     - Green fee $388, the Pacífico and Bahía course pages (2026-11-05; supersedes the $325–$400
+     - Green fee $378 (USD 300 + 16% IVA + 10% service), puntamita.com golf page (2026-12-08; supersedes $388 of 2026-11-05 and the $325–$400
        range of 2026-08-12). No $100 add-on fee before the call (2026-11-03).
 
    FACT NOTES — deliberate omissions, do not "fix" without a source:
@@ -48,7 +48,7 @@ const PACIFICO_BAHIA = {
   seoTitle:
     "Punta Mita Pacifico vs Bahia: Which to Play | GOLF° IN MEXICO°",
   seoDescription:
-    "Two Jack Nicklaus Signature courses on the same peninsula, and they do not play alike. Specs, green fees $388, the Tail of the Whale tide window, and how to get on.",
+    "Two Jack Nicklaus Signature courses on the same peninsula, and they do not play alike. Specs, green fees $378, the Tail of the Whale tide window, and how to get on.",
 
   heroLabel: "Punta Mita · Course Comparison",
   h1Pre: "Pacifico or Bahia —",
@@ -56,7 +56,7 @@ const PACIFICO_BAHIA = {
 
   // Answer-first. The question in the title is settled inside 50 words.
   heroAnswer:
-    "Play Pacifico for the ocean and the island green at 3B. Play Bahia for the tighter, more technical round through jungle. Both are Jack Nicklaus Signature courses on the same peninsula, both run $388 per round, and most golfers here play one of each.",
+    "Play Pacifico for the ocean and the island green at 3B. Play Bahia for the tighter, more technical round through jungle. Both are Jack Nicklaus Signature courses on the same peninsula, both run $378 per round (USD 300 + VAT and service), and most golfers here play one of each.",
 
   heroPhoto: "/images/punta-mita/punta-mita-pacifico-tail-of-the-whale-island-green-aerial.webp",
   heroAlt:
@@ -71,7 +71,7 @@ const PACIFICO_BAHIA = {
     "Pacifico Golf Course — Punta Mita pro shop and resort archives",
     "Nicklaus Design — Pacifico course specifications (par, yardage, opening year)",
     "GOLF° IN MEXICO° field research — Riviera Nayarit, May 2026",
-    "Green fee: $388 per round, as published on the Pacífico and Bahía course pages (November 2026)",
+    "Green fee: $378 per round (USD 300 + 16% VAT + 10% service, high season), as published on the Punta Mita golf page (December 2026)",
   ],
 
   /* Side-by-side specs. Every row is sourced; a cell we cannot source is "—". */
@@ -86,7 +86,7 @@ const PACIFICO_BAHIA = {
     ["Yardage", "7,014", "—"],
     ["Holes on the Pacific", "8", "6"],
     ["The round", "Ocean wind, longer clubs", "Jungle corridors, shot-shaping"],
-    ["Green fee", "$388", "$388"],
+    ["Green fee", "$378", "$378"],
     ["Caddie", "Included at Four Seasons", "Included at Four Seasons"],
   ],
   specsNote:
@@ -130,7 +130,7 @@ const PACIFICO_BAHIA = {
   accessLabel: "Getting on",
   accessH2Pre: "Neither course",
   accessH2Em: "sells a public tee time.",
-  accessBody: `Pacifico and Bahia are restricted to ${PENINSULA_ACCESS} There is no day-pass and no walk-up rate. The usual route in is the room — or the villa, which is the part most golfers don't know about. Green fees run $388 per round. Caddies are included at Four Seasons and billed separately at St. Regis.`,
+  accessBody: `Pacifico and Bahia are restricted to ${PENINSULA_ACCESS} There is no day-pass and no walk-up rate. The usual route in is the room — or the villa, which is the part most golfers don't know about. Green fees run $378 per round (USD 300 + VAT and service). Caddies are included at Four Seasons and billed separately at St. Regis.`,
 
   faqs: [
     {
@@ -151,7 +151,7 @@ const PACIFICO_BAHIA = {
     },
     {
       q: "How much does it cost to play golf in Punta Mita?",
-      a: "Green fees at Pacifico and Bahia run $388 USD per round. Caddies are included at Four Seasons and billed separately at St. Regis. Caddie tips run $40–$60 per bag per round and are expected.",
+      a: "Green fees at Pacifico and Bahia run $378 per round (USD 300 + VAT and service). Caddies are included at Four Seasons and billed separately at St. Regis. Caddie tips run $40–$60 per bag per round and are expected.",
     },
   ],
 
@@ -209,7 +209,7 @@ const STAY_AND_PLAY = {
     "Punta Mita Properties — villa access and group booking terms (2026)",
     "Pacifico Golf Course — Punta Mita pro shop and resort archives",
     "GOLF° IN MEXICO° field research — Riviera Nayarit, May 2026",
-    "Green fee: $388 per round, as published on the Pacífico and Bahía course pages (November 2026)",
+    "Green fee: $378 per round (USD 300 + 16% VAT + 10% service, high season), as published on the Punta Mita golf page (December 2026)",
   ],
 
   /* Pablo's 34-second brand film. Its description is this page's argument
@@ -266,7 +266,7 @@ const STAY_AND_PLAY = {
         "A private chef when you want the night back",
         "Carts — included with some villas, ~$20 USD/day where not",
       ],
-      price: "Green fees $388 per round",
+      price: "Green fees $378 per round",
       priceNote: "Villa priced per group and season",
     },
     {
@@ -371,7 +371,7 @@ const STAY_AND_PLAY = {
     },
     {
       q: "How much does it cost to play golf in Punta Mita?",
-      a: "Green fees at Pacifico and Bahia run $388 USD per round. Villa-based group bookings typically cost less per person than booking rooms individually, which is the reason the eight-player number keeps coming up.",
+      a: "Green fees at Pacifico and Bahia run $378 per round (USD 300 + VAT and service). Villa-based group bookings typically cost less per person than booking rooms individually, which is the reason the eight-player number keeps coming up.",
     },
   ],
 

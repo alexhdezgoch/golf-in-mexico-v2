@@ -191,7 +191,7 @@
         "Percy Clifford"
       ],
       "label": "Bucket List",
-      "greenFee": 600,
+      "greenFee": null,
       "guestsOnly": false,
       "photo": {
         "src": "/media/courses/club-de-golf-mexico/01.jpg",
@@ -376,7 +376,7 @@
         "Nick Price"
       ],
       "label": "Top in Mexico",
-      "greenFee": 269,
+      "greenFee": 279,
       "guestsOnly": false,
       "photo": {
         "src": "/media/courses/gran-coyote-golf-club/01.jpg",
@@ -518,7 +518,7 @@
         "Greg Letsche"
       ],
       "label": "Signature Views",
-      "greenFee": 300,
+      "greenFee": 395,
       "guestsOnly": false,
       "photo": {
         "src": "/media/course-refs/oleada-golf-links/01.jpg",
@@ -569,7 +569,7 @@
         "Robert Trent Jones II"
       ],
       "label": "Tour Venue",
-      "greenFee": 200,
+      "greenFee": 309,
       "guestsOnly": false,
       "photo": {
         "src": "/media/courses/pga-riviera-maya-championship-course/01.jpg",
@@ -606,7 +606,7 @@
         "Tom Weiskopf"
       ],
       "label": "Playable & Relaxed",
-      "greenFee": null,
+      "greenFee": 264,
       "guestsOnly": false,
       "photo": {
         "src": "/media/course-refs/puerto-cancun-golf-club/01.jpg",
@@ -643,7 +643,7 @@
         "Jack Nicklaus"
       ],
       "label": "Bucket List",
-      "greenFee": 388,
+      "greenFee": 378,
       "guestsOnly": true,
       "photo": {
         "src": "/media/courses/punta-mita-bahia/01.jpg",
@@ -661,7 +661,7 @@
         "Jack Nicklaus"
       ],
       "label": "Bucket List",
-      "greenFee": 388,
+      "greenFee": 378,
       "guestsOnly": true,
       "photo": {
         "src": "/media/courses/punta-mita-pacifico/01.jpg",
@@ -713,7 +713,7 @@
         "Jack Nicklaus"
       ],
       "label": "Playable & Relaxed",
-      "greenFee": 249,
+      "greenFee": 250,
       "guestsOnly": false,
       "photo": {
         "src": "/media/course-refs/riviera-cancun-golf-resorts/01.jpg",
