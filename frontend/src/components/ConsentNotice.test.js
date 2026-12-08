@@ -23,7 +23,7 @@ const read = (file) => fs.readFileSync(path.join(SRC_ROOT, file), "utf8");
 // Files that call useHubspotForm but are NOT routed in App.js — dead code, so
 // they get no consent line. Each one is re-armed by the test below: the moment
 // something imports it, this exemption becomes invalid and the guard fails.
-const UNROUTED = ["pages/DestinationHub.jsx", "pages/DestinationPlaceholder.jsx"];
+const UNROUTED = ["pages/DestinationPlaceholder.jsx"];
 
 const sourceFiles = (dir) =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
