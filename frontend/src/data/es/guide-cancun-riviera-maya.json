@@ -678,7 +678,7 @@
   "costs": {
     "label": "Paso 5",
     "pre": "Cuánto cuesta:",
-    "em": "green fees, campo por campo.",
+    "em": "el costo all-in más bajo y más alto.",
     "intro": "Por jugador, 18 hoyos, según lo publica cada campo o el hotel que lo vende. Las tarifas de twilight y de huésped son más bajas.",
     "callouts": [],
     "packages": "/destinations/cancun-riviera-maya/golf-packages"
