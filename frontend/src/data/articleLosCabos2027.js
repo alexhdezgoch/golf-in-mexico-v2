@@ -39,17 +39,17 @@ export const LOS_CABOS_2027 = {
   "isGIMProperty": false,
   "searchVolume": 0,
   "readTimeMinutes": 9,
-  "pricesChecked": "December 2, 2026",
+  "pricesChecked": "December 2 and 7, 2026",
   "updated": "December 2026",
   "datePublished": "2026-12-02",
-  "dateModified": "2026-12-02",
+  "dateModified": "2026-12-07",
   "longRead": true,
   "body": [
     {
       "type": "statement",
       "label": "The quick answer",
       "text": "The best golf package in Los Cabos depends on the kind of trip.",
-      "more": "Our picks: Pueblo Bonito Rosé for an all-inclusive with Quivira (from $2,383 per person), Nobu Hotel Los Cabos for couples and championship golf at El Cardonal and Diamante Dunes (from $2,708), a Cocobay villa for large groups that want everything taken care of (from $1,427), and Montage Los Cabos or Chileno Bay Resort for a curated high-end trip with a private course (from $3,977). Each price covers 4 nights and 3 rounds in February 2027, checked on December 2, 2026."
+      "more": "Our picks: Marquis Los Cabos with the Questro Golf Pass for an adults-only all-inclusive (from $2,385 per person, 2 rounds), Nobu Hotel Los Cabos for couples and championship golf at El Cardonal and Diamante Dunes (from $2,708), a Cocobay villa for large groups that want everything taken care of (from $1,427), and Chileno Bay Resort for a high-end trip with a private Discovery Land course (from $3,977). Each price covers 4 nights in February 2027 and 3 rounds, except Marquis with 2."
     },
     {
       "type": "table",
@@ -68,10 +68,10 @@ export const LOS_CABOS_2027 = {
       ],
       "rows": [
         [
-          "All-inclusive with Quivira",
-          "Pueblo Bonito Rosé",
-          "Quivira, Solmar, Oleada",
-          "$2,383"
+          "Adults-only all-inclusive",
+          "Marquis Los Cabos + Questro Golf Pass",
+          "Puerto Los Cabos, Club Campestre San José",
+          "$2,385"
         ],
         [
           "Couples and championship golf",
@@ -86,10 +86,10 @@ export const LOS_CABOS_2027 = {
           "$1,427"
         ],
         [
-          "Curated high end",
-          "Montage Los Cabos / Chileno Bay Resort",
-          "Twin Dolphin / Chileno Bay, plus Puerto Los Cabos and Cabo del Sol",
-          "$5,038 / $3,977"
+          "High end with a private course",
+          "Chileno Bay Resort",
+          "Chileno Bay, Puerto Los Cabos, Cabo del Sol",
+          "$3,977"
         ]
       ]
     },
@@ -122,64 +122,51 @@ export const LOS_CABOS_2027 = {
       "type": "winner",
       "n": "01",
       "category": "All-inclusive",
-      "h2": "Best all-inclusive: Pueblo Bonito Rosé",
-      "from": "$2,383",
-      "image": "/images/journal/los-cabos-2027/pueblo-bonito-rose.jpg",
-      "alt": "Pueblo Bonito Rosé on Médano Beach",
-      "caption": "Photo: Pueblo Bonito Rosé",
-      "text": "Many places sell Quivira, but the course only takes Pueblo Bonito guests. Of those hotels, Rosé is our pick: one of the best reviewed, far less than Pacifica, and on Médano Beach near downtown Cabo San Lucas. It's all-inclusive, and the package adds Solmar and Oleada.",
+      "h2": "Best all-inclusive: Marquis Los Cabos",
+      "from": "$2,385",
+      "image": "/images/journal/los-cabos-2027/marquis-aerial.jpg",
+      "alt": "Marquis Los Cabos from the air, San José del Cabo",
+      "caption": "Photo: Marquis Los Cabos",
+      "text": "Marquis is adults-only and all-inclusive, on the beach in San José del Cabo. We pair it with the Questro Golf Pass: one round at [Puerto Los Cabos](/destinations/los-cabos/courses/puerto-los-cabos-golf-club) and one at [Club Campestre San José](/destinations/los-cabos/courses/club-campestre-san-jose), both a short drive from the hotel.",
       "flip": false,
       "noEyebrow": true,
       "gallery": [
         {
-          "src": "/images/journal/los-cabos-2027/pueblo-bonito-rose.jpg",
-          "alt": "Pueblo Bonito Rosé on Médano Beach",
-          "caption": "Photo: Pueblo Bonito Rosé"
+          "src": "/images/journal/los-cabos-2027/marquis-aerial.jpg",
+          "alt": "Marquis Los Cabos from the air, San José del Cabo",
+          "caption": "Photo: Marquis Los Cabos"
         },
         {
-          "src": "/images/journal/los-cabos-2027/quivira.webp",
-          "alt": "Quivira Golf Club on the Pacific cliffs",
-          "caption": "Photo: Quivira Golf Club"
-        }
-      ]
-    },
-    {
-      "type": "voices",
-      "items": [
-        {
-          "who": "agent",
-          "text": "The rooms feel like classic Cabo tourism. But there's no other way to play Quivira, and three rounds plus meals for around $2,000 is a very good trip."
-        },
-        {
-          "who": "player",
-          "text": "Quivira is the round people talk about at dinner. Bring a camera, and an extra ball for the wind."
+          "src": "/images/journal/los-cabos-2027/marquis-pool.jpg",
+          "alt": "Pool at Marquis Los Cabos",
+          "caption": "Photo: Marquis Los Cabos"
         }
       ]
     },
     {
       "type": "packages",
-      "caption": "4 nights, 3 rounds, per person",
+      "caption": "4 nights, 2 rounds, per person",
       "rows": [
         {
-          "stay": "Pueblo Bonito Rosé",
-          "detail": "All-inclusive",
-          "courses": "Quivira, Solmar, Oleada",
-          "stayPrice": "$1,218",
-          "golf": "$1,165",
-          "total": "$2,383"
+          "stay": "Marquis Los Cabos",
+          "detail": "All-inclusive, adults-only",
+          "courses": "Puerto Los Cabos, Club Campestre San José",
+          "stayPrice": "$1,830",
+          "golf": "$555",
+          "total": "$2,385"
         }
       ],
       "collapsed": true,
-      "from": "$2,383",
-      "note": "Staying at Pacifica, inside Quivira, runs about $4,438 per person against $2,383 at Rosé, both on flexible rates."
+      "from": "$2,385",
+      "note": "Golf is the Questro Golf Pass ($555 for both rounds, valid November 1, 2026 to May 15, 2027). Stay and pass checked on December 7, 2026. Marquis also sells a Golf Inclusive rate with one green fee per room, which covers only one golfer."
     },
     {
       "type": "worth",
       "label": "Worth mentioning",
       "items": [
         {
-          "title": "Marquis Los Cabos",
-          "text": "Adults-only and all-inclusive. Its Golf Inclusive rate (4-night minimum, not sold on third-party sites) includes one green fee per stay at Club Campestre San José or Puerto Los Cabos, with transfers. From $2,506 per person."
+          "title": "Pueblo Bonito Rosé",
+          "text": "The all-inclusive route to Quivira, which only takes Pueblo Bonito guests. On Médano Beach, with Quivira, Solmar and Oleada. From $2,383 per person for 4 nights and 3 rounds."
         }
       ]
     },
@@ -305,7 +292,7 @@ export const LOS_CABOS_2027 = {
     },
     {
       "type": "p",
-      "text": "The villa price covers cleaning and taxes. Meals, the chef, a driver and golf bookings are extra, and the Pentgarden rate for these dates is non-refundable. Even so, it's about $592 less per person than the cheapest all-inclusive on this list."
+      "text": "The villa price covers cleaning and taxes. Meals, the chef, a driver and golf bookings are extra, and the Pentgarden rate for these dates is non-refundable. Even so, it's about $958 less per person than the Marquis all-inclusive, with one more round."
     },
     {
       "type": "worth",
@@ -321,29 +308,19 @@ export const LOS_CABOS_2027 = {
       "type": "winner",
       "n": "04",
       "category": "High end",
-      "h2": "Best high end: Montage or Chileno Bay",
+      "h2": "Best high end: Chileno Bay Resort",
       "from": "$3,977",
-      "image": "/images/journal/los-cabos-2027/montage.jpg",
-      "alt": "Montage Los Cabos on Santa María Bay",
-      "caption": "Photo: Montage Los Cabos",
-      "text": "Each of these hotels is here for one course. Montage Los Cabos is how you get onto [Twin Dolphin](/destinations/los-cabos/courses/twin-dolphin-golf-club), which sits in a private valley of its own. Chileno Bay Resort, part of the Auberge collection, is how you get onto [Chileno Bay Golf Club](/destinations/los-cabos/courses/chileno-bay-golf-club). Most visitors to Los Cabos never see either one. Chileno Bay Resort is also a Forbes Five-Star hotel (2026) with two MICHELIN Keys.",
+      "image": "/images/journal/los-cabos-2027/chileno-bay-golf-club.jpg",
+      "alt": "Chileno Bay Golf Club",
+      "caption": "Photo: Chileno Bay Golf Club",
+      "text": "[Chileno Bay Golf Club](/destinations/los-cabos/courses/chileno-bay-golf-club) is a Discovery Land club, open only to its members and to guests of Chileno Bay Resort & Residences. Staying at the resort, part of the Auberge collection, is the way in for most visitors. The hotel is also a Forbes Five-Star hotel (2026) with two MICHELIN Keys.",
       "flip": true,
       "noEyebrow": true,
       "gallery": [
         {
-          "src": "/images/journal/los-cabos-2027/montage.jpg",
-          "alt": "Montage Los Cabos on Santa María Bay",
-          "caption": "Photo: Montage Los Cabos"
-        },
-        {
           "src": "/images/journal/los-cabos-2027/chileno-bay-resort.webp",
           "alt": "Chileno Bay Resort & Residences pool at sunset",
           "caption": "Photo: Chileno Bay Resort & Residences"
-        },
-        {
-          "src": "/images/journal/los-cabos-2027/twin-dolphin.webp",
-          "alt": "Twin Dolphin Golf Club",
-          "caption": "Photo: Twin Dolphin Golf Club"
         },
         {
           "src": "/images/journal/los-cabos-2027/chileno-bay-golf-club.jpg",
@@ -357,7 +334,7 @@ export const LOS_CABOS_2027 = {
       "items": [
         {
           "who": "agent",
-          "text": "It's worth it if Chileno or Twin Dolphin is the point of the trip. You're paying for access you can't get any other way."
+          "text": "It's worth it if Chileno is the point of the trip. You're paying for access you can't get any other way."
         },
         {
           "who": "player",
@@ -375,13 +352,6 @@ export const LOS_CABOS_2027 = {
           "stayPrice": "$2,679",
           "golf": "$1,298",
           "total": "$3,977"
-        },
-        {
-          "stay": "Montage Los Cabos",
-          "courses": "Twin Dolphin, Puerto Los Cabos, Cabo del Sol",
-          "stayPrice": "$3,558",
-          "golf": "$1,480",
-          "total": "$5,038"
         }
       ],
       "collapsed": true,
@@ -391,6 +361,10 @@ export const LOS_CABOS_2027 = {
       "type": "worth",
       "label": "Worth mentioning",
       "items": [
+        {
+          "title": "Montage Los Cabos",
+          "text": "The hotel route to Twin Dolphin, which sits in a private valley of its own. From $5,038 per person for 4 nights and 3 rounds."
+        },
         {
           "title": "Amanvari, Costa Palmas",
           "text": "On the East Cape, with a Robert Trent Jones II course at Costa Palmas. From $10,109 per person."
@@ -450,7 +424,7 @@ export const LOS_CABOS_2027 = {
     },
     {
       "type": "p",
-      "text": "All prices are \"from\" prices in USD per person, checked on December 2, 2026 for February 20 to 24, 2027. Hotel prices assume two people sharing a room, and villa prices assume 8 guests splitting the villa. Each package has 4 nights and 3 rounds at high-season green fees. Flights, airport transfers and tips are not included. We used the lowest rate available on the day we checked (for Rosé, the lowest flexible rate), and some of these rates are non-refundable."
+      "text": "All prices are \"from\" prices in USD per person, checked on December 2, 2026 for February 20 to 24, 2027. Hotel prices assume two people sharing a room, and villa prices assume 8 guests splitting the villa. Each package has 4 nights and 3 rounds at high-season green fees, except Marquis Los Cabos: 4 nights and 2 rounds on the Questro Golf Pass, checked on December 7, 2026. Flights, airport transfers and tips are not included. We used the lowest rate available on the day we checked (for Rosé, the lowest flexible rate), and some of these rates are non-refundable."
     },
     {
       "type": "cta",
@@ -466,12 +440,12 @@ export const LOS_CABOS_2027 = {
     {
       "type": "faq",
       "q": "What is the best golf package in Los Cabos?",
-      "a": "It depends on the trip. Pueblo Bonito Rosé is the best all-inclusive (from $2,383 per person with Quivira), Nobu Hotel Los Cabos is the best stay and play (from $2,708 with El Cardonal and Diamante Dunes), a Cocobay villa is best for groups of 8 (from $1,427), and Montage Los Cabos or Chileno Bay Resort lead the high end (from $3,977). Prices are for 4 nights and 3 rounds in February 2027, checked December 2, 2026."
+      "a": "It depends on the trip. Marquis Los Cabos with the Questro Golf Pass is the best all-inclusive (from $2,385 per person with 2 rounds), Nobu Hotel Los Cabos is the best stay and play (from $2,708 with El Cardonal and Diamante Dunes), a Cocobay villa is best for groups of 8 (from $1,427), and Chileno Bay Resort leads the high end (from $3,977). Prices are for 4 nights in February 2027, with 3 rounds (2 at Marquis), checked December 2 and 7, 2026."
     },
     {
       "type": "faq",
       "q": "How much does a 4-night golf trip to Los Cabos cost?",
-      "a": "From $1,427 per person for 4 nights and 3 rounds in a shared villa, and from $2,383 at an all-inclusive that includes Quivira. Flights, transfers and tips are extra."
+      "a": "From $1,427 per person for 4 nights and 3 rounds in a shared villa, from $2,385 at an adults-only all-inclusive with 2 rounds, and from $2,383 at Pueblo Bonito Rosé with Quivira. Flights, transfers and tips are extra."
     },
     {
       "type": "faq",
