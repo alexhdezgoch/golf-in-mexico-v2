@@ -42,9 +42,10 @@ const PhotoBreak = ({ src, alt, eager }) =>
   ) : null;
 const STAY_PHOTOS = {
   "cancun-riviera-maya": [
-    { src: "/media/stays/alila-mayakoba/01.jpg", credit: "Alila Mayakoba" },
-    { src: "/media/stays/moon-palace-the-grand/01.jpg", credit: "Moon Palace The Grand – Cancun" },
-    { src: "/media/course-refs/puerto-cancun-golf-club/01.jpg", credit: "Puerto Cancun Golf Club" },
+    // Not the photos the course cards or the trip cards use (user, 2026-12-08: no photograph twice on the page).
+    { src: "/media/stays/alila-mayakoba/04.jpg", credit: "Alila Mayakoba" },
+    { src: "/media/courses/moon-palace-golf-course/02.jpg", credit: "Moon Palace Golf Club" },
+    { src: "/media/stays/secrets-playa-mujeres/01.jpg", credit: "Secrets Playa Mujeres" },
   ],
 };
 /* One course table with the fee columns (guide v3): each fee row joined to its course by the first two words of the name,
