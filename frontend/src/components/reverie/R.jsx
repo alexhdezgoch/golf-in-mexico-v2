@@ -136,9 +136,9 @@ export const GreenBand = ({ id, children }) => (
   </section>
 );
 
-export const SoftenedCall = ({ id, image, title, children, titleAs: T = "h2" }) => (
+export const SoftenedCall = ({ id, image, title, children, titleAs: T = "h2", sharp = false }) => (
   <section data-testid={id} className="relative overflow-hidden text-[var(--r-cream)]">
-    <img src={image} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover scale-110 blur-[14px]" />
+    <img src={image} alt="" loading="lazy" className={`absolute inset-0 w-full h-full object-cover ${sharp ? "" : "scale-110 blur-[14px]"}`} />
     <div aria-hidden="true" className="absolute inset-0 bg-[rgba(20,24,18,0.38)]" />
     <div className="relative max-w-[560px] mx-auto px-6 py-28 md:py-[150px] flex flex-col items-center text-center gap-6">
       <Monogram />
