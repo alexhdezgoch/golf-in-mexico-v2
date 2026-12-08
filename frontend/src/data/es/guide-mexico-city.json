@@ -3,7 +3,7 @@
   "name": "Mexico City",
   "title": "Golf en la Ciudad de México",
   "seoTitle": "Campos de golf en la Ciudad de México | Chapultepec y Club de Golf México",
-  "seoDescription": "Golf a 2,240 metros: Chapultepec, casa del Mexico Open, Club de Golf México y Bosque Real. Clubes privados a los que se entra con un socio o una presentación.",
+  "seoDescription": "Golf a 2,240 metros: Chapultepec, sede de LIV Golf Mexico City, Club de Golf México y Bosque Real. Clubes privados a los que se entra con un socio o una presentación.",
   "answer": "La Ciudad de México tiene más de 20 campos de golf a menos de 90 minutos del centro, casi todos privados: el acceso llega por un socio, un hotel o coordinación anticipada. Los green fees van de $100 en El Coral, un campo público, a $600 en los clubes privados.",
   "byline": "Editorial GOLF° IN MEXICO° · Investigación de campo de Pablo De La Mora y José Islas",
   "facts": [
@@ -49,7 +49,7 @@
       "fee": "Cotización a solicitud",
       "access": "Privado: juegas con un socio. Estimado de $500 de green fee + $100 de cuota de socio por persona por ronda; requiere confirmación",
       "tier": "private",
-      "note": "El club privado más prestigioso de México. Fundado en 1947 en el corredor de Tlalpan, al sur de la CDMX, el campo lo diseñó Percy Clifford, el arquitecto que formó a toda una generación del golf mexicano. Fairways estrechos bordeados de árboles a 2,260 metros sobre el nivel del mar, con el centro de la Ciudad de México a la vista desde varios tees elevados. Sede de la World Cup of Golf en 1958 y 1968. Solo con invitación de un socio; no hay tee times públicos. El código de vestimenta, el programa de caddies y el protocolo de la casa club marcan el estándar con el que el resto del país todavía se mide.",
+      "note": "El club privado más prestigioso de México. Fundado en 1951 [VERIFICAR] en el corredor de Tlalpan, al sur de la CDMX; el campo lo diseñaron Lawrence Hughes y Percy Clifford, este último el arquitecto que formó a toda una generación del golf mexicano. Fairways estrechos bordeados de árboles a 2,260 metros sobre el nivel del mar, con el centro de la Ciudad de México a la vista desde varios tees elevados. Sede de la World Cup of Golf en 1958 y 1967. Solo con invitación de un socio; no hay tee times públicos. El código de vestimenta, el programa de caddies y el protocolo de la casa club marcan el estándar con el que el resto del país todavía se mide.",
       "standout": "Tees elevados con el skyline de la CDMX enmarcando el fairway: la vista más fotografiada del golf mexicano."
     },
     {
@@ -77,8 +77,8 @@
       "fee": "$600",
       "access": "Privado: juegas con un socio. Estimado de $500 de green fee + $100 de cuota de socio por persona por ronda; requiere confirmación",
       "tier": "private",
-      "note": "El campo de golf con más peso histórico en México. Diseñado en 1921 por el campeón del U.S. Open Willie Smith y terminado por su hermano Alex; rediseñado por Percy Clifford en 1972. Sede del Mexican Open 18 veces, del WGC-Mexico Championship 4 veces (2017–2020) y de LIV Golf Mexico City en 2025 y 2026. A 7,800 pies sobre el nivel del mar, los fairways estrechos bordeados de árboles y el terreno ondulado hacen que elegir palo sea una negociación constante. El trío de hoyos cuesta arriba del 15 al 17 está entre los cierres más exigentes del golf mexicano. Greens pequeños, muy rápidos y con pendientes fuertes. Conocer el campo marca la diferencia. Solo con invitación de un socio. No hay tee times públicos.",
-      "standout": "#17 — par 3, 167 yards. Water front and left. A miss left costs a number."
+      "note": "El campo de golf con más peso histórico en México. Diseñado en 1921 por el campeón del U.S. Open Willie Smith y terminado por su hermano Alex; rediseñado por Percy Clifford en 1972. Sede del Mexican Open 18 veces, del WGC-Mexico Championship 4 veces (2017–2020) y de LIV Golf Mexico City en 2025 y 2026. A 2,240 metros (7,350 pies) sobre el nivel del mar, los fairways estrechos bordeados de árboles y el terreno ondulado hacen que elegir palo sea una negociación constante. El trío de hoyos cuesta arriba del 15 al 17 está entre los cierres más exigentes del golf mexicano. Greens pequeños, muy rápidos y con pendientes fuertes. Conocer el campo marca la diferencia. Solo con invitación de un socio. No hay tee times públicos.",
+      "standout": "#17 — par 3, 167 yardas. Agua al frente y a la izquierda: fallar a la izquierda cuesta golpes."
     },
     {
       "name": "Bosque Real",
@@ -110,7 +110,7 @@
       "access": "Privado: juegas con un socio. Requiere confirmación",
       "tier": "private",
       "note": "Uno de los campos más largos de México, con 7,552 yardas, y en altura cada yarda juega bastante más fácil que en la tarjeta gracias al aire más delgado. Llevado al nivel del mar, sería un trazado de campeonato brutal, más cerca de 8,400 yardas. El diseño de 18 hoyos de Von Hagge recorre terreno de montaña con un río, cañadas, estanques y varios lagos. Fue sede del LPGA MasterCard Classic de 2005 a 2009. Aquí jugó Lorena Ochoa. Louise Friberg tiene el récord femenil del campo con 65. Un campo ejecutivo de 9 hoyos de Gary Nicklaus abrió en 2008 junto al trazado de campeonato. A 15 km al poniente de la CDMX, en Huixquilucan: 20 minutos de Santa Fe con el camino libre. Hay algunas reservas públicas entre semana con coordinación anticipada.",
-      "standout": "#18 — par 5, 624 yards from the tips. The longest hole on the course."
+      "standout": "#18 — par 5, 624 yardas desde las marcas de atrás. El hoyo más largo del campo."
     },
     {
       "name": "Amanali",
@@ -305,7 +305,7 @@
           "fee": "Cotización a solicitud",
           "access": "Privado: juegas con un socio. Estimado de $500 de green fee + $100 de cuota de socio por persona por ronda; requiere confirmación",
           "tier": "private",
-          "note": "El club privado más prestigioso de México. Fundado en 1947 en el corredor de Tlalpan, al sur de la CDMX, el campo lo diseñó Percy Clifford, el arquitecto que formó a toda una generación del golf mexicano. Fairways estrechos bordeados de árboles a 2,260 metros sobre el nivel del mar, con el centro de la Ciudad de México a la vista desde varios tees elevados. Sede de la World Cup of Golf en 1958 y 1968. Solo con invitación de un socio; no hay tee times públicos. El código de vestimenta, el programa de caddies y el protocolo de la casa club marcan el estándar con el que el resto del país todavía se mide.",
+          "note": "El club privado más prestigioso de México. Fundado en 1951 [VERIFICAR] en el corredor de Tlalpan, al sur de la CDMX; el campo lo diseñaron Lawrence Hughes y Percy Clifford, este último el arquitecto que formó a toda una generación del golf mexicano. Fairways estrechos bordeados de árboles a 2,260 metros sobre el nivel del mar, con el centro de la Ciudad de México a la vista desde varios tees elevados. Sede de la World Cup of Golf en 1958 y 1967. Solo con invitación de un socio; no hay tee times públicos. El código de vestimenta, el programa de caddies y el protocolo de la casa club marcan el estándar con el que el resto del país todavía se mide.",
           "standout": "Tees elevados con el skyline de la CDMX enmarcando el fairway: la vista más fotografiada del golf mexicano."
         },
         {
@@ -333,8 +333,8 @@
           "fee": "$600",
           "access": "Privado: juegas con un socio. Estimado de $500 de green fee + $100 de cuota de socio por persona por ronda; requiere confirmación",
           "tier": "private",
-          "note": "El campo de golf con más peso histórico en México. Diseñado en 1921 por el campeón del U.S. Open Willie Smith y terminado por su hermano Alex; rediseñado por Percy Clifford en 1972. Sede del Mexican Open 18 veces, del WGC-Mexico Championship 4 veces (2017–2020) y de LIV Golf Mexico City en 2025 y 2026. A 7,800 pies sobre el nivel del mar, los fairways estrechos bordeados de árboles y el terreno ondulado hacen que elegir palo sea una negociación constante. El trío de hoyos cuesta arriba del 15 al 17 está entre los cierres más exigentes del golf mexicano. Greens pequeños, muy rápidos y con pendientes fuertes. Conocer el campo marca la diferencia. Solo con invitación de un socio. No hay tee times públicos.",
-          "standout": "#17 — par 3, 167 yards. Water front and left. A miss left costs a number."
+          "note": "El campo de golf con más peso histórico en México. Diseñado en 1921 por el campeón del U.S. Open Willie Smith y terminado por su hermano Alex; rediseñado por Percy Clifford en 1972. Sede del Mexican Open 18 veces, del WGC-Mexico Championship 4 veces (2017–2020) y de LIV Golf Mexico City en 2025 y 2026. A 2,240 metros (7,350 pies) sobre el nivel del mar, los fairways estrechos bordeados de árboles y el terreno ondulado hacen que elegir palo sea una negociación constante. El trío de hoyos cuesta arriba del 15 al 17 está entre los cierres más exigentes del golf mexicano. Greens pequeños, muy rápidos y con pendientes fuertes. Conocer el campo marca la diferencia. Solo con invitación de un socio. No hay tee times públicos.",
+          "standout": "#17 — par 3, 167 yardas. Agua al frente y a la izquierda: fallar a la izquierda cuesta golpes."
         },
         {
           "name": "Bosque Real",
@@ -366,7 +366,7 @@
           "access": "Privado: juegas con un socio. Requiere confirmación",
           "tier": "private",
           "note": "Uno de los campos más largos de México, con 7,552 yardas, y en altura cada yarda juega bastante más fácil que en la tarjeta gracias al aire más delgado. Llevado al nivel del mar, sería un trazado de campeonato brutal, más cerca de 8,400 yardas. El diseño de 18 hoyos de Von Hagge recorre terreno de montaña con un río, cañadas, estanques y varios lagos. Fue sede del LPGA MasterCard Classic de 2005 a 2009. Aquí jugó Lorena Ochoa. Louise Friberg tiene el récord femenil del campo con 65. Un campo ejecutivo de 9 hoyos de Gary Nicklaus abrió en 2008 junto al trazado de campeonato. A 15 km al poniente de la CDMX, en Huixquilucan: 20 minutos de Santa Fe con el camino libre. Hay algunas reservas públicas entre semana con coordinación anticipada.",
-          "standout": "#18 — par 5, 624 yards from the tips. The longest hole on the course."
+          "standout": "#18 — par 5, 624 yardas desde las marcas de atrás. El hoyo más largo del campo."
         },
         {
           "name": "Madeiras",
@@ -431,7 +431,7 @@
       "fee": "Cotización a solicitud",
       "access": "Privado: juegas con un socio. Estimado de $500 de green fee + $100 de cuota de socio por persona por ronda; requiere confirmación",
       "tier": "private",
-      "note": "El club privado más prestigioso de México. Fundado en 1947 en el corredor de Tlalpan, al sur de la CDMX, el campo lo diseñó Percy Clifford, el arquitecto que formó a toda una generación del golf mexicano. Fairways estrechos bordeados de árboles a 2,260 metros sobre el nivel del mar, con el centro de la Ciudad de México a la vista desde varios tees elevados. Sede de la World Cup of Golf en 1958 y 1968. Solo con invitación de un socio; no hay tee times públicos. El código de vestimenta, el programa de caddies y el protocolo de la casa club marcan el estándar con el que el resto del país todavía se mide.",
+      "note": "El club privado más prestigioso de México. Fundado en 1951 [VERIFICAR] en el corredor de Tlalpan, al sur de la CDMX; el campo lo diseñaron Lawrence Hughes y Percy Clifford, este último el arquitecto que formó a toda una generación del golf mexicano. Fairways estrechos bordeados de árboles a 2,260 metros sobre el nivel del mar, con el centro de la Ciudad de México a la vista desde varios tees elevados. Sede de la World Cup of Golf en 1958 y 1967. Solo con invitación de un socio; no hay tee times públicos. El código de vestimenta, el programa de caddies y el protocolo de la casa club marcan el estándar con el que el resto del país todavía se mide.",
       "standout": "Tees elevados con el skyline de la CDMX enmarcando el fairway: la vista más fotografiada del golf mexicano."
     },
     {
@@ -459,8 +459,8 @@
       "fee": "$600",
       "access": "Privado: juegas con un socio. Estimado de $500 de green fee + $100 de cuota de socio por persona por ronda; requiere confirmación",
       "tier": "private",
-      "note": "El campo de golf con más peso histórico en México. Diseñado en 1921 por el campeón del U.S. Open Willie Smith y terminado por su hermano Alex; rediseñado por Percy Clifford en 1972. Sede del Mexican Open 18 veces, del WGC-Mexico Championship 4 veces (2017–2020) y de LIV Golf Mexico City en 2025 y 2026. A 7,800 pies sobre el nivel del mar, los fairways estrechos bordeados de árboles y el terreno ondulado hacen que elegir palo sea una negociación constante. El trío de hoyos cuesta arriba del 15 al 17 está entre los cierres más exigentes del golf mexicano. Greens pequeños, muy rápidos y con pendientes fuertes. Conocer el campo marca la diferencia. Solo con invitación de un socio. No hay tee times públicos.",
-      "standout": "#17 — par 3, 167 yards. Water front and left. A miss left costs a number."
+      "note": "El campo de golf con más peso histórico en México. Diseñado en 1921 por el campeón del U.S. Open Willie Smith y terminado por su hermano Alex; rediseñado por Percy Clifford en 1972. Sede del Mexican Open 18 veces, del WGC-Mexico Championship 4 veces (2017–2020) y de LIV Golf Mexico City en 2025 y 2026. A 2,240 metros (7,350 pies) sobre el nivel del mar, los fairways estrechos bordeados de árboles y el terreno ondulado hacen que elegir palo sea una negociación constante. El trío de hoyos cuesta arriba del 15 al 17 está entre los cierres más exigentes del golf mexicano. Greens pequeños, muy rápidos y con pendientes fuertes. Conocer el campo marca la diferencia. Solo con invitación de un socio. No hay tee times públicos.",
+      "standout": "#17 — par 3, 167 yardas. Agua al frente y a la izquierda: fallar a la izquierda cuesta golpes."
     },
     {
       "name": "Bosque Real",
@@ -492,7 +492,7 @@
       "access": "Privado: juegas con un socio. Requiere confirmación",
       "tier": "private",
       "note": "Uno de los campos más largos de México, con 7,552 yardas, y en altura cada yarda juega bastante más fácil que en la tarjeta gracias al aire más delgado. Llevado al nivel del mar, sería un trazado de campeonato brutal, más cerca de 8,400 yardas. El diseño de 18 hoyos de Von Hagge recorre terreno de montaña con un río, cañadas, estanques y varios lagos. Fue sede del LPGA MasterCard Classic de 2005 a 2009. Aquí jugó Lorena Ochoa. Louise Friberg tiene el récord femenil del campo con 65. Un campo ejecutivo de 9 hoyos de Gary Nicklaus abrió en 2008 junto al trazado de campeonato. A 15 km al poniente de la CDMX, en Huixquilucan: 20 minutos de Santa Fe con el camino libre. Hay algunas reservas públicas entre semana con coordinación anticipada.",
-      "standout": "#18 — par 5, 624 yards from the tips. The longest hole on the course."
+      "standout": "#18 — par 5, 624 yardas desde las marcas de atrás. El hoyo más largo del campo."
     }
   ],
   "seasons": [
@@ -523,7 +523,7 @@
     ],
     [
       "¿Club de Golf Chapultepec está abierto a visitantes?",
-      "No de forma directa. Club de Golf Chapultepec es un club privado en Naucalpan, Estado de México, a 20 minutos de Polanco, con acceso solo por invitación de un socio: no hay reserva pública, convenio con hoteles ni pase de día. Es el campo de mayor peso histórico en México, diseñado en 1921 por los campeones del U.S. Open Willie y Alex Smith, y rediseñado por Percy Clifford en 1972. Par 71, 7,345 yardas, a 7,800 pies sobre el nivel del mar. Sede del Mexican Open 18 veces, del WGC-Mexico Championship 4 veces y de LIV Golf Mexico City en 2025 y 2026. Los visitantes solo entran a través de un socio. GOLF° IN MEXICO° coordina presentaciones cuando es posible."
+      "No de forma directa. Club de Golf Chapultepec es un club privado en Naucalpan, Estado de México, a 20 minutos de Polanco, con acceso solo por invitación de un socio: no hay reserva pública, convenio con hoteles ni pase de día. Es el campo de mayor peso histórico en México, diseñado en 1921 por los campeones del U.S. Open Willie y Alex Smith, y rediseñado por Percy Clifford en 1972. Par 71, 7,345 yardas, a 2,240 metros (7,350 pies) sobre el nivel del mar. Sede del Mexican Open 18 veces, del WGC-Mexico Championship 4 veces y de LIV Golf Mexico City en 2025 y 2026. Los visitantes solo entran a través de un socio. GOLF° IN MEXICO° coordina presentaciones cuando es posible."
     ],
     [
       "¿Qué le hace la altura a tu juego en la Ciudad de México?",

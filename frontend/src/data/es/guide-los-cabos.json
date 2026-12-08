@@ -58,7 +58,7 @@
       "rank": "1",
       "fee": "$500",
       "access": "Huéspedes y socios de Diamante",
-      "note": "Una auténtica experiencia links, enmarcada por enormes dunas de arena blanca del lado del Pacífico de Cabo San Lucas. Se camina y se juega como un clásico campo británico, pero con 340 días de sol. No. 64 en la lista World's 100 Greatest Courses 2026–2027 de Golf Digest. La vara con la que se miden todos los campos de Cabo."
+      "note": "Una auténtica experiencia links, enmarcada por enormes dunas de arena blanca del lado del Pacífico de Cabo San Lucas. Se camina y se juega como un clásico campo británico, pero con alrededor de 300 días de sol al año. No. 64 en la lista World's 100 Greatest Courses 2026–2027 de Golf Digest. La vara con la que se miden todos los campos de Cabo."
     },
     {
       "name": "Cove Club",
@@ -113,8 +113,8 @@
       "design": "Jack Nicklaus",
       "rank": "17",
       "fee": "Huéspedes del hotel",
-      "access": "Huéspedes de One&Only Palmilla; los nueve hoyos Arroyo siguen abiertos durante la renovación de 2026",
-      "note": "El campo con el que nació el Corredor Turístico moderno en 1992. Tres vueltas de nueve intercambiables (Mountain, Arroyo, Ocean): el primer Jack Nicklaus Signature Design en Latinoamérica. Los nueve Ocean, añadidos en 1997, tienen una caída de 600 pies del tee al green. El juego para externos depende de la temporada y el horario; tarifas preferentes para huéspedes de One&Only Palmilla."
+      "access": "Socios y huéspedes registrados de One&Only Palmilla; durante la renovación solo está abierta la vuelta de nueve Arroyo",
+      "note": "El campo con el que nació el Corredor Turístico moderno en 1992. Tres vueltas de nueve (Mountain, Arroyo, Ocean): el primer Jack Nicklaus Signature Design en Latinoamérica. Las vueltas Mountain y Ocean están cerradas por la renovación de Fry/Straka (hasta alrededor de 2028); solo los nueve Arroyo siguen abiertos, para socios y huéspedes registrados de One&Only Palmilla."
     },
     {
       "name": "Chileno Bay",
@@ -123,7 +123,7 @@
       "rank": "—",
       "fee": "$518",
       "access": "Huéspedes de Auberge Chileno Bay",
-      "note": "El único diseño de Tom Fazio en Cabo, trazado sobre formas suaves y ondulantes que imitan el oleaje del mar. Vista al mar desde cada hoyo. Dos par 5 seguidos en el 6 y el 7. Dos par 4 cortos alcanzables desde el tee. El 18, un par 4, baja hacia un green con borde infinito a 512 yardas desde las salidas de atrás. Solo para huéspedes del resort Auberge Chileno Bay."
+      "note": "Un diseño de Tom Fazio, trazado sobre formas suaves y ondulantes que imitan el oleaje del mar. Vista al mar desde cada hoyo. Dos par 5 seguidos en el 6 y el 7. Dos par 4 cortos alcanzables desde el tee. El 18, un par 4, baja hacia un green con borde infinito a 512 yardas desde las salidas de atrás. Solo para huéspedes del resort Auberge Chileno Bay."
     },
     {
       "name": "Solmar Golf Links",
@@ -150,16 +150,16 @@
       "rank": "—",
       "fee": "$260",
       "access": "Público, sujeto a disponibilidad",
-      "note": "La mejor relación calidad-precio del corredor. Serpentea entre arroyos agrestes del desierto, con la Sierra de la Laguna enmarcando cada golpe. La sensación más fiel del relieve del interior de Baja. Siempre señalado como el de mejor valor del corredor, y constantemente en gran estado. Campo asociado de Puerto Los Cabos y Cabo Real para paquetes combinados. El green fee incluye bolas de práctica, carrito y agua."
+      "note": "La mejor relación calidad-precio del corredor. Serpentea entre arroyos agrestes del desierto, con la Sierra de la Laguna enmarcando cada golpe. La sensación más fiel del relieve del interior de Baja. Siempre señalado como el de mejor valor del corredor, y constantemente en gran estado. Campo asociado de Puerto Los Cabos para paquetes combinados. El green fee incluye bolas de práctica, carrito y agua."
     },
     {
       "name": "Cabo Real",
       "slug": "cabo-real-golf-course",
       "design": "Robert Trent Jones II",
       "rank": "—",
-      "fee": "$260",
-      "access": "Abierto a visitantes (The Palace Company)",
-      "note": ""
+      "fee": "Cerrado",
+      "access": "Cerrado por renovación (fecha de reapertura [VERIFICAR])",
+      "note": "Cerrado desde el 28 de septiembre de 2026 por una renovación completa (opera Questro). Fecha de reapertura [VERIFICAR]."
     },
     {
       "name": "Oleada Golf Links",
@@ -178,7 +178,7 @@
     ],
     [
       "PGA México",
-      "Con el aval de la asociación de profesionales de golf de México"
+      "Con el aval de la asociación de profesionales de golf de México [VERIFICAR]"
     ],
     [
       "Cocobay",
@@ -238,7 +238,7 @@
   ],
   "feesNote": "Green fees vigentes en 2026, confirmados por escrito antes de que reserves. Los de Quivira son las tarifas de temporada que publica el club.",
   "luxury": "La elección de tu campamento base define en buena medida el costo total. Campos premium como Quivira y Twin Dolphin cambian por completo la ecuación de valor al incluir en el green fee estaciones con comida gourmet y bebidas de primera.",
-  "twilight": "Los horarios de tarde (normalmente desde la 1:00 o 2:00 PM) dan descuentos de 30–50%. En los meses de transición de primavera, un tee time a primera hora de la tarde te deja terminar los 18 hoyos antes del atardecer sin descuadrar el presupuesto.",
+  "twilight": "Los horarios de tarde (normalmente desde la 1:00 o 2:00 PM) dan descuentos de alrededor del 25%. En los meses de transición de primavera, un tee time a primera hora de la tarde te deja terminar los 18 hoyos antes del atardecer sin descuadrar el presupuesto.",
   "logistics": [
     [
       "Aeropuerto y llegadas",
@@ -281,7 +281,7 @@
     ],
     [
       "¿Cuánto cuesta un viaje de golf a Los Cabos?",
-      "Un viaje realista de 4 noches y 3 rondas va de $2,030 en el rango bajo a $5,580 en el nivel de lujo, por persona. Las variables principales son el hotel y los campos que elijas. Los green fees van de $260 en Cabo Real y Club Campestre San José a $700 en Twin Dolphin, con caddie incluido. Según nuestra investigación editorial, a media temporada 2026."
+      "Un viaje realista de 4 noches y 3 rondas va de $2,030 en el rango bajo a $5,580 en el nivel de lujo, por persona. Las variables principales son el hotel y los campos que elijas. Los green fees van de $260 en Club Campestre San José a $700 en Twin Dolphin, con caddie incluido. Según nuestra investigación editorial, a media temporada 2026."
     ],
     [
       "¿Cuál es el mejor campo de Los Cabos?",
@@ -301,7 +301,7 @@
     ],
     [
       "¿Por qué tantos golfistas eligen Los Cabos?",
-      "Dos campos en la lista World's 100 Greatest de Golf Digest. Cuatro de los 10 mejores campos de México. Diseños de campeonato de Nicklaus, Woods, Norman, Love III y Fazio, en un solo corredor de 20 millas. 350 días de sol al año (Los Cabos Tourism Board). Vuelos directos desde más de 30 ciudades de Estados Unidos. El vuelo desde LAX dura menos de tres horas, menos que manejar de Los Ángeles a Palm Springs."
+      "Dos campos en la lista World's 100 Greatest de Golf Digest. Cuatro de los 10 mejores campos de México. Diseños de campeonato de Nicklaus, Woods, Norman, Love III y Fazio, en un solo corredor de 20 millas. 300 días de sol al año (Los Cabos Tourism Board). Vuelos directos desde más de 30 ciudades de Estados Unidos. El vuelo desde LAX dura menos de tres horas, menos que manejar de Los Ángeles a Palm Springs."
     ],
     [
       "¿Cuáles son los mejores campos de golf en Cabo San Lucas?",
@@ -340,7 +340,7 @@
       "https://www.nhc.noaa.gov/climo/"
     ],
     [
-      "Los Cabos Tourism Board: clima por temporada y 350 días de sol",
+      "Los Cabos Tourism Board: clima por temporada y 300 días de sol",
       "https://www.visitloscabos.travel/plan/useful-information/weather/"
     ],
     [
@@ -356,6 +356,6 @@
     "Banco de México: datos del tipo de cambio peso/USD (mayo 2026)",
     "Mexico News Daily: reportes sobre infraestructura de seguridad",
     "Tarifarios de resorts: Solmar Group · Pueblo Bonito · Auberge · One&Only · Montage (T1 2026)",
-    "Green fee de Cabo Real: The Palace Company (noviembre 2026)"
+    "Cierre de Cabo Real por renovación: Questro (septiembre 2026)"
   ]
 }

@@ -79,7 +79,7 @@
       "access": "Privado (propietarios; huéspedes de Four Seasons y St. Regis)",
       "tier": "resort",
       "note": "Misma península. Caddie incluido. Más noble desde el tee. Bahía recorre selva tropical antes de encontrarse con el mar en los hoyos de cierre. El último tiro de la ronda es un carry obligado sobre el agua: el único par 5 de México con carry sobre el mar. Decides antes de subir el palo. Acceso solo para huéspedes: Four Seasons, St. Regis, residencias privadas.",
-      "standout": "#18 — commit or lay up. The round ends with a choice."
+      "standout": "#18 — te la juegas o te quedas corto. La ronda termina con una decisión."
     },
     {
       "name": "Mandarina Golf Club",
@@ -139,7 +139,7 @@
       "access": "Público / resort",
       "tier": "public",
       "note": "El único campo de este corredor que puedes reservar sin estar hospedado. 18 hoyos entre selva virgen y playa del Pacífico. 7 hoyos estilo links junto a la costa, 8 entre la selva y 2 hoyos insignia directamente en la playa. El green del 8 está rodeado de agua por tres lados. Dos snack bars en el campo. Abierto de 7:30 a 15:00. La puerta de entrada honesta al golf de la zona de Punta Mita. Reserva directa en higueragolfclub.com.",
-      "standout": "#8 — peninsula green, water on three sides."
+      "standout": "#8 — green en península, con agua por tres lados."
     },
     {
       "name": "Nauka Golf Club",
@@ -234,7 +234,7 @@
           "access": "Público / resort",
           "tier": "public",
           "note": "El único campo de este corredor que puedes reservar sin estar hospedado. 18 hoyos entre selva virgen y playa del Pacífico. 7 hoyos estilo links junto a la costa, 8 entre la selva y 2 hoyos insignia directamente en la playa. El green del 8 está rodeado de agua por tres lados. Dos snack bars en el campo. Abierto de 7:30 a 15:00. La puerta de entrada honesta al golf de la zona de Punta Mita. Reserva directa en higueragolfclub.com.",
-          "standout": "#8 — peninsula green, water on three sides."
+          "standout": "#8 — green en península, con agua por tres lados."
         }
       ]
     ],
@@ -299,7 +299,7 @@
           "access": "Privado (propietarios; huéspedes de Four Seasons y St. Regis)",
           "tier": "resort",
           "note": "Misma península. Caddie incluido. Más noble desde el tee. Bahía recorre selva tropical antes de encontrarse con el mar en los hoyos de cierre. El último tiro de la ronda es un carry obligado sobre el agua: el único par 5 de México con carry sobre el mar. Decides antes de subir el palo. Acceso solo para huéspedes: Four Seasons, St. Regis, residencias privadas.",
-          "standout": "#18 — commit or lay up. The round ends with a choice."
+          "standout": "#18 — te la juegas o te quedas corto. La ronda termina con una decisión."
         }
       ]
     ],
@@ -355,13 +355,13 @@
     [
       "Lluvias / Huracanes",
       "Jun – Oct · 80–94°F · Baja · $",
-      "Tormentas por la tarde. Las mañanas siguen siendo jugables, sobre todo en Higuera, protegido por la selva. Finales de octubre: la temporada abre cuando cierra la ventana de huracanes. Las mejores tarifas de temporada baja del año."
+      "Tormentas por la tarde. Las mañanas siguen siendo jugables, sobre todo en Higuera, protegido por la selva. Finales de octubre: arranca la temporada, aunque la de huracanes del Pacífico sigue oficialmente hasta el 30 de noviembre. Las mejores tarifas de temporada baja del año."
     ]
   ],
   "faqs": [
     [
       "¿Qué campos de golf hay en Punta Mita?",
-      "Dos campos Jack Nicklaus Signature dentro del desarrollo privado (Pacífico y Bahía), un trazado público de Greg Norman a 20 minutos al sur (Higuera Golf Club), un nuevo campo corto público de Greg Norman a 30 minutos al norte (Mandarina Golf Club, abierto en 2025) y Nauka Golf Club (Tom Fazio, exclusivo para huéspedes de Siari Ritz-Carlton Reserve)."
+      "Dos campos Jack Nicklaus Signature dentro del desarrollo privado (Pacífico y Bahía), un trazado público de Greg Norman a unos 15 minutos al norte, rumbo a Sayulita [VERIFICAR] (Higuera Golf Club), un nuevo campo corto público de Greg Norman a 30 minutos al norte (Mandarina Golf Club, abierto en 2025) y Nauka Golf Club (Tom Fazio, exclusivo para huéspedes de Siari Ritz-Carlton Reserve)."
     ],
     [
       "¿Cualquiera puede jugar golf en Punta Mita?",
@@ -394,7 +394,7 @@
   ],
   "access": [
     "Punta Mita es una península privada y la caseta no se abre por un tee time. Eso es cierto, y por eso la ronda es de verdad tranquila. Lo que no es cierto es que el Four Seasons sea la única forma de entrar.",
-    "Pacífico y Bahía también aceptan jugadores externos a través de la renta de villas en Punta Mita, coordinada por un golf concierge y no por la recepción del resort. Esa es la puerta que tenemos. Somos socios de la agencia oficial de rentas de la península: ellos se encargan de la villa, nosotros del golf.",
+    "Pacífico y Bahía también aceptan jugadores externos a través de la renta de villas en Punta Mita, coordinada por un golf concierge y no por la recepción del resort. Esa es la puerta que tenemos. Somos socios de la agencia oficial de rentas de la península [VERIFICAR]: ellos se encargan de la villa, nosotros del golf.",
     "Para uno o dos jugadores, el cuarto de hotel suele ser más sencillo. A partir de unos cuatro cuartos u ocho jugadores, la villa empieza a ganar en precio y la diferencia ya no es poca."
   ],
   "moved": [
@@ -412,9 +412,9 @@
       "Punta Mita es un destino de lujo en la costa de la Riviera Nayarit que, además, tiene golf de campeonato. Four Seasons, St. Regis, One&Only, Rosewood y Ritz-Carlton Reserve construyeron aquí por la costa, no por los campos, y ese orden define todo, desde el programa de caddies hasta la calidad de los greens.",
       "Punta Mita es el eje del corredor. La península privada de 1,500 acres, 45 minutos al norte del Aeropuerto Internacional de Puerto Vallarta (PVR), tiene dos campos Jack Nicklaus Signature, Pacífico y Bahía, ambos reservados para huéspedes de Four Seasons y St. Regis, quienes rentan villas y propietarios. Pacífico tiene un green en isla opcional, la Cola de la Ballena (hoyo 3B), al que se llega por un paso natural de piedra con la marea baja. Es el único green en isla natural del golf y el hoyo más fotografiado de México.",
       "Punta Mita lleva casi tres décadas perfeccionando la estancia: villas privadas, chef en casa, transporte al aeropuerto, servicio completo, todo dentro de la propiedad. Alrededor de eso está construida realmente la península. Nosotros armamos el viaje para el golfista que nota esos detalles, para que la estancia y el juego lleguen como una sola experiencia y no como dos reservas.",
-      "La reputación tiene pruebas. Las alianzas de Punta Mita incluyen golf.com, American Express y el Punta Mita Invitational, y su lista de embajadores parece un leaderboard: Lorena Ochoa, Carlos Ortiz, Abraham Ancer, Checo Pérez. Ya hemos trabajado con ellos: hace unos años Pablo conectó a Punta Mita con jugadores como Abraham Ancer e Isabella Fierro, hoy en el PGA Tour y la LPGA.",
+      "La reputación tiene pruebas. Las alianzas de Punta Mita incluyen golf.com, American Express y el Punta Mita Invitational, y su lista de embajadores parece un leaderboard: Lorena Ochoa, Carlos Ortiz, Abraham Ancer, Checo Pérez. Ya hemos trabajado con ellos: hace unos años Pablo conectó a Punta Mita con jugadores como Abraham Ancer e Isabella Fierro [VERIFICAR]; hoy Ancer juega en LIV Golf y Fierro en la LPGA.",
       "El servicio lo vimos en persona. Llegamos en una Mercedes Sprinter y ya nos esperaban tres carritos grandes estacionados, y Carl, Stephanie y Vero nos acompañaron durante toda la sesión de fotos. Después vinieron la comida y la cena en un restaurante italiano dentro de la propiedad, con las bebidas por cuenta de la casa. Ese es el estándar en el que viven los campos, y por eso la ronda aquí se siente distinta a un tee time de resort.",
-      "Pasando la caseta de Punta Mita, la Riviera Nayarit se abre. Higuera Golf Club (10 minutos al sur, Greg Norman, 2010) es el único campo del corredor que acepta reservas del público sin estar hospedado en un resort. Mandarina Golf Club, un nuevo campo corto de Greg Norman con nueve par 3 más un hoyo reto, abrió en 2025 en One&Only Mandarina y Rosewood Mandarina (30 minutos al norte de la caseta). Nauka Golf Club (Tom Fazio, comunidad privada de 920 acres a 75 minutos al norte, junto a Siari, a Ritz-Carlton Reserve) abrió el mismo año. Para 2027, Montage y Pendry sumarán dos diseños más de Nicklaus dentro de la península de Punta Mita. Una concentración de inversión de marcas así no existe en ningún otro lugar del golf mexicano."
+      "Pasando la caseta de Punta Mita, la Riviera Nayarit se abre. Higuera Golf Club (Greg Norman, 2010; unos 15 minutos al norte, rumbo a Sayulita [VERIFICAR]) es el único campo del corredor que acepta reservas del público sin estar hospedado en un resort. Mandarina Golf Club, un nuevo campo corto de Greg Norman con nueve par 3 más un hoyo reto, abrió en 2025 en One&Only Mandarina y Rosewood Mandarina (30 minutos al norte de la caseta). Nauka Golf Club (Tom Fazio, comunidad privada de 920 acres a 75 minutos al norte, junto a Siari, a Ritz-Carlton Reserve) abrió el mismo año. Para 2027 llegan a la península los hoteles Montage y Pendry Punta Mita. Una concentración de inversión de marcas así no existe en ningún otro lugar del golf mexicano."
     ]
   },
   "costs": {
@@ -449,7 +449,7 @@
       ],
       [
         "Entre campos",
-        "Pacífico ↔ Bahía: 5 minutos en carrito dentro de la península. Higuera: 10 minutos al norte de la caseta. Mandarina: 40 minutos al norte de Punta Mita por la carretera costera. Nauka: 75 minutos de Punta Mita; planéalo como un día aparte."
+        "Pacífico ↔ Bahía: 5 minutos en carrito dentro de la península. Higuera: unos 15 minutos al norte, rumbo a Sayulita [VERIFICAR]. Mandarina: 40 minutos al norte de Punta Mita por la carretera costera. Nauka: 75 minutos de Punta Mita; planéalo como un día aparte."
       ],
       [
         "Moneda + propinas",
