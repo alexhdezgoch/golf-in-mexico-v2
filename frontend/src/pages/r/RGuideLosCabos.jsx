@@ -35,8 +35,8 @@ const faq = (start) => GUIDE.faqs.find(([q]) => q.startsWith(start));
 const ANSWER = "Los Cabos has 18 active championship golf courses — with 5 more under construction — along a dramatic 20-mile stretch where the Sonoran Desert meets the Sea of Cortez. Green fees range from $260 to $700 USD per round depending on course and season, with October through May delivering peak conditions.";
 
 const CAN_PLAY = [
-  ["Open to visitors", ["Solmar Golf Links", "Cabo del Sol Course", "Puerto Los Cabos", "Club Campestre San José", "Cabo Real", "Oleada Golf Links"], "Oleada: subject to outside-player availability."],
-  ["Hotel guests", ["Quivira", "Twin Dolphin", "Chileno Bay", "Diamante Dunes", "El Cardonal", "Palmilla"], "Quivira: Pueblo Bonito Oceanfront. Twin Dolphin: Montage Los Cabos. Chileno Bay: Auberge Chileno Bay. Diamante: guests and members. Palmilla: One&Only guests, on the Arroyo nine during the 2026 renovation."],
+  ["Open to visitors", ["Solmar Golf Links", "Cabo del Sol Course", "Puerto Los Cabos", "Club Campestre San José", "Oleada Golf Links"], "Oleada: subject to outside-player availability. Cabo Real: closed for renovation (reopening date [VERIFICAR])."],
+  ["Hotel guests", ["Quivira", "Twin Dolphin", "Chileno Bay", "Diamante Dunes", "El Cardonal", "Palmilla"], "Quivira: Pueblo Bonito Oceanfront. Twin Dolphin: Montage Los Cabos. Chileno Bay: Auberge Chileno Bay. Diamante: guests and members. Palmilla: members and registered One&Only guests, on the Arroyo nine, the only nine open during the renovation."],
   ["Members only", ["Cove Club", "El Dorado"], "Members and member-sponsored guests."],
 ];
 
@@ -44,10 +44,10 @@ const BEST = noGD(faq("Which is the best course")[1]);
 const ACCESS = "Private access here works on two routes: stay at the right hotel, or know the right member. The fastest way in is to book the matching resort.";
 
 const FAQS = [
-  ["Which golf courses in Los Cabos can I play?", `${ACCESS} Open to visitors: Solmar, Cabo del Sol Course, Puerto Los Cabos, Club Campestre, Cabo Real and Oleada (subject to availability). Hotel guests: Quivira, Twin Dolphin, Chileno Bay, Diamante Dunes, El Cardonal and Palmilla, where One&Only guests play the Arroyo nine during the 2026 renovation. Members only: Cove Club and El Dorado.`],
+  ["Which golf courses in Los Cabos can I play?", `${ACCESS} Open to visitors: Solmar, Cabo del Sol Course, Puerto Los Cabos, Club Campestre and Oleada (subject to availability); Cabo Real is closed for renovation (reopening date [VERIFICAR]). Hotel guests: Quivira, Twin Dolphin, Chileno Bay, Diamante Dunes, El Cardonal and Palmilla, where members and registered One&Only guests play the Arroyo nine, the only nine open during the renovation. Members only: Cove Club and El Dorado.`],
   ["Which is the best course in Los Cabos?", BEST],
   faq("What is the best time"),
-  ["How much does a round of golf cost near luxury resorts in Los Cabos?", "Green fees range from $260 at Cabo Real and Club Campestre San José to $700 at Twin Dolphin, caddie included. Quivira publishes $360–$465 from October to May and $306–$395 from June to September, with cart, practice facility and food included. Green fees as of 2026, confirmed in writing before you book."],
+  ["How much does a round of golf cost near luxury resorts in Los Cabos?", "Green fees range from $260 at Club Campestre San José to $700 at Twin Dolphin, caddie included. Quivira publishes $360–$465 from October to May and $306–$395 from June to September, with cart, practice facility and food included. Green fees as of 2026, confirmed in writing before you book."],
   faq("How do I get access"),
   faq("Do I need to bring"),
   ["How do I get to the golf courses?", GUIDE.logistics[1][1]],
@@ -57,7 +57,7 @@ const FAQS = [
   faq("Are the courses walkable"),
   [faq("Why do so many golfers choose")[0], noGD(faq("Why do so many golfers choose")[1]).replace(/^Four of Mexico's top 10 courses\. /, "")],
   [faq("What are the best golf courses in Cabo San Lucas")[0], noGD(faq("What are the best golf courses in Cabo San Lucas")[1])],
-  ["How much does a golf trip to Los Cabos cost?", "The main variables are hotel choice and course selection. Green fees range from $260 at Cabo Real and Club Campestre San José to $700 at Twin Dolphin, caddie included. Green fees as of 2026, confirmed in writing before you book.", { href: "/destinations/los-cabos/golf-packages", label: "Los Cabos golf packages" }],
+  ["How much does a golf trip to Los Cabos cost?", "The main variables are hotel choice and course selection. Green fees range from $260 at Club Campestre San José to $700 at Twin Dolphin, caddie included. Green fees as of 2026, confirmed in writing before you book.", { href: "/destinations/los-cabos/golf-packages", label: "Los Cabos golf packages" }],
 ];
 
 // The production guide's overview, what moves the price and Getting there (2026-11-05), from rcaboGuide.js.
@@ -85,8 +85,8 @@ const ANSWER_ES_USD = "Los Cabos tiene 18 campos de campeonato en operación, y 
 const ANSWER_ES = toMXN(ANSWER_ES_USD);
 const ACCESS_ES = "El acceso privado aquí funciona por dos caminos: hospedarte en el hotel correcto o conocer al socio correcto. La forma más rápida de entrar es reservar el resort que le corresponde.";
 const CAN_PLAY_ES = [
-  ["Abiertos al público", CAN_PLAY[0][1], "Oleada: sujeto a disponibilidad para jugadores externos."],
-  ["Huéspedes de hotel", CAN_PLAY[1][1], "Quivira: Pueblo Bonito Oceanfront. Twin Dolphin: Montage Los Cabos. Chileno Bay: Auberge Chileno Bay. Diamante: huéspedes y socios. Palmilla: huéspedes de One&Only, en el nueve Arroyo durante la renovación de 2026."],
+  ["Abiertos al público", CAN_PLAY[0][1], "Oleada: sujeto a disponibilidad para jugadores externos. Cabo Real: cerrado por renovación (fecha de reapertura [VERIFICAR])."],
+  ["Huéspedes de hotel", CAN_PLAY[1][1], "Quivira: Pueblo Bonito Oceanfront. Twin Dolphin: Montage Los Cabos. Chileno Bay: Auberge Chileno Bay. Diamante: huéspedes y socios. Palmilla: socios y huéspedes registrados de One&Only, en el nueve Arroyo, el único abierto durante la renovación."],
   ["Solo socios", CAN_PLAY[2][1], "Socios e invitados de socios."],
 ];
 
@@ -130,10 +130,10 @@ const Newsletter = ({ id, es }) => {
 const faqEs = (start) => GUIDE_ES.faqs[GUIDE.faqs.findIndex(([q]) => q.startsWith(start))];
 const BEST_ES = noGD(faqEs("Which is the best course")[1]);
 const FAQS_ES_USD = [
-  ["¿Qué campos de golf puedo jugar en Los Cabos?", `${ACCESS_ES} Abiertos al público: Solmar, Cabo del Sol Course, Puerto Los Cabos, Club Campestre, Cabo Real y Oleada (sujeto a disponibilidad). Huéspedes de hotel: Quivira, Twin Dolphin, Chileno Bay, Diamante Dunes, El Cardonal y Palmilla, donde los huéspedes de One&Only juegan el nueve Arroyo durante la renovación de 2026. Solo socios: Cove Club y El Dorado.`],
+  ["¿Qué campos de golf puedo jugar en Los Cabos?", `${ACCESS_ES} Abiertos al público: Solmar, Cabo del Sol Course, Puerto Los Cabos, Club Campestre y Oleada (sujeto a disponibilidad); Cabo Real está cerrado por renovación (fecha de reapertura [VERIFICAR]). Huéspedes de hotel: Quivira, Twin Dolphin, Chileno Bay, Diamante Dunes, El Cardonal y Palmilla, donde los socios y huéspedes registrados de One&Only juegan el nueve Arroyo, el único abierto durante la renovación. Solo socios: Cove Club y El Dorado.`],
   ["¿Cuál es el mejor campo de Los Cabos?", BEST_ES],
   faqEs("What is the best time"),
-  ["¿Cuánto cuesta una ronda de golf cerca de los resorts de lujo en Los Cabos?", "Los green fees van de $260 en Cabo Real y Club Campestre San José a $700 en Twin Dolphin, con caddie incluido. Quivira publica $360–$465 de octubre a mayo y $306–$395 de junio a septiembre, con carrito, área de práctica y comida incluidos. Green fees de 2026, confirmados por escrito antes de reservar."],
+  ["¿Cuánto cuesta una ronda de golf cerca de los resorts de lujo en Los Cabos?", "Los green fees van de $260 en Club Campestre San José a $700 en Twin Dolphin, con caddie incluido. Quivira publica $360–$465 de octubre a mayo y $306–$395 de junio a septiembre, con carrito, área de práctica y comida incluidos. Green fees de 2026, confirmados por escrito antes de reservar."],
   faqEs("How do I get access"),
   faqEs("Do I need to bring"),
   ["¿Cómo llego a los campos de golf?", GUIDE_ES.logistics[1][1]],
@@ -142,7 +142,7 @@ const FAQS_ES_USD = [
   faqEs("Are the courses walkable"),
   [faqEs("Why do so many golfers choose")[0], noGD(faqEs("Why do so many golfers choose")[1]).replace(/^[^.]*\b10\b[^.]*México\.\s/, "")],
   [faqEs("What are the best golf courses in Cabo San Lucas")[0], noGD(faqEs("What are the best golf courses in Cabo San Lucas")[1])],
-  ["¿Cuánto cuesta un viaje de golf a Los Cabos?", "Las variables principales son el hotel y los campos que elijas. Los green fees van de $260 en Cabo Real y Club Campestre San José a $700 en Twin Dolphin, con caddie incluido. Green fees de 2026, confirmados por escrito antes de reservar.", { href: "/destinations/los-cabos/golf-packages", label: "Paquetes de golf en Los Cabos" }],
+  ["¿Cuánto cuesta un viaje de golf a Los Cabos?", "Las variables principales son el hotel y los campos que elijas. Los green fees van de $260 en Club Campestre San José a $700 en Twin Dolphin, con caddie incluido. Green fees de 2026, confirmados por escrito antes de reservar.", { href: "/destinations/los-cabos/golf-packages", label: "Paquetes de golf en Los Cabos" }],
 ];
 const FAQS_ES = FAQS_ES_USD.map(([q, a, more]) => [q, toMXN(a), more].filter(Boolean));
 

@@ -13,9 +13,9 @@ const PAINS = [
   ["The one-size-fits-all trap.", "A 36-hole crew and a relaxed vacation group need different trips. Booked from afar, you get leftover tee times that don't fit how you play."],
 ];
 const FIXES = [
-  ["Tour-level execution.", "Curated by Pablo, a professional tour player manager: tournament coordination for your private group trip."],
+  ["Tour-level execution.", "Curated by Pablo, a former sports agent who worked five years inside PGA Tour and LIV Golf events: tournament coordination for your private group trip."],
   ["One unified itinerary.", "Tee times, lodging, transfers and dinners, locked into a single schedule."],
-  ["One link, transparent pricing.", "No spreadsheets. Every golfer sees the full trip and their exact share."],
+  ["Transparent pricing.", "No spreadsheets. We split the costs per golfer so everyone knows their share."],
   ["Curated luxury access.", "Preferred resort rates with VIP amenities, plus vetted private villas and estates."],
 ];
 const DAYS = [
@@ -50,7 +50,7 @@ const RLanding = () => {
           <h1 className="r-title text-[32px] md:text-[52px] max-w-[900px]">Curated Los Cabos Golf.</h1>
           <p className="r-body text-[16px] md:text-[18px]">You Play, We Perfect Every Detail.</p>
           <Btn id="hero" light />
-          <p className="text-[12px] opacity-85">100% bespoke · Free, no commitment · Verified Tour Manager credentials</p>
+          <p className="text-[12px] opacity-85">100% bespoke · Free, no commitment · Planned by a golf insider</p>
         </div>
       </PhotoHero>
 
@@ -76,7 +76,7 @@ const RLanding = () => {
         </ul>
         <figure className="flex items-center gap-4 mt-2 border-t border-[rgba(30,57,43,0.2)] pt-5">
           <img src="/media/team/pablo-card.jpg" alt="Pablo De La Mora's 2024 PGA TOUR credential as a player manager" loading="lazy" className="w-20 h-auto" />
-          <figcaption className="r-body text-[13px]"><strong className="font-semibold text-[var(--r-green)]">Verified experience.</strong> Backed by Pablo&rsquo;s 2024 professional tour player manager credential.</figcaption>
+          <figcaption className="r-body text-[13px]"><strong className="font-semibold text-[var(--r-green)]">Verified experience.</strong> Backed by Pablo&rsquo;s five years as a sports agent inside PGA Tour, LIV Golf, LPGA and WTA events.</figcaption>
         </figure>
       </Split>
 
@@ -101,7 +101,7 @@ const RLanding = () => {
       <section id="ad-partners" className="px-6 pb-[100px]">
         <div className="max-w-[640px] mx-auto text-center flex flex-col items-center gap-5">
           <h2 className="r-title text-[22px] md:text-[26px] text-[var(--r-green)]">Transparent, protected billing.</h2>
-          <p className="r-body">Each golfer pays their own share and has their own space to see it, and the whole group sees the full trip in one place. Hotels and villas are booked through our registered host agency partners, billed by each property and confirmed in your name. We coordinate every payment, tee times included.</p>
+          <p className="r-body">We split the costs per golfer so everyone knows their share, and we share the full trip plan with the whole group. Hotels and villas are booked through our registered host agency partners, billed by each property and confirmed in your name. We coordinate every payment, tee times included.</p>
           <p className="r-body text-[13px] text-[var(--r-ink-soft)]">Every price is confirmed in writing before you book.</p>
         </div>
       </section>
