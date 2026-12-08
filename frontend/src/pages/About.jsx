@@ -14,7 +14,7 @@ const About = () => {
   useSeo({
     title: "About Us: Pablo De La Mora & José Islas | GOLF° IN MEXICO°",
     description:
-      "GOLF° IN MEXICO° is run by Pablo De La Mora, a sports agent with five years inside PGA Tour, LIV Golf, LPGA and WTA events, and José Islas, a professional golfer with four Mexican Tour wins. We help golfers play Mexico's best: curated trips around the top courses, authentic local experiences and the best value for every group.",
+      "GOLF° IN MEXICO° is run by Pablo De La Mora, a sports agent with five years inside PGA Tour, LIV Golf, LPGA and WTA events, and José Islas, a professional golfer and PGA Tour Americas winner [VERIFICAR]. We help golfers play Mexico's best: curated trips around the top courses, authentic local experiences and the best value for every group.",
     canonical: "/about",
     jsonLd: [
       orgSchema(),
@@ -141,7 +141,7 @@ const About = () => {
             <h3 className="font-display font-normal text-[var(--c-text)] text-2xl mb-2">José Islas</h3>
             <p className="font-display italic text-[var(--c-gold)] text-base mb-4">Co-founder · the player</p>
             <p className="font-body font-light text-[var(--c-text-mid)] text-[15px] md:text-base leading-[1.75]">
-              A professional golfer with four wins on the Mexican Tour, three PGA TOUR starts and one Korn Ferry Tour start. He played two
+              A professional golfer and PGA Tour Americas winner [VERIFICAR], with three PGA TOUR starts [VERIFICAR] and one Korn Ferry Tour start. He played two
               World Amateur Team Championships, two Latin American Amateurs and two US Amateurs. José knows which Mexican courses are worth the trip.
             </p>
           </article>
@@ -162,7 +162,7 @@ const About = () => {
           {[
             { t: "Pick a trip we curated", d: "Browse trips Pablo and José put together for groups: the stay, the courses and the price per golfer, taxes included. Change the golfers, nights and room, and the price follows." },
             { t: "Get your quote in 36 hours", d: "Request a quote for up to three trips at once. Pablo confirms availability with the hotel and the clubs, then sends a written proposal with the final price. Nothing is paid on this site." },
-            { t: "Hotels at the hotel's own rate", d: "We are an independent Fora Travel advisor: your stay is booked through Fora at the hotel's published rate, often with perks like breakfast or resort credit, and the hotel charges you directly." },
+            { t: "Hotels at the hotel's own rate", d: "Your stay is booked through our travel-agency partner at the hotel's published rate, often with perks like breakfast or resort credit, and the hotel charges you directly." },
             { t: "GIM Concierge, $100 per golfer", d: "Our planning service: every tee time booked, the trip sequenced, one contact until you are home. Non-golfers are free. If your first 36 hours aren't what we planned, we refund the fee in full." },
           ].map((s, i) => (
             <li key={s.t} className="border-t border-[var(--c-gold)]/40 pt-6">
