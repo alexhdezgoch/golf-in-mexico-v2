@@ -554,7 +554,7 @@ const CANCUN = {
 
   costsLabel: "Step 5",
   costsH2Pre: "What it costs:",
-  costsH2Em: "green fees, course by course.",
+  costsH2Em: "the lowest and highest all-in.",
   costsIntro: "Per player, 18 holes, published by each course or the hotel that sells it. Twilight and hotel-guest rates are lower.",
   // Checked December 7, 2026 (guide v3, step 5). PGA Riviera Maya, Gran Coyote and Moon Palace confirmed with the clubs.
   feeTable: [
