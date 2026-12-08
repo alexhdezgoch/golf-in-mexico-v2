@@ -26,22 +26,25 @@ export const GuideOverview = ({ id = "overview", label, pre, em, paragraphs = []
   ) : null;
 
 /** What moves the price: heading, the guide's intro line and its callouts side by side. */
-export const GuideCosts = ({ id = "costs", label, pre, em, intro, callouts = [], link }) =>
-  callouts.length ? (
+export const GuideCosts = ({ id = "costs", label, pre, em, intro, callouts = [], link, children }) =>
+  callouts.length || children ? (
     <section id={id} data-testid="guide-costs" className="px-5 md:px-10 py-[100px] bg-[var(--r-cream-2)] scroll-mt-24">
       <div className="max-w-[1100px] mx-auto flex flex-col gap-10">
         <div className="max-w-[760px] flex flex-col gap-5">
           <Heading label={label} pre={pre} em={em} />
           {intro && <p className="r-body text-[16px]">{intro}</p>}
         </div>
-        <div className="grid gap-10 md:grid-cols-2">
-          {callouts.map(([t, b]) => (
-            <div key={t} className={`flex flex-col gap-2 ${rule}`}>
-              <h3 className="r-title text-[16px] text-[var(--r-green)]">{t}</h3>
-              <p className="r-body text-[15px]">{b}</p>
-            </div>
-          ))}
-        </div>
+        {callouts.length > 0 && (
+          <div className="grid gap-10 md:grid-cols-2">
+            {callouts.map(([t, b]) => (
+              <div key={t} className={`flex flex-col gap-2 ${rule}`}>
+                <h3 className="r-title text-[16px] text-[var(--r-green)]">{t}</h3>
+                <p className="r-body text-[15px]">{b}</p>
+              </div>
+            ))}
+          </div>
+        )}
+        {children}
         {link}
       </div>
     </section>
