@@ -130,7 +130,12 @@ export const useRailWheel = (ref) => {
         accX += dx; accY += dy;
         if (Math.hypot(accX, accY) >= AXIS_SLOP) axis = Math.abs(accX) > Math.abs(accY) ? "x" : "y";
       }
-      if (axis !== "x") return; // undecided or down: Lenis scrolls the page, the rail stays put
+      if (axis !== "x") {
+        // Undecided or down: Lenis scrolls the page and the rail stays put. Lenis ignores an event with no vertical part
+        // (trackpads send some mid-swipe), so the browser would slide the rail and its snap would jump a card: drop it.
+        if (dx && !dy) e.preventDefault();
+        return;
+      }
       e.preventDefault();
       stopSpring(); // grabbing a settling rail continues from where it is
       el.dataset.railLock = "x";
