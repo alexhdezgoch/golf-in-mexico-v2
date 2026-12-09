@@ -69,9 +69,89 @@ export const SectionIntro = ({ title, children, link, as = "h2" }) => {
 };
 
 /* Row of cards with a thin progress line underneath (Reverie's journeys and destinations). */
+/* Wheel and trackpad on a rail (2026-12-09). Before, Lenis judged every wheel event on its own: during a vertical
+   trackpad swipe the few events that came out more sideways than down went to the browser, which moved the page
+   while Lenis kept animating it, so the page slipped up and down over a rail. Now each gesture picks one axis in
+   its first ~10px and keeps it to the end: down is Lenis's alone and the rail stays put; sideways is the rail's
+   alone, 1:1 with the fingers (the macOS momentum included), the page stays put and the ends do not pull it.
+   When the gesture stops, the rail settles on the nearest card with a critically damped spring that starts at the
+   gesture's speed. Touch keeps the native scroll (Lenis is off there); reduced motion lands on the card at once.
+   App.js tells Lenis to skip a rail while data-rail-lock="x". */
+const GESTURE_GAP = 180; // ms without wheel events that ends a gesture
+const AXIS_SLOP = 10; // px of travel before the axis is chosen
+const SETTLE_AFTER = 120; // ms after the last sideways event before the rail settles
+const RESPONSE = 0.35; // s, spring response (damping 1.0: no overshoot)
+
+export const useRailWheel = (ref) => {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let axis = null, accX = 0, accY = 0, last = 0, lastX = 0, settleTimer = 0, raf = 0, vx = 0;
+
+    const stopSpring = () => { cancelAnimationFrame(raf); raf = 0; };
+    const unlock = () => { delete el.dataset.railLock; el.style.scrollSnapType = ""; };
+    // Card starts the rail can rest on, plus its far end (the last cards cannot reach the start).
+    const stops = () => {
+      const max = el.scrollWidth - el.clientWidth;
+      const pad = parseFloat(getComputedStyle(el).scrollPaddingLeft) || 0;
+      const box = el.getBoundingClientRect().left;
+      const list = [...el.children].map((c) => Math.min(max, Math.max(0, c.getBoundingClientRect().left - box + el.scrollLeft - pad)));
+      return [...list, max];
+    };
+    const settle = () => {
+      const from = el.scrollLeft;
+      const target = stops().reduce((a, b) => (Math.abs(b - from) < Math.abs(a - from) ? b : a), from);
+      if (reduce.matches || Math.abs(target - from) < 1) { el.scrollLeft = target; unlock(); return; }
+      const w = (2 * Math.PI) / RESPONSE;
+      let x = from, v = vx, t0 = performance.now();
+      const step = (now) => {
+        const dt = Math.min(0.032, (now - t0) / 1000);
+        t0 = now;
+        v += (-w * w * (x - target) - 2 * w * v) * dt; // critically damped spring
+        x += v * dt;
+        el.scrollLeft = x;
+        if (Math.abs(x - target) < 0.5 && Math.abs(v) < 8) { el.scrollLeft = target; raf = 0; unlock(); return; }
+        raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    };
+
+    const onWheel = (e) => {
+      if (e.ctrlKey) return; // pinch zoom
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? el.clientWidth : 1;
+      // A mouse wheel with Shift scrolls sideways on Windows (deltaY only).
+      const dx = (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * unit;
+      const dy = (e.shiftKey && !e.deltaX ? 0 : e.deltaY) * unit;
+      const now = performance.now();
+      if (now - last > GESTURE_GAP) { axis = null; accX = 0; accY = 0; }
+      last = now;
+      if (!axis) {
+        accX += dx; accY += dy;
+        if (Math.hypot(accX, accY) >= AXIS_SLOP) axis = Math.abs(accX) > Math.abs(accY) ? "x" : "y";
+      }
+      if (axis !== "x") return; // undecided or down: Lenis scrolls the page, the rail stays put
+      e.preventDefault();
+      stopSpring(); // grabbing a settling rail continues from where it is
+      el.dataset.railLock = "x";
+      el.style.scrollSnapType = "none";
+      const dt = Math.max(8, lastX ? now - lastX : 16) / 1000;
+      lastX = now;
+      vx = 0.7 * (dx / dt) + 0.3 * vx; // smoothed release speed for the spring
+      el.scrollLeft += dx;
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(() => { lastX = 0; settle(); }, SETTLE_AFTER);
+    };
+
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => { el.removeEventListener("wheel", onWheel); clearTimeout(settleTimer); stopSpring(); unlock(); };
+  }, [ref]);
+};
+
 export const CardRail = ({ label, children }) => {
   const ref = useRef(null);
   const [p, setP] = useState(0);
+  useRailWheel(ref);
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
@@ -82,7 +162,7 @@ export const CardRail = ({ label, children }) => {
   }, []);
   return (
     <div>
-      <div ref={ref} data-lenis-prevent-horizontal role="list" aria-label={label} className="flex gap-[30px] overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory scrollbar-hide px-5 md:px-[80px] scroll-px-5 md:scroll-px-[80px]">
+      <div ref={ref} role="list" aria-label={label} className="flex gap-[30px] overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory scrollbar-hide px-5 md:px-[80px] scroll-px-5 md:scroll-px-[80px]">
         {children}
       </div>
       <div aria-hidden="true" className="mx-auto mt-14 w-[180px] h-[2px] bg-[rgba(30,57,43,0.15)]">
