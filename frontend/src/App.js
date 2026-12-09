@@ -442,6 +442,8 @@ function App() {
       smoothWheel: true,
       wheelMultiplier: 1,
       touchMultiplier: 1.4,
+      // A card rail owns a sideways gesture once it has locked to it (CardRail in components/reverie/R.jsx, 2026-12-09).
+      prevent: (node) => node.dataset?.railLock === "x",
     });
     window.__lenis = lenis;
 
