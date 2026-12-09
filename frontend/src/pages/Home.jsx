@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useSeo, orgSchema, webSiteSchema } from "@/hooks/useSeo";
 import { DESTINATIONS, CONCIERGE_CALL_URL, START_PLANNING_URL } from "@/data/siteNav";
 import { useLang, localize, altLinks, placeLabel, cdmx } from "@/i18n";
+import { useRailWheel } from "@/components/reverie/R";
 
 /* The home in Spanish (user, 2026-11-16): the same blocks, the production copy in Spanish. Names of trips, hotels and
    places stay as they are. */
@@ -42,6 +43,7 @@ const SectionIntro = ({ title, children, link }) => (
 const CardRail = ({ label, children }) => {
   const ref = useRef(null);
   const [p, setP] = useState(0);
+  useRailWheel(ref); // one axis per wheel gesture, so the page does not slip over the rail (2026-12-09)
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
@@ -52,7 +54,7 @@ const CardRail = ({ label, children }) => {
   }, []);
   return (
     <div>
-      <div ref={ref} data-lenis-prevent-horizontal role="list" aria-label={label} className="flex gap-[30px] overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory scrollbar-hide px-5 md:px-[80px] scroll-px-5 md:scroll-px-[80px]">
+      <div ref={ref} role="list" aria-label={label} className="flex gap-[30px] overflow-x-auto overflow-y-hidden overscroll-x-contain snap-x snap-mandatory scrollbar-hide px-5 md:px-[80px] scroll-px-5 md:scroll-px-[80px]">
         {children}
       </div>
       <div aria-hidden="true" className="mx-auto mt-14 w-[180px] h-[2px] bg-[rgba(30,57,43,0.15)]">
