@@ -87,7 +87,7 @@ export const useRailWheel = (ref) => {
     const el = ref.current;
     if (!el) return undefined;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let axis = null, accX = 0, accY = 0, flipY = 0, last = 0, lastX = 0, settleTimer = 0, raf = 0, vx = 0;
+    let axis = null, accX = 0, accY = 0, flipY = 0, flipDy = 0, last = 0, lastX = 0, settleTimer = 0, raf = 0, vx = 0;
 
     const stopSpring = () => { cancelAnimationFrame(raf); raf = 0; };
     const unlock = () => { delete el.dataset.railLock; el.style.scrollSnapType = ""; };
@@ -125,7 +125,7 @@ export const useRailWheel = (ref) => {
       const dx = (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * unit;
       const dy = (e.shiftKey && !e.deltaX ? 0 : e.deltaY) * unit;
       const now = performance.now();
-      if (now - last > GESTURE_GAP) { axis = null; accX = 0; accY = 0; flipY = 0; }
+      if (now - last > GESTURE_GAP) { axis = null; accX = 0; accY = 0; flipY = 0; flipDy = 0; }
       last = now;
       if (!axis) {
         accX += dx; accY += dy;
@@ -134,9 +134,17 @@ export const useRailWheel = (ref) => {
       // A sideways swipe keeps sending momentum events for about a second; a swipe down started inside them would join
       // the sideways gesture and the page would not move. Clearly vertical travel hands the gesture to the page.
       if (axis === "x") {
-        if (Math.abs(dy) > Math.abs(dx) * 1.5) flipY += Math.abs(dy);
-        else if (Math.abs(dx) >= Math.abs(dy)) flipY = 0;
-        if (flipY >= AXIS_SLOP) { axis = "y"; flipY = 0; clearTimeout(settleTimer); lastX = 0; settle(); }
+        if (Math.abs(dy) > Math.abs(dx) * 1.5) { flipY += Math.abs(dy); flipDy += dy; }
+        else if (Math.abs(dx) >= Math.abs(dy)) { flipY = 0; flipDy = 0; }
+        if (flipY >= AXIS_SLOP) {
+          axis = "y";
+          clearTimeout(settleTimer); lastX = 0; settle();
+          // The page gets the travel it waited for, so the switch has no catch (this event follows through Lenis).
+          const lenis = window.__lenis;
+          // Same call Lenis makes for a wheel event, so its target moves now and this event adds on top.
+          if (lenis && flipDy - dy) lenis.scrollTo(lenis.targetScroll + flipDy - dy, { programmatic: false, lerp: lenis.options.lerp, duration: lenis.options.duration, easing: lenis.options.easing });
+          flipY = 0; flipDy = 0;
+        }
       }
       if (axis !== "x") {
         // Undecided or down: Lenis scrolls the page and the rail stays put. Lenis ignores an event with no vertical part
