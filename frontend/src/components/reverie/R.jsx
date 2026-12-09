@@ -87,7 +87,7 @@ export const useRailWheel = (ref) => {
     const el = ref.current;
     if (!el) return undefined;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let axis = null, accX = 0, accY = 0, last = 0, lastX = 0, settleTimer = 0, raf = 0, vx = 0;
+    let axis = null, accX = 0, accY = 0, flipY = 0, last = 0, lastX = 0, settleTimer = 0, raf = 0, vx = 0;
 
     const stopSpring = () => { cancelAnimationFrame(raf); raf = 0; };
     const unlock = () => { delete el.dataset.railLock; el.style.scrollSnapType = ""; };
@@ -100,6 +100,7 @@ export const useRailWheel = (ref) => {
       return [...list, max];
     };
     const settle = () => {
+      delete el.dataset.railLock; // Lenis gets the wheel back as soon as the fingers stop pushing the rail
       const from = el.scrollLeft;
       const target = stops().reduce((a, b) => (Math.abs(b - from) < Math.abs(a - from) ? b : a), from);
       if (reduce.matches || Math.abs(target - from) < 1) { el.scrollLeft = target; unlock(); return; }
@@ -124,11 +125,18 @@ export const useRailWheel = (ref) => {
       const dx = (e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX) * unit;
       const dy = (e.shiftKey && !e.deltaX ? 0 : e.deltaY) * unit;
       const now = performance.now();
-      if (now - last > GESTURE_GAP) { axis = null; accX = 0; accY = 0; }
+      if (now - last > GESTURE_GAP) { axis = null; accX = 0; accY = 0; flipY = 0; }
       last = now;
       if (!axis) {
         accX += dx; accY += dy;
         if (Math.hypot(accX, accY) >= AXIS_SLOP) axis = Math.abs(accX) > Math.abs(accY) ? "x" : "y";
+      }
+      // A sideways swipe keeps sending momentum events for about a second; a swipe down started inside them would join
+      // the sideways gesture and the page would not move. Clearly vertical travel hands the gesture to the page.
+      if (axis === "x") {
+        if (Math.abs(dy) > Math.abs(dx) * 1.5) flipY += Math.abs(dy);
+        else if (Math.abs(dx) >= Math.abs(dy)) flipY = 0;
+        if (flipY >= AXIS_SLOP) { axis = "y"; flipY = 0; clearTimeout(settleTimer); lastX = 0; settle(); }
       }
       if (axis !== "x") {
         // Undecided or down: Lenis scrolls the page and the rail stays put. Lenis ignores an event with no vertical part
