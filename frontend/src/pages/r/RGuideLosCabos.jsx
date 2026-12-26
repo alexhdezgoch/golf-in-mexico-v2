@@ -54,7 +54,7 @@ const ANSWER_ES_USD = "Los Cabos tiene 18 campos de campeonato en operación, y 
 const ANSWER_ES = toMXN(ANSWER_ES_USD);
 const ACCESS_ES = "El acceso privado aquí funciona por dos caminos: hospedarte en el hotel correcto o conocer al socio correcto. La forma más rápida de entrar es reservar el resort que le corresponde.";
 const CAN_PLAY_ES = [
-  ["Abiertos al público", CAN_PLAY[0][1], "Oleada: sujeto a disponibilidad para jugadores externos. Cabo Real: cerrado por renovación (fecha de reapertura [VERIFICAR])."],
+  ["Abiertos al público", CAN_PLAY[0][1], "Oleada: sujeto a disponibilidad para jugadores externos. Cabo Real: cerrado por renovación (reapertura prevista para finales de 2027, como club privado para socios)."],
   ["Huéspedes de hotel", CAN_PLAY[1][1], "Quivira: Pueblo Bonito Oceanfront. Twin Dolphin: Montage Los Cabos. Chileno Bay: Auberge Chileno Bay. Diamante: huéspedes y socios. Palmilla: socios y huéspedes registrados de One&Only, en el nueve Arroyo, el único abierto durante la renovación."],
   ["Solo socios", CAN_PLAY[2][1], "Socios e invitados de socios."],
 ];
@@ -99,7 +99,7 @@ const Newsletter = ({ id, es }) => {
 const faqEs = (start) => GUIDE_ES.faqs[GUIDE.faqs.findIndex(([q]) => q.startsWith(start))];
 const BEST_ES = noGD(faqEs("Which is the best course")[1]);
 const FAQS_ES_USD = [
-  ["¿Qué campos de golf puedo jugar en Los Cabos?", `${ACCESS_ES} Abiertos al público: Solmar, Cabo del Sol Course, Puerto Los Cabos, Club Campestre y Oleada (sujeto a disponibilidad); Cabo Real está cerrado por renovación (fecha de reapertura [VERIFICAR]). Huéspedes de hotel: Quivira, Twin Dolphin, Chileno Bay, Diamante Dunes, El Cardonal y Palmilla, donde los socios y huéspedes registrados de One&Only juegan el nueve Arroyo, el único abierto durante la renovación. Solo socios: Cove Club y El Dorado.`],
+  ["¿Qué campos de golf puedo jugar en Los Cabos?", `${ACCESS_ES} Abiertos al público: Solmar, Cabo del Sol Course, Puerto Los Cabos, Club Campestre y Oleada (sujeto a disponibilidad); Cabo Real está cerrado por renovación (reapertura prevista para finales de 2027, como club privado para socios). Huéspedes de hotel: Quivira, Twin Dolphin, Chileno Bay, Diamante Dunes, El Cardonal y Palmilla, donde los socios y huéspedes registrados de One&Only juegan el nueve Arroyo, el único abierto durante la renovación. Solo socios: Cove Club y El Dorado.`],
   ["¿Cuál es el mejor campo de Los Cabos?", BEST_ES],
   faqEs("What is the best time"),
   ["¿Cuánto cuesta una ronda de golf cerca de los resorts de lujo en Los Cabos?", "Los green fees van de $260 en Club Campestre San José a $700 en Twin Dolphin, con caddie incluido. Quivira publica $360–$465 de octubre a mayo y $306–$395 de junio a septiembre, con carrito, área de práctica y comida incluidos. Green fees de 2026, confirmados por escrito antes de reservar."],

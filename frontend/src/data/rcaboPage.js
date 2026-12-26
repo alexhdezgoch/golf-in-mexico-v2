@@ -13,7 +13,7 @@ export const DESCRIPTION = "Tiger Woods's El Cardonal and the dunes at Diamante,
 export const FACTS = [["Courses", "18 active · 5 under construction"], ["Green fees", "$260 – $700 per round"], ["Best months", "October – May"]];
 
 export const CAN_PLAY = [
-  ["Open to visitors", ["Solmar Golf Links", "Cabo del Sol Course", "Puerto Los Cabos", "Club Campestre San José", "Oleada Golf Links"], "Oleada: subject to outside-player availability. Cabo Real: closed for renovation (reopening date [VERIFICAR])."],
+  ["Open to visitors", ["Solmar Golf Links", "Cabo del Sol Course", "Puerto Los Cabos", "Club Campestre San José", "Oleada Golf Links"], "Oleada: subject to outside-player availability. Cabo Real: closed for renovation (expected to reopen in late 2027 as a members-only club)."],
   ["Hotel guests", ["Quivira", "Twin Dolphin", "Chileno Bay", "Diamante Dunes", "El Cardonal", "Palmilla"], "Quivira: Pueblo Bonito Oceanfront. Twin Dolphin: Montage Los Cabos. Chileno Bay: Auberge Chileno Bay. Diamante: guests and members. Palmilla: members and registered One&Only guests, on the Arroyo nine, the only nine open during the renovation."],
   ["Members only", ["Cove Club", "El Dorado"], "Members and member-sponsored guests."],
 ];
@@ -23,7 +23,7 @@ export const ACCESS = "Private access here works on two routes: stay at the righ
 export const WHEN = faq("What is the best time")[1];
 
 export const FAQS = [
-  ["Which golf courses in Los Cabos can I play?", `${ACCESS} Open to visitors: Solmar, Cabo del Sol Course, Puerto Los Cabos, Club Campestre and Oleada (subject to availability); Cabo Real is closed for renovation (reopening date [VERIFICAR]). Hotel guests: Quivira, Twin Dolphin, Chileno Bay, Diamante Dunes, El Cardonal and Palmilla, where members and registered One&Only guests play the Arroyo nine, the only nine open during the renovation. Members only: Cove Club and El Dorado.`],
+  ["Which golf courses in Los Cabos can I play?", `${ACCESS} Open to visitors: Solmar, Cabo del Sol Course, Puerto Los Cabos, Club Campestre and Oleada (subject to availability); Cabo Real is closed for renovation (expected to reopen in late 2027 as a members-only club). Hotel guests: Quivira, Twin Dolphin, Chileno Bay, Diamante Dunes, El Cardonal and Palmilla, where members and registered One&Only guests play the Arroyo nine, the only nine open during the renovation. Members only: Cove Club and El Dorado.`],
   ["Which is the best course in Los Cabos?", BEST],
   faq("What is the best time"),
   ["How much does a round of golf cost near luxury resorts in Los Cabos?", "Green fees range from $260 at Club Campestre San José to $700 at Twin Dolphin, caddie included. Quivira publishes $360–$465 from October to May and $306–$395 from June to September, with cart, practice facility and food included. Green fees as of 2026, confirmed in writing before you book."],
