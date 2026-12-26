@@ -2,7 +2,7 @@
  "amanali-country-club": {
   "name": "Amanali",
   "design": "Schmidt-Curley Golf Design",
-  "fee": "$276 [VERIFICAR]",
+  "fee": "About $276 (on request)",
   "access": "Private (access by prior arrangement)",
   "note": "Schmidt & Curley designed the layout on the banks of a lake in Tepeji del Río — zigzagging through canyons and cactus with panoramic lake views from most holes. Bermuda fairways, Bent Grass greens, 7,400 yards that would play closer to 8,200 at sea level once the altitude advantage is removed. A resort development surrounds the course, with the clubhouse designed by Legorreta Arquitectos. 50 minutes from Polanco — the best day-trip course in the CDMX corridor for golfers without a local membership.",
   "standout": "Canyon and lake routing — no two holes share the same terrain type. The back nine plays harder than the front."
@@ -10,7 +10,7 @@
  "bajamar-ocean-front-golf-resort": {
   "name": "Bajamar Ocean Front Golf Resort",
   "design": "Percy Clifford",
-  "fee": "$180 [VERIFICAR]",
+  "fee": "$168 Mon–Thu · $211 Fri–Sun (incl. cart)",
   "access": "Resort (open to the public by reservation)",
   "note": "Twenty-seven holes on the Pacific north of Ensenada, Baja California: the Lagos, Vista and Oceano nines, the last one along the cliffs.",
   "standout": ""
@@ -18,7 +18,7 @@
  "bosque-real-country-club": {
   "name": "Bosque Real",
   "design": "Robert von Hagge",
-  "fee": "$350 [VERIFICAR]",
+  "fee": "About $350 (on request)",
   "access": "Private: you play with a member. Confirmation needed",
   "note": "One of the longest courses in Mexico at 7,552 yards — and at altitude, every yard plays significantly easier than on the card thanks to the thinner air. Translated to sea level, this would be a brutal championship layout closer to 8,400 yards. Von Hagge's 18-hole design winds through mountain terrain with a river, canyons, ponds, and multiple lakes. Earned the LPGA MasterCard Classic from 2005 to 2009. Lorena Ochoa played here. Louise Friberg closed with a 65 to win here in 2008. A 9-hole executive course by Gary Nicklaus opened in 2008 alongside the championship layout. 15 km west of CDMX in Huixquilucan — 20 minutes from Santa Fe on a clear day. Some public booking available on weekdays with advance coordination.",
   "standout": "#18 — par 5, 624 yards from the tips. The longest hole on the course."
@@ -58,7 +58,7 @@
  "club-de-golf-avandaro": {
   "name": "Club de Golf Avándaro",
   "design": "Percy Clifford",
-  "fee": "$276 [VERIFICAR]",
+  "fee": "About $276",
   "access": "Semi-private / resort",
   "note": "The oldest resort course near Mexico City still in operation. Percy Clifford's 1959 design sits inside the Avandaro Golf & Spa Resort — 200 hectares of forested resort in Valle de Bravo, the lakeside town 90 minutes west of the capital. Flat, harmoniously set into pine forest, with water hazards, doglegs, and strategic bunkers that make it interesting across skill levels. The draw is not the design — it is the setting. Valle de Bravo is one of the most beautiful weekend escapes from Mexico City: pine trees, a lake, a colonial town center, and a pace of life the capital does not offer. Closed Mondays. Handicap certificate required.",
   "standout": "The forest setting — pine tree corridors and a mountain backdrop no other course near CDMX offers."
@@ -66,7 +66,7 @@
  "club-de-golf-chapultepec": {
   "name": "Club de Golf Chapultepec",
   "design": "Willie Smith and Alex Smith",
-  "fee": "$600 [VERIFICAR]",
+  "fee": "About $600 (on request)",
   "access": "Private: by member invitation only. Confirmation needed",
   "note": "The most historically important golf course in Mexico. Designed in 1921 by U.S. Open champion Willie Smith and completed by his brother Alex; redesigned by Percy Clifford in 1972. Mexican Open host 18 times, WGC-Mexico Championship 4 times (2017–2020), LIV Golf Mexico City in 2025 and 2026. At 7,350 feet (2,240 m) above sea level, tight tree-lined fairways and undulating terrain make club selection a constant negotiation. The uphill trio of holes 15–17 is among the most demanding closing stretches in Mexican golf. Greens are small, very fast, severely sloped. Local knowledge is the differentiator. Member invitation only. No public tee times.",
   "standout": "#17 — par 3, 167 yards. Water front and left. A miss left costs a number."
@@ -74,7 +74,7 @@
  "club-de-golf-malanquin": {
   "name": "Club de Golf Malanquín",
   "design": "Steven Newgent",
-  "fee": "$146 [VERIFICAR]",
+  "fee": "About $146 (weekdays)",
   "access": "Public / semi-private",
   "note": "Tree-lined parkland course in San Miguel de Allende with kikuyu fairways, small lakes and streams.",
   "standout": ""
@@ -84,13 +84,13 @@
   "design": "Lawrence Hughes and Percy Clifford",
   "fee": "Members only",
   "access": "Private: you play with a member. Confirmation needed",
-  "note": "The most prestigious private club in Mexico. Founded in 1951 [VERIFICAR] in the Tlalpan corridor of southern CDMX, the course was designed by Lawrence Hughes and Percy Clifford — Clifford being the architect responsible for shaping a generation of Mexican golf. Tight tree-lined fairways at 2,260 meters above sea level, with downtown Mexico City visible from multiple elevated tees. Hosted the World Cup of Golf in 1958 and 1967. Member invitation only; no public tee times. The dress code, the caddie program, and the clubhouse protocol set the standard the rest of the country still measures itself against.",
+  "note": "The most prestigious private club in Mexico. Founded in 1951 in the Tlalpan corridor of southern CDMX, the course was designed by Lawrence Hughes and Percy Clifford — Clifford being the architect responsible for shaping a generation of Mexican golf. Tight tree-lined fairways at 2,260 meters above sea level, with downtown Mexico City visible from multiple elevated tees. Hosted the World Cup of Golf in 1958 and 1967. Member invitation only; no public tee times. The dress code, the caddie program, and the clubhouse protocol set the standard the rest of the country still measures itself against.",
   "standout": "Elevated tees with the CDMX skyline framing the fairway — the most photographed view in Mexican golf."
  },
  "costa-palmas-golf-club": {
   "name": "Costa Palmas Golf Club",
   "design": "Robert Trent Jones II",
-  "fee": "$300 [VERIFICAR]",
+  "fee": "$450 plus 16% tax",
   "access": "Private (Four Seasons guests and members)",
   "note": "Robert Trent Jones II links-style, walkable design on the East Cape; requires qualifying resort access.",
   "standout": ""
@@ -122,7 +122,7 @@
  "el-coral": {
   "name": "Coral",
   "design": "Robert Hugues",
-  "fee": "$100 [VERIFICAR]",
+  "fee": "About $100",
   "access": "Public",
   "note": "The 18-hole course with par-72 is perfectly incorporated into the natural surroundings of the high valley",
   "standout": ""
@@ -130,7 +130,7 @@
  "el-cortes-golf-club": {
   "name": "El Cortés Golf Club",
   "design": "Gary Player and Agustín Pizá",
-  "fee": "$270 [VERIFICAR]",
+  "fee": "About $270",
   "access": "Resort / public",
   "note": "Gary Player Signature course near La Paz with Sea of Cortez views on 17 holes.",
   "standout": ""
@@ -138,7 +138,7 @@
  "el-tamarindo-golf-course": {
   "name": "El Tamarindo Golf Course",
   "design": "David Fleming",
-  "fee": "$165 [VERIFICAR]",
+  "fee": "$267 (taxes and service included)",
   "access": "Resort (Four Seasons Resort Tamarindo)",
   "note": "David Fleming's 18-hole, par-72 course at Four Seasons Resort Tamarindo on Jalisco's Costalegre, through tropical jungle and along a rocky Pacific coastline.",
   "standout": ""
@@ -170,7 +170,7 @@
  "higuera-golf-club": {
   "name": "Higuera Golf Club",
   "design": "Greg Norman",
-  "fee": "$350 [VERIFICAR]",
+  "fee": "About $350",
   "access": "Public / resort",
   "note": "The only course in this corridor bookable without a room key. 18 holes between virgin jungle and Pacific beach. 7 links-style holes along the coast, 8 through jungle, 2 signature holes directly on the beach. The #8 green is surrounded by water on three sides. Two snack bars on the course. Open 7:30am to 3:00pm. The honest entry point to the Punta Mita golf region. Direct booking at higueragolfclub.com.",
   "standout": "#8 — peninsula green, water on three sides."
@@ -178,7 +178,7 @@
  "la-ceiba-golf-club": {
   "name": "La Ceiba (Club de Golf de Yucatán)",
   "design": "Félix Mier y Terán",
-  "fee": "$184 [VERIFICAR]",
+  "fee": "About $184",
   "access": "Public (visitors welcome daily)",
   "note": "Yucatán's first golf club, founded in 1970: a flat, walkable parkland course on the Mérida–Progreso highway, open to visitors every day. Green fee MXN 3,400 on weekdays and MXN 4,500 on weekends.",
   "standout": ""
@@ -186,7 +186,7 @@
  "madeiras-country-club": {
   "name": "Madeiras",
   "design": "Joe Finger",
-  "fee": "$154 [VERIFICAR]",
+  "fee": "$97 Tue–Fri · $151 weekends",
   "access": "Semi-private (visitors by reservation)",
   "note": "Wooded parkland course in Cuautitlán Izcalli, north of Mexico City, restored and known for its rolling, soft greens; access must be confirmed in advance.",
   "standout": ""
@@ -204,13 +204,13 @@
   "design": "Jack Nicklaus",
   "fee": "$310",
   "access": "Resort (mainly Palace Resorts guests)",
-  "note": "The first Jack Nicklaus-designed golf course in Cancun. 27 holes offering almost 11,000 yards of play across three combination 18-hole layouts: Dunes & Jungle, Jungle & Lakes, and Lakes & Dunes. All-inclusive format: golf carts with GPS, air-conditioned snack bar, pro shop, and full-service restaurant. Tee times from 6:00am. All-inclusive guests pay a $38 cart fee only [VERIFICAR] — the strongest all-inclusive value play on the corridor for golfers who plan 3+ rounds.",
+  "note": "The first Jack Nicklaus-designed golf course in Cancun. 27 holes offering almost 11,000 yards of play across three combination 18-hole layouts: Dunes & Jungle, Jungle & Lakes, and Lakes & Dunes. All-inclusive format: golf carts with GPS, air-conditioned snack bar, pro shop, and full-service restaurant. Tee times from 6:00am.",
   "standout": "Lakes nine — the toughest of the three. Native wetlands, strategically placed bunkers, and jungle corridors create a significantly harder test than the scorecard suggests."
  },
  "nauka-golf-club": {
   "name": "Nauka Golf Club",
   "design": "Tom Fazio",
-  "fee": "$750 [VERIFICAR]",
+  "fee": "About $750 (on request)",
   "access": "Private (limited access for Siari Ritz-Carlton Reserve guests)",
   "note": "920 acres. 400 memberships. One Tom Fazio course. Set against tropical jungle overlooking the Pacific. Undulating greens, challenging elevations, natural bunkering. A 9-hole short course runs alongside the championship layout for members of all levels. The community: 197-foot infinity pool, fresh seafood, firepits, a tequila room, a marina and yacht club, a wellness village, a beach racquet club. Siari, a Ritz-Carlton Reserve: 91 suites, 34 residences, five restaurants. No public access. No day-pass.",
   "standout": "Four ecosystems in 18 holes — jungle, cliff, mangrove, beach. No two consecutive holes share a view."
@@ -226,7 +226,7 @@
  "palma-real-golf-club": {
   "name": "Palma Real Golf Club",
   "design": "Robert Trent Jones Jr.",
-  "fee": "$110 [VERIFICAR]",
+  "fee": "$159 (incl. cart) · $113 after 2 PM",
   "access": "Public / resort (visitors by reservation)",
   "note": "Robert Trent Jones Jr. course in Ixtapa's hotel zone on the Pacific coast of Guerrero, with broad fairways, natural lakes with resident crocodiles and stands of coconut palms.",
   "standout": ""
@@ -298,7 +298,7 @@
  "rancho-avandaro-golf-club": {
   "name": "Rancho Avándaro",
   "design": "Par 72",
-  "fee": "$276 [VERIFICAR]",
+  "fee": "About $276 (on request)",
   "access": "Semi-private (gated residential community; access to be confirmed)",
   "note": "Mountain course routed through pines inside the Rancho Avándaro residential community, with holes that climb, drop and play blind; a different course from Club de Golf Avándaro.",
   "standout": ""
@@ -346,7 +346,7 @@
  "vidanta-nayar-course": {
   "name": "Nayar Course",
   "design": "Jack Nicklaus",
-  "fee": "$249 [VERIFICAR]",
+  "fee": "About $249",
   "access": "Resort (open to the public by reservation; caddie required)",
   "note": "Jack Nicklaus par-70 championship course with seven lakes, 49 bunkers and ocean wind; caddie service is part of the experience.",
   "standout": ""
@@ -362,7 +362,7 @@
  "vidanta-the-lakes-course": {
   "name": "The Lakes Course",
   "design": "Chet Williams (Nicklaus Design)",
-  "fee": "$75 [VERIFICAR]",
+  "fee": "About $75",
   "access": "Resort (open to the public and guests by reservation; lit for night play)",
   "note": "Ten-hole par-3 executive course with carries over lakes and bunkers, lit for night play; a round takes about two hours.",
   "standout": ""
@@ -370,9 +370,9 @@
  "vidanta-vallarta-course": {
   "name": "Vidanta Vallarta Course",
   "design": "Greg Norman",
-  "fee": "$280 [VERIFICAR]",
+  "fee": "About $280",
   "access": "Resort (Vidanta tee times subject to availability)",
-  "note": "The only active PGA Tour venue in Puerto Vallarta. Designed by Greg Norman. Host of the Mexico Open at VidantaWorld since 2022 — an official PGA Tour event awarding 500 FedEx Cup points to the winner. Jon Rahm won in 2022, Tony Finau in 2023, Jake Knapp in 2024, Brian Campbell in 2025 and Andrew Novak in 2026. The event is held each autumn; 2027 dates [VERIFICAR]. \"Renovation of the Year\" by Golf Inc. magazine in 2022. Wall-to-wall paspalum, layout winds along the Ameca River with views of the Sierra Madre. 15 lakes. 49 bunkers. The longest golf cart suspension bridge in the world — 560 feet spanning the Ameca River — connects the clubhouse to the course. Hole 10 played as the hardest hole that week in 2023 [VERIFICAR]. Open to Vidanta resort guests and public with advance booking. Caddies mandatory and paid in cash at the course (Single $28 · 2-some $45 · 3-some $56 · 4-some $67).",
+  "note": "The only PGA Tour venue in Puerto Vallarta. Designed by Greg Norman. Host of the Mexico Open at VidantaWorld from 2022 to 2026 — an official PGA Tour event awarding 500 FedEx Cup points to the winner. Jon Rahm won in 2022, Tony Finau in 2023, Jake Knapp in 2024, Brian Campbell in 2025 and Andrew Novak in 2026. The tournament isn't on the PGA Tour's 2027 schedule. \"Renovation of the Year\" by Golf Inc. magazine in 2022. Wall-to-wall paspalum, layout winds along the Ameca River with views of the Sierra Madre. 15 lakes. 49 bunkers. The longest golf cart suspension bridge in the world — 560 feet spanning the Ameca River — connects the clubhouse to the course. Hole 10, a 475-yard par 4, averaged 4.42 strokes at the 2023 Mexico Open. Open to Vidanta resort guests and public with advance booking. Caddies mandatory and paid in cash at the course (Single $28 · 2-some $45 · 3-some $56 · 4-some $67).",
   "standout": "#7 — driveable par 4 at 297 yards. Water left, bunkers right. One of the most discussed risk-reward holes on the Mexico Open schedule."
  },
  "vista-vallarta-nicklaus-course": {
@@ -386,7 +386,7 @@
  "vista-vallarta-weiskopf-course": {
   "name": "Vista Vallarta Weiskopf Course",
   "design": "Tom Weiskopf",
-  "fee": "$299 [VERIFICAR]",
+  "fee": "$289 morning · $189 midday · $119 twilight",
   "access": "Public / resort",
   "note": "The more accessible side of Vista Vallarta's double routing. Built on the property's lower west end — dense jungle, deep ravines, swift creeks. A dramatically different landscape from the Nicklaus course despite sharing the same clubhouse. Fewer blind shots and more receptive greens make it the preferred round for mixed-handicap groups. Wide fairways, natural hazards, Weiskopf's signature finesse on the par 3s. Rating: 74.7 (gold) · Slope: 138.",
   "standout": "#15 — uphill par 3 over a ravine. Multi-tiered green, bunkers on all sides. Concentration required from the tee."

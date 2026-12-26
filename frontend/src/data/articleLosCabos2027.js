@@ -14,7 +14,7 @@ export const LOS_CABOS_2027 = {
   "subtitle": "We're a golf agent and a professional golfer. We picked one winner for each kind of trip, and we'll tell you what we'd skip.",
   "excerpt": "We're a golf agent and a professional golfer. We picked one winner for each kind of trip, and we'll tell you what we'd skip.",
   "metaTitle": "Best Golf Packages in Los Cabos for 2027: Our Picks",
-  "metaDescription": "We're a golf agent and a pro golfer. Our picks for the best Los Cabos golf packages in 2027, by kind of trip. From $1,522 per person.",
+  "metaDescription": "We're a golf agent and a pro golfer. Our picks for the best Los Cabos golf packages in 2027, by kind of trip. From $1,466 per person.",
   "heroImage": "/images/journal/los-cabos-2027/hero-cabo-island-green.jpg",
   "author": {
     "name": "Pablo De La Mora",
@@ -49,7 +49,7 @@ export const LOS_CABOS_2027 = {
       "type": "statement",
       "label": "The quick answer",
       "text": "The best golf package in Los Cabos depends on the kind of trip.",
-      "more": "Our picks: Pueblo Bonito Rosé for an all-inclusive with Quivira (from $2,383 per person), Nobu Hotel Los Cabos for couples and championship golf at El Cardonal and Diamante Dunes (from $2,803), a Cocobay villa for large groups that want everything taken care of (from $1,522), and Montage Los Cabos or Chileno Bay Resort for a curated high-end trip with a private course (from $3,977). Each price covers 4 nights and 3 rounds in February 2027, checked on December 2, 2026."
+      "more": "Our picks: Pueblo Bonito Rosé for an all-inclusive with Quivira (from $2,383 per person), Nobu Hotel Los Cabos for couples and championship golf at El Cardonal and Diamante Dunes (from $2,803), a Cocobay villa for large groups that want everything taken care of (from $1,466), and Montage Los Cabos or Chileno Bay Resort for a curated high-end trip with a private course (from $3,921). Each price covers 4 nights and 3 rounds in February 2027, checked on December 2, 2026."
     },
     {
       "type": "table",
@@ -83,13 +83,13 @@ export const LOS_CABOS_2027 = {
           "Large groups, everything taken care of",
           "Villa Pentgarden, Cocobay",
           "Solmar, Oleada, Cabo del Sol",
-          "$1,522"
+          "$1,466"
         ],
         [
           "Curated high end",
           "Montage Los Cabos / Chileno Bay Resort",
           "Twin Dolphin / Chileno Bay, plus Puerto Los Cabos and Cabo del Sol",
-          "$5,038 / $3,977"
+          "$4,982 / $3,921"
         ]
       ]
     },
@@ -246,7 +246,7 @@ export const LOS_CABOS_2027 = {
       "n": "03",
       "category": "Group of 8",
       "h2": "Best for a group of 8: a villa in Cocobay",
-      "from": "$1,522",
+      "from": "$1,466",
       "image": "/media/stays/cocobay-villa/01.jpg",
       "alt": "Casa Hacienda, Cocobay",
       "caption": "Casa Hacienda, Cocobay · Photo: Cocobay",
@@ -288,24 +288,24 @@ export const LOS_CABOS_2027 = {
           "detail": "5 bedrooms, near the beach",
           "courses": "Solmar, Oleada, Cabo del Sol",
           "stayPrice": "$342",
-          "golf": "$1,180",
-          "total": "$1,522"
+          "golf": "$1,124",
+          "total": "$1,466"
         },
         {
           "stay": "Villa Casa Torote, Cocobay",
           "detail": "4 bedrooms",
           "courses": "Solmar, Oleada, Cabo del Sol",
           "stayPrice": "$437",
-          "golf": "$1,180",
-          "total": "$1,617"
+          "golf": "$1,124",
+          "total": "$1,561"
         }
       ],
       "collapsed": true,
-      "from": "$1,522"
+      "from": "$1,466"
     },
     {
       "type": "p",
-      "text": "The villa price covers cleaning and taxes. Meals, the chef, a driver and golf bookings are extra, and the Pentgarden rate for these dates is non-refundable. Even so, it's about $860 less per person than the cheapest all-inclusive on this list."
+      "text": "The villa price covers cleaning and taxes. Meals, the chef, a driver and golf bookings are extra, and the Pentgarden rate for these dates is non-refundable. Even so, it's about $920 less per person than the cheapest all-inclusive on this list."
     },
     {
       "type": "worth",
@@ -322,7 +322,7 @@ export const LOS_CABOS_2027 = {
       "n": "04",
       "category": "High end",
       "h2": "Best high end: Montage or Chileno Bay",
-      "from": "$3,977",
+      "from": "$3,921",
       "image": "/images/journal/los-cabos-2027/montage.jpg",
       "alt": "Montage Los Cabos on Santa María Bay",
       "caption": "Photo: Montage Los Cabos",
@@ -373,19 +373,19 @@ export const LOS_CABOS_2027 = {
           "stay": "Chileno Bay Resort",
           "courses": "Chileno Bay, Puerto Los Cabos, Cabo del Sol",
           "stayPrice": "$2,679",
-          "golf": "$1,298",
-          "total": "$3,977"
+          "golf": "$1,242",
+          "total": "$3,921"
         },
         {
           "stay": "Montage Los Cabos",
           "courses": "Twin Dolphin, Puerto Los Cabos, Cabo del Sol",
           "stayPrice": "$3,558",
-          "golf": "$1,480",
-          "total": "$5,038"
+          "golf": "$1,424",
+          "total": "$4,982"
         }
       ],
       "collapsed": true,
-      "from": "$3,977"
+      "from": "$3,921"
     },
     {
       "type": "worth",
@@ -450,7 +450,7 @@ export const LOS_CABOS_2027 = {
     },
     {
       "type": "p",
-      "text": "All prices are \"from\" prices in USD per person, checked on December 2, 2026 for February 20 to 24, 2027. Hotel prices assume two people sharing a room, and villa prices assume 8 guests splitting the villa. Each package has 4 nights and 3 rounds at high-season green fees. Flights, airport transfers and tips are not included. We used the lowest rate available on the day we checked (for Rosé, the lowest flexible rate), and some of these rates are non-refundable."
+      "text": "All prices are \"from\" prices in USD per person, checked on December 2, 2026 for February 20 to 24, 2027. Hotel prices assume two people sharing a room, and villa prices assume 8 guests splitting the villa. Each package has 4 nights and 3 rounds at high-season green fees. Flights, airport transfers and tips are not included. We used the lowest rate available on the day we checked (for Rosé, the lowest flexible rate), and some of these rates are non-refundable. The Cabo del Sol green fee was updated on December 26, 2026 and includes the 16% tax."
     },
     {
       "type": "cta",
@@ -466,12 +466,12 @@ export const LOS_CABOS_2027 = {
     {
       "type": "faq",
       "q": "What is the best golf package in Los Cabos?",
-      "a": "It depends on the trip. Pueblo Bonito Rosé is the best all-inclusive (from $2,383 per person with Quivira), Nobu Hotel Los Cabos is the best stay and play (from $2,803 with El Cardonal and Diamante Dunes), a Cocobay villa is best for groups of 8 (from $1,522), and Montage Los Cabos or Chileno Bay Resort lead the high end (from $3,977). Prices are for 4 nights and 3 rounds in February 2027, checked December 2, 2026."
+      "a": "It depends on the trip. Pueblo Bonito Rosé is the best all-inclusive (from $2,383 per person with Quivira), Nobu Hotel Los Cabos is the best stay and play (from $2,803 with El Cardonal and Diamante Dunes), a Cocobay villa is best for groups of 8 (from $1,466), and Montage Los Cabos or Chileno Bay Resort lead the high end (from $3,921). Prices are for 4 nights and 3 rounds in February 2027, checked December 2, 2026."
     },
     {
       "type": "faq",
       "q": "How much does a 4-night golf trip to Los Cabos cost?",
-      "a": "From $1,522 per person for 4 nights and 3 rounds in a shared villa, and from $2,383 at an all-inclusive that includes Quivira. Flights, transfers and tips are extra."
+      "a": "From $1,466 per person for 4 nights and 3 rounds in a shared villa, and from $2,383 at an all-inclusive that includes Quivira. Flights, transfers and tips are extra."
     },
     {
       "type": "faq",

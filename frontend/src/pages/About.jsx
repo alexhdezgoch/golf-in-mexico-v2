@@ -14,7 +14,7 @@ const About = () => {
   useSeo({
     title: "About Us: Pablo De La Mora & José Islas | GOLF° IN MEXICO°",
     description:
-      "GOLF° IN MEXICO° is run by Pablo De La Mora, a sports agent with five years inside PGA Tour, LIV Golf, LPGA and WTA events, and José Islas, a professional golfer and PGA Tour Americas winner [VERIFICAR]. We help golfers play Mexico's best: curated trips around the top courses, authentic local experiences and the best value for every group.",
+      "GOLF° IN MEXICO° is run by Pablo De La Mora, a sports agent with five years inside PGA Tour, LIV Golf, LPGA and WTA events, and José Islas, a professional golfer with three professional wins in Mexico. We help golfers play Mexico's best: curated trips around the top courses, authentic local experiences and the best value for every group.",
     canonical: "/about",
     jsonLd: [
       orgSchema(),
@@ -141,7 +141,7 @@ const About = () => {
             <h3 className="font-display font-normal text-[var(--c-text)] text-2xl mb-2">José Islas</h3>
             <p className="font-display italic text-[var(--c-gold)] text-base mb-4">Co-founder · the player</p>
             <p className="font-body font-light text-[var(--c-text-mid)] text-[15px] md:text-base leading-[1.75]">
-              A professional golfer and PGA Tour Americas winner [VERIFICAR], with three PGA TOUR starts [VERIFICAR] and one Korn Ferry Tour start. He played two
+              A professional golfer with three professional wins in Mexico, four PGA TOUR starts and one Korn Ferry Tour start. He played two
               World Amateur Team Championships, two Latin American Amateurs and two US Amateurs. José knows which Mexican courses are worth the trip.
             </p>
           </article>

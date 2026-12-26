@@ -150,7 +150,7 @@ const PACKAGES = { "cancun-riviera-maya": "/destinations/cancun-riviera-maya/gol
 const COST_FAQ = {
   "mexico-city": (fee) => `Green fees in Mexico City run ${fee} per round. The constraint is rarely the green fee. It is access. Coordinating a round at Chapultepec requires a member contact; a round at Amanali or Avandaro requires a resort booking. Green fees as of 2026, confirmed in writing before you book.`,
   "cancun-riviera-maya": (fee) => `Green fees run ${fee} per round, from El Tinto to El Camaleón at Mayakoba, with twilight from $140. The other big variable is the hotel, from an all-inclusive with golf on property, like Moon Palace, to Mayakoba. Green fees checked with each course in December 2026, confirmed in writing before you book.`,
-  "puerto-vallarta": (fee) => `Green fees run ${fee} per round, from The Lakes to Vista Vallarta Nicklaus — 16–36% below Cabo or Punta Mita for comparable design pedigrees ($299–$319 vs $378–$465). The primary variable is accommodation. Green fees as of 2026, confirmed in writing before you book.`,
+  "puerto-vallarta": (fee) => `Green fees run ${fee} per round, from The Lakes to Vista Vallarta Nicklaus — 16–38% below Cabo or Punta Mita for comparable design pedigrees ($289–$319 vs $378–$465). The primary variable is accommodation. Green fees as of 2026, confirmed in writing before you book.`,
 };
 
 /** One guide's data, from the published hub plus the rules above. */

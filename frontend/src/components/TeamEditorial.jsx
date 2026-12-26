@@ -52,7 +52,7 @@ const JOSE = {
   photoPosition: "center 22%",
   accent: "#C4A24E",
   body: [
-    "The game found me at four. It took me through junior ranks, amateur fields, and professional tours — across twenty countries.",
+    "The game found me at four. It took me through junior ranks, amateur fields, and professional tours — across several countries.",
     "I've teed it up on the PGA Tour at Vidanta and Los Cabos, competed at TPC Sawgrass for the AJGA, and played two World Amateur Team Championships in France and Qatar, the Junior World Cup in Japan, as well as two US Amateurs at Oakmont Country Club and Cherry Hills. I've walked dozens of the world's most demanding fairways.",
     "But after all of that global exposure, the journey taught me one thing with absolute certainty: in Mexico, the game is played differently. After traveling the world, this was the only place that felt like arriving somewhere real.",
     "For a true golfer, our country is not just a stop on the itinerary. It is the destination itself. I'm here to show you exactly why.",

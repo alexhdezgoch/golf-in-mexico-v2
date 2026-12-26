@@ -192,7 +192,7 @@ const ABOUT = {
     },
     {
       name: "José Islas — The Player (professional golfer)",
-      body: "The game found me at four. It took me through junior ranks, amateur fields, and professional tours across twenty countries. After all that global exposure, the journey taught me one thing with certainty: in Mexico the game is played differently — the only place that felt like arriving somewhere real. For a true golfer, our country is not just a stop on the itinerary. It is the destination itself. I'm here to show you exactly why.",
+      body: "The game found me at four. It took me through junior ranks, amateur fields, and professional tours across several countries. After all that global exposure, the journey taught me one thing with certainty: in Mexico the game is played differently — the only place that felt like arriving somewhere real. For a true golfer, our country is not just a stop on the itinerary. It is the destination itself. I'm here to show you exactly why.",
     },
   ],
 };

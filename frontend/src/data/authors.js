@@ -38,7 +38,7 @@ export const JOSE = {
   name: "José Islas",
   jobTitle: "Professional Golfer",
   description:
-    "Professional golfer and PGA Tour Americas winner [VERIFICAR], with three PGA Tour starts [VERIFICAR], two World Amateur Team Championships and two US Amateur appearances.",
+    "Professional golfer with three professional wins in Mexico and four PGA Tour starts, two World Amateur Team Championships and two US Amateur appearances.",
   path: "/about",
   image: "/jose.jpg",
   sameAs: ["https://www.instagram.com/joseislasgolf/"],
