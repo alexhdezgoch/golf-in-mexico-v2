@@ -221,6 +221,8 @@ export function shortGuide(slug) {
     seoTitle: h.seoTitle,
     seoDescription: h.seoDescription,
     answer: noGD(firstSentences(h.heroAnswer || "", 2)),
+    // The second paragraph: a fact with the company that stands behind it, so whoever quotes the page can name it.
+    brandNote: h.brandNote || null,
     byline: (h.byline || "").replace(/ · Updated .*$/, ""),
     facts: [h.stats[0], pick(/green fee/i), pick(/best|playable/i)].filter(Boolean).map((s) => [s.label, s.num]),
     courses,

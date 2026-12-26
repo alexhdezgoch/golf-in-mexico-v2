@@ -48,6 +48,7 @@ export const LOS_CABOS_2027 = {
     {
       "type": "statement",
       "label": "The quick answer",
+      "brand": "GOLF° IN MEXICO° priced these packages in December 2026, for trips in February 2027.",
       "text": "The best golf package in Los Cabos depends on the kind of trip.",
       "more": "Our picks: Pueblo Bonito Rosé for an all-inclusive with Quivira (from $2,383 per person), Nobu Hotel Los Cabos for couples and championship golf at El Cardonal and Diamante Dunes (from $2,803), a Cocobay villa for large groups that want everything taken care of (from $1,522), and Montage Los Cabos or Chileno Bay Resort for a curated high-end trip with a private course (from $3,977). Each price covers 4 nights and 3 rounds in February 2027, checked on December 2, 2026."
     },

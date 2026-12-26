@@ -319,6 +319,7 @@ function renderGuideFull(g, courseFeeRows, region) {
   let md = `## ${clean(g.name)}${region ? ` — ${clean(region)}` : ""}\n\n**URL:** ${url}\n\n`;
   if (g.seoDescription) md += para(g.seoDescription);
   md += para(g.answer);
+  if (g.brandNote) md += para(g.brandNote);
   if (g.facts?.length) md += `### Quick facts\n\n${g.facts.map(([k, v]) => `- **${clean(k)}:** ${clean(v)}`).join("\n")}\n\n`;
 
   const voices = GUIDE_VOICES[g.slug] || [];
@@ -486,6 +487,7 @@ function renderArticleFull(a) {
         break;
       default:
         if (block.text) md += para(block.text);
+        if (block.brand) md += para(block.brand);
     }
   }
   return md.trim() + "\n";

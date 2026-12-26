@@ -183,7 +183,7 @@ const Block = ({ b, air, rd, people, prev, next, facts }) => {
         <div className="max-w-[680px] mx-auto text-center mt-6 md:mt-10 mb-16 md:mb-[140px]">
           <span className="r-eyebrow text-[var(--r-ink-soft)] block mb-6">{b.label}</span>
           <p className="r-body text-[20px] md:text-[24px] leading-[1.55] text-[var(--r-green)]">{inline(b.text)}</p>
-          {b.more && <p className={`${BODY} text-left max-w-[60ch] mx-auto mt-8`}>{inline(b.more)}</p>}
+          {b.more && <p className={`${BODY} text-left max-w-[60ch] mx-auto mt-8`}>{inline([b.brand, b.more].filter(Boolean).join(" "))}</p>}
         </div>
       );
     case "picks":
@@ -505,7 +505,7 @@ const readingBlock = ({ b, people, prev, next, facts }) => {
         <div className="max-w-[680px] mx-auto text-center mt-6 md:mt-10 mb-16 md:mb-24">
           <span className="r-eyebrow text-[var(--r-ink-soft)] block mb-6">{b.label}</span>
           <p className="r-body text-[21px] md:text-[24px] leading-[1.5] font-normal text-[var(--r-green)]">{inline(b.text)}</p>
-          {b.more && <p className={`${RD_BODY} text-left mt-8`}>{inline(b.more)}</p>}
+          {b.more && <p className={`${RD_BODY} text-left mt-8`}>{inline([b.brand, b.more].filter(Boolean).join(" "))}</p>}
         </div>
       );
     default:
