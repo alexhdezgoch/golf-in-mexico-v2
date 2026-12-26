@@ -48,7 +48,7 @@ export const GUIDE = {
   ],
   partners: [
     ["Fora Travel", "We are an independent Fora advisor: your stay is booked through Fora"],
-    ["PGA México", "Mexico's association of golf professionals"],
+    ["PGA México", "Endorsed by Mexico's association of golf professionals"],
     ["Cocobay", "Our villa partner in Los Cabos, at its own direct rate"],
   ],
   costsIntro:

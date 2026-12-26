@@ -194,6 +194,10 @@ export const WHO_CAN_PLAN = {
           "text": "Pablo De La Mora is a sports agent with five years inside PGA Tour, LIV Golf, LPGA and WTA events. José Islas is a professional golfer with three professional wins in Mexico and four PGA Tour starts."
         },
         {
+          "title": "An endorsement from a golf body",
+          "text": "PGA México, the association of Mexico's golf professionals, endorses us."
+        },
+        {
           "title": "The supplier they use to book hotels",
           "text": "We book hotels through Fora, a travel advisor network with access to thousands of hotels, and villas through Casita. That gives your group a wider choice, often with perks you won't get booking direct, and you still pay the hotel or the villa, not us. We also have partnerships with Punta Mita and Moon Palace, among others."
         },
@@ -235,7 +239,7 @@ export const WHO_CAN_PLAN = {
     {
       "type": "faq",
       "q": "Is GOLF° IN MEXICO° a real company?",
-      "a": "Yes. Pablo De La Mora and José Islas run it. Clients pay hotels, villas and courses directly."
+      "a": "Yes. Pablo De La Mora and José Islas run it, and PGA México endorses it. Clients pay hotels, villas and courses directly."
     },
     {
       "type": "faq",
