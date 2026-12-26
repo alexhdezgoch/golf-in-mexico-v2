@@ -27,7 +27,7 @@ const PABLO = [
   "That is why I founded GOLF° IN MEXICO°. I want to give you the exact experience I've enjoyed for the past 5 years. No generic itineraries or opaque pricing. Just honest opinions, genuine hidden gems, professional delivery, and the keys to bespoke experiences you simply won't find online.",
 ];
 const JOSE = [
-  "The game found me at four. It took me through junior ranks, amateur fields, and professional tours — across twenty countries [VERIFICAR].",
+  "The game found me at four. It took me through junior ranks, amateur fields, and professional tours — across several countries.",
   "I've teed it up on the PGA Tour at Vidanta and Los Cabos, competed at TPC Sawgrass for the AJGA, and played two World Amateur Team Championships in France and Abu Dhabi, the Junior World Cup in Japan, as well as two US Amateurs at Oakmont Country Club and Cherry Hills. I've walked dozens of the world's most demanding fairways.",
   "But after all of that global exposure, the journey taught me one thing with absolute certainty: in Mexico, the game is played differently. After traveling the world, this was the only place that felt like arriving somewhere real.",
   "For a true golfer, our country is not just a stop on the itinerary. It is the destination itself. I'm here to show you exactly why.",
@@ -52,7 +52,7 @@ const ES = {
     "Por eso fundé GOLF° IN MEXICO°. Quiero darte exactamente la experiencia que he disfrutado estos 5 años. Sin itinerarios genéricos ni precios opacos. Solo opiniones honestas, joyas escondidas de verdad, una ejecución profesional y las llaves de experiencias a la medida que simplemente no vas a encontrar en internet.",
   ],
   jose: [
-    "El juego me encontró a los cuatro años. Me llevó por las categorías juveniles, los torneos amateur y los tours profesionales, en veinte países [VERIFICAR].",
+    "El juego me encontró a los cuatro años. Me llevó por las categorías juveniles, los torneos amateur y los tours profesionales, en varios países.",
     "He jugado en el PGA Tour en Vidanta y Los Cabos, compití en TPC Sawgrass con la AJGA y jugué dos World Amateur Team Championships en Francia y Abu Dabi, la Junior World Cup en Japón y dos US Amateurs en Oakmont Country Club y Cherry Hills. He caminado decenas de los fairways más exigentes del mundo.",
     "Pero después de toda esa experiencia global, el camino me enseñó una cosa con total certeza: en México, el juego se juega distinto. Después de recorrer el mundo, este fue el único lugar que se sintió como llegar a algo real.",
     "Para un golfista de verdad, nuestro país no es solo una parada en el itinerario. Es el destino en sí. Estoy aquí para mostrarte exactamente por qué.",
@@ -83,8 +83,8 @@ const RAbout = () => {
   useSeo({
     title: es ? "Nosotros: Pablo De La Mora y José Islas | GOLF° IN MEXICO°" : "About Us: Pablo De La Mora & José Islas | GOLF° IN MEXICO°",
     description: es
-      ? "Pablo De La Mora, agente deportivo dentro de eventos del PGA Tour, LIV Golf, LPGA y WTA, y José Islas, golfista profesional y ganador en el PGA Tour Americas [VERIFICAR], dirigen GOLF° IN MEXICO°."
-      : "Pablo De La Mora, a sports agent inside PGA Tour, LIV Golf, LPGA and WTA events, and José Islas, a pro golfer and PGA Tour Americas winner [VERIFICAR], run GOLF° IN MEXICO°.",
+      ? "Pablo De La Mora, agente deportivo dentro de eventos del PGA Tour, LIV Golf, LPGA y WTA, y José Islas, golfista profesional con tres victorias profesionales en México, dirigen GOLF° IN MEXICO°."
+      : "Pablo De La Mora, a sports agent inside PGA Tour, LIV Golf, LPGA and WTA events, and José Islas, a pro golfer with three professional wins in Mexico, run GOLF° IN MEXICO°.",
     canonical: es ? "/es/about" : "/about",
     alternates: altLinks("/about"),
     jsonLd: [

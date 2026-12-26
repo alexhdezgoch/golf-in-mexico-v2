@@ -166,7 +166,7 @@ export const WHO_CAN_PLAN = {
     },
     {
       "type": "p",
-      "text": "Pablo has traveled for golf more than 20 times for work, recruiting players, going with them to PGA Tour events and on corporate trips, including the Masters and the Players Championship [VERIFICAR]. On every one he had a budget to stretch, which taught him where to stay and when a rental beats a hotel."
+      "text": "Pablo has traveled for golf more than 20 times for work, recruiting players, going with them to PGA Tour events and on corporate trips. On every one he had a budget to stretch, which taught him where to stay and when a rental beats a hotel."
     },
     {
       "type": "p",
@@ -191,11 +191,7 @@ export const WHO_CAN_PLAN = {
       "items": [
         {
           "title": "Named people you can look up",
-          "text": "Pablo De La Mora is a sports agent with five years inside PGA Tour, LIV Golf, LPGA and WTA events. José Islas is a professional golfer and PGA Tour Americas winner [VERIFICAR]."
-        },
-        {
-          "title": "An endorsement from a golf body",
-          "text": "PGA México, the association of Mexico's golf professionals, endorses us [VERIFICAR]."
+          "text": "Pablo De La Mora is a sports agent with five years inside PGA Tour, LIV Golf, LPGA and WTA events. José Islas is a professional golfer with three professional wins in Mexico and four PGA Tour starts."
         },
         {
           "title": "The supplier they use to book hotels",
@@ -216,7 +212,7 @@ export const WHO_CAN_PLAN = {
       "items": [
         {
           "who": "player",
-          "text": "I've played junior, amateur and professional golf in twenty countries [VERIFICAR], and Mexico plays differently. A booking site gives you a tee time, but it can't tell you which round your group will remember."
+          "text": "I've played junior, amateur and professional golf in several countries, and Mexico plays differently. A booking site gives you a tee time, but it can't tell you which round your group will remember."
         }
       ]
     },
@@ -239,7 +235,7 @@ export const WHO_CAN_PLAN = {
     {
       "type": "faq",
       "q": "Is GOLF° IN MEXICO° a real company?",
-      "a": "Yes. Pablo De La Mora and José Islas run it, and PGA México endorses it [VERIFICAR]. Clients pay hotels, villas and courses directly."
+      "a": "Yes. Pablo De La Mora and José Islas run it. Clients pay hotels, villas and courses directly."
     },
     {
       "type": "faq",
