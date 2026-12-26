@@ -138,7 +138,7 @@ export const ARTICLES = [
     ],
     body: [
       // The direct answer first (2026-11-23): what the trip costs per person, from the price cards further down.
-      { type: "lead", text: "A golf trip to Mexico of 4 nights and 3 rounds runs about $1,020–$9,836 per person, depending on the region: [Mexico City](/destinations/mexico-city) is the most affordable, [Punta Mita](/destinations/punta-mita) the most expensive. The region you pick sets the price, the season and how you get on the courses, so that is where planning starts." },
+      { type: "lead", text: "A golf trip to Mexico of 4 nights and 3 rounds runs about $1,020–$9,836 per person, priced by GOLF° IN MEXICO° in four destinations: [Mexico City](/destinations/mexico-city) is the most affordable, [Punta Mita](/destinations/punta-mita) the most expensive. The region you pick sets the price, the season and how you get on the courses, so that is where planning starts." },
       { type: "p", text: "Most golf trip planning advice about Mexico gets it backward. People start with the course they want to play and try to build everything else around it — and after planning these trips, we can tell you: it just doesn't work that way. The best planning starts with a different question entirely." },
       { type: "p", text: "Which Mexico do you want to be inside of for a week? The region, the vibe, the pace. Not all of Mexico is the same." },
       { type: "p", text: "Once that question is answered, everything becomes much simpler. Mexico is more than one golf destination, and understanding that can completely change your trip. Think of this as the Mexico golf trip planning guide we wish had existed when we started. It's built around how good trips come together." },

@@ -192,6 +192,8 @@ const PUNTA_MITA = {
   ],
   heroAnswer:
     "Riviera Nayarit holds five championship golf courses within a 75-kilometer corridor north of Puerto Vallarta International (PVR) — anchored by the private Punta Mita peninsula and extending to Mandarina and Siari. Designs by Jack Nicklaus, Greg Norman, and Tom Fazio. Green fees run $280 to $750 per round. Four of the five courses require a room key or membership. This guide covers all five, what each costs, and exactly how to get on.",
+  brandNote:
+    "GOLF° IN MEXICO° arranges rounds at Pacífico and Bahía for groups that stay in a Punta Mita villa. From about eight golfers, a villa starts to cost less per person than hotel rooms.",
 
   quickFacts: [
     { icon: "flag",      label: "Courses",      value: "5 active (3 resort · 1 public · 1 private community)" },
@@ -340,6 +342,8 @@ const MEXICO_CITY = {
   // first ~45 words, because these are the three things the search queries ask.
   heroAnswer:
     "Mexico City has 20+ golf courses within 90 minutes of the center, nearly all private — access comes through a member, a hotel, or advance coordination. Green fees run from $100 at El Coral, a public course, to $600 at the private clubs. At 2,240 m (7,350 ft) the ball carries 10–12% farther, and the golf is playable year-round. Chapultepec — Mexican Open, WGC and LIV host — is invitation only; Los Tabachines in Cuernavaca is the most accessible semi-public round and the one exception on price, quoted in pesos from $1,000 MXN.",
+  brandNote:
+    "GOLF° IN MEXICO° coordinates introductions to Mexico City's private clubs where possible.",
 
   quickFacts: [
     { icon: "flag",      label: "Courses",       value: "8 featured (CDMX + Estado de Mexico + Morelos + Hidalgo + Valle de Bravo)" },
@@ -480,6 +484,8 @@ const CANCUN = {
   ],
   heroAnswer:
     "Start with where your group will stay, then pick the courses around it. Cancun and the Riviera Maya have nine courses worth a group's time, all within about an hour and a quarter of Cancun airport, and this guide puts them in one place with where to stay, how to get around and what each round costs. Every green fee and access rule here comes straight from the course, and we check it again each season.",
+  brandNote:
+    "GOLF° IN MEXICO° checked the green fees in December 2026 with each course or the hotel that sells it. They run from $190 at El Tinto to $375 at El Camaleón, with twilight from $140.",
 
   quickFacts: [
     { icon: "flag",      label: "Courses",        value: "9 along the corridor (Cancun → Tulum)" },

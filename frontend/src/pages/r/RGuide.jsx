@@ -143,6 +143,7 @@ const RGuide = ({ slug: forced }) => {
       <TitleBlock eyebrow={es ? `Guía de destino · ${g.name}` : `Destination guide · ${g.name}`} title={g.title} facts={g.facts}>
         {v3 && <span className="r-eyebrow text-[var(--r-ink-soft)]">{es ? "Respuesta corta" : "Short answer"}</span>}
         <p className="r-body text-[16px] max-w-[700px]">{g.answer}</p>
+        {g.brandNote && <p className="r-body text-[16px] max-w-[700px]">{g.brandNote}</p>}
         {g.byline && <p className="text-[12px] text-[var(--r-ink-soft)]">{g.byline} · {es ? `Actualizado en ${g.updated || "noviembre de 2026"}` : `Updated ${g.updated || "November 2026"}`}</p>}
       </TitleBlock>
       {/* The full-width hero above, then a different large photograph under the three facts (user, 2026-12-08). */}
