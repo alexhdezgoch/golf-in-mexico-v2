@@ -20,6 +20,7 @@
  * No dependencies on purpose: `x-middleware-next` is the header Vercel's own
  * next() helper sets, and adding a package would mean touching yarn.lock.
  */
+import { FEE_PATHS, withNewFee } from "./courseFeeFix.js";
 
 export const config = {
   // Page-like paths only: skip build assets, Vercel internals (/_vercel/…),
@@ -188,7 +189,13 @@ export default async function middleware(request) {
   if (request.headers.get(INTERNAL_HEADER)) return next();
   if (servedByTripBuilder(new URL(request.url).pathname)) {
     const u = new URL(request.url);
-    return new Response(null, { headers: { "x-middleware-rewrite": TRIP_BUILDER + u.pathname + u.search } });
+    const target = TRIP_BUILDER + u.pathname + u.search;
+    const path = normalizePath(u.pathname);
+    if (request.method === "GET" && FEE_PATHS.has(path)) {
+      const page = await withNewFee(request, target, path);
+      if (page) return page;
+    }
+    return new Response(null, { headers: { "x-middleware-rewrite": target } });
   }
   if (!["GET", "HEAD"].includes(request.method)) return next();
 
