@@ -239,7 +239,6 @@ const usd = (n) => "$" + Math.round(n).toLocaleString("en-US");
 const near = (n) => "$" + (Math.round(n / 10) * 10).toLocaleString("en-US");
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const pl = (n, one, many = one + "s") => n + " " + (n === 1 ? one : many);
-const FEE = 100;
 const KINDS = [["resort", "Resort"], ["boutique", "Boutique hotel"], ["all-inclusive", "All-inclusive"], ["villa", "Private villa"], ["adults-only", "Adults only"]];
 const BUDGETS = [["b2", "Up to $2,000", 2000], ["b3", "$2,000 to $3,000", 3000], ["b4", "$3,000 to $4,500", 4500], ["b7", "$4,500 to $7,000", 7000], ["bx", "$7,000 or more", null], ["b0", "Help me decide", null]];
 const SETS = [["set", "Dates and group are set"], ["group", "Dates set, group still deciding"], ["explore", "Just exploring"]];
@@ -299,10 +298,10 @@ function form() {
     ${i < at ? `<p class="sum">${esc(SUM[k]())}</p>` : i === at ? `<div class="body">${BODY[k]()}${k === "email" ? "" : `<div class="go"><button type="button" class="btn" data-do="next" ${ready[k]() ? "" : "disabled"}>${i === s.length - 1 ? (a.need === "golf" ? "See my round" : "See my trip") : "Continue"}</button></div>`}</div>` : ""}</li>`).join("")}
     <li class="step later"><div class="step-h"><span class="n" aria-hidden="true">${total}</span><h2 class="title">${a.need === "golf" ? "Your round and its price" : "Your trip and its price"}</h2></div></li></ol></div></section></div>`;
 }
-const load = () => `<section class="load" role="status"><div><div class="ball" aria-hidden="true"></div><p class="title">${a.need === "golf" ? "Adding up your round and our planning fee…" : `Matching ${TRIPS.length} curated trips to your group, your stay and your budget…`}</p><div class="track" aria-hidden="true"><span></span></div></div></section>`;
+const load = () => `<section class="load" role="status"><div><div class="ball" aria-hidden="true"></div><p class="title">${a.need === "golf" ? "Looking up green fees and access in " + esc(placeText()) + "…" : `Matching ${TRIPS.length} curated trips to your group, your stay and your budget…`}</p><div class="track" aria-hidden="true"><span></span></div></div></section>`;
 const shot = (img, cr, alt) => (img ? `<div class="shot"><img src="${img}" alt="${esc(alt)}">${cr ? `<span class="credit">Photo: ${esc(cr)}</span>` : ""}</div>` : "");
 const talk = () => `<section class="talk"><h2 class="title">Talk to Pablo</h2><p>Nothing makes a trip yours like a real conversation. 15 minutes, just you and Pablo.</p><button type="button" class="btn" data-do="call">Pick a time</button></section>`;
-const contact = (h, p, b) => `<section class="card"><h2 class="title">${h}</h2><p>${p}</p><form data-form="send" novalidate>${field("name", "Your name", "text", "name")}${field("phone", "WhatsApp (fastest reply, only about this trip)", "tel", "tel", "+1 555 000 0000")}${a.saved ? "" : field("email", "Email", "email", "email", "you@example.com")}<button class="btn">${b}</button></form><p class="fine" style="margin:14px 0 0">No payment now. Our planning fee is $${FEE} per golfer and applies only when you book.</p></section>`;
+const contact = (h, p, b) => `<section class="card"><h2 class="title">${h}</h2><p>${p}</p><form data-form="send" novalidate>${field("name", "Your name", "text", "name")}${field("phone", "WhatsApp (fastest reply, only about this trip)", "tel", "tel", "+1 555 000 0000")}${a.saved ? "" : field("email", "Email", "email", "email", "you@example.com")}<button class="btn">${b}</button></form><p class="fine" style="margin:14px 0 0">No payment now. Proposals are free, and our planning fee is charged only when you book.</p></section>`;
 
 function result() {
   if (a.need === "golf") return golfResult();
@@ -323,14 +322,14 @@ function result() {
 }
 function golfResult() {
   const c = course(), help = !c, l = COURSES[a.places[0]] || [], lo = Math.min(...l.map((x) => x.f)), hi = Math.max(...l.map((x) => x.f));
-  const amount = help ? (lo === hi ? usd(lo + FEE) : usd(lo + FEE) + " to " + usd(hi + FEE)) : usd(c.f + FEE);
+  const amount = help ? (lo === hi ? usd(lo) : usd(lo) + " to " + usd(hi)) : usd(c.f);
   const extra = [a.clubs && "rental clubs", a.ride && "transport"].filter(Boolean);
-  return `<div class="res"><div class="res-h"><p class="eyebrow">Your round · ${esc(placeText())}</p><h1 class="title" tabindex="-1">${help ? "A round in " + esc(placeText()) : esc(c.n)}, about ${amount} per golfer</h1><p>${pl(a.golfers, "golfer")}, ${dayText()}${a.flex ? ", or a day or two around it" : ""}.</p></div>
+  return `<div class="res"><div class="res-h"><p class="eyebrow">Your round · ${esc(placeText())}</p><h1 class="title" tabindex="-1">${help ? "A round in " + esc(placeText()) : esc(c.n)}: about ${amount} per golfer</h1><p>${pl(a.golfers, "golfer")}, ${dayText()}${a.flex ? ", or a day or two around it" : ""}.</p></div>
   ${c && c.priv ? `<p class="note">${esc(c.n)} is a private club. We ask for an introduction for your day, and you don't pay until the club says yes.</p>` : ""}
   <div class="grid"><div>${c ? shot(c.img, c.cr, c.n) : shot((l.find((x) => x.img) || {}).img, (l.find((x) => x.img) || {}).cr, placeText())}
-    <p class="price"><b>${amount}</b> <span>per golfer, estimated, US dollars</span></p>
-    <dl class="rows"><div><dt>Golf</dt><dd>Green fee${c ? ", " + esc(c.n) : ", depending on the course"}</dd><dd>${help ? (lo === hi ? usd(lo) : usd(lo) + " to " + usd(hi)) : usd(c.f)}</dd></div><div><dt>Planning</dt><dd>Our fee, only when you book</dd><dd>${usd(FEE)}</dd></div></dl>
-    <p class="fine" style="margin-top:14px">An estimate, not an offer. Cart, caddie${extra.length ? ", " + extra.join(" and ") : ""} and a host where the club asks for one are quoted apart. Pablo confirms every price in writing before you book.</p></div>
+    <p class="price"><b>${amount}</b> <span>green fee per golfer, estimated, US dollars</span></p>
+    <dl class="rows"><div><dt>Course</dt><dd>${c ? esc(c.n) + (c.by ? ", by " + esc(c.by) : "") : "Pablo suggests one for your day and your level"}</dd><dd></dd></div><div><dt>Access</dt><dd>${c ? esc(c.a) : "Depends on the course"}</dd><dd></dd></div></dl>
+    <p class="fine" style="margin-top:14px">An estimate, not an offer. It covers the green fee. Cart, caddie${extra.length ? ", " + extra.join(" and ") : ""} and a host where the club asks for one are quoted apart. Pablo confirms every price in writing before you book.</p></div>
   <div class="side">${contact("Should Pablo request it?", "He asks the course for your day and writes to you himself with the answer.", "Request my round")}${talk()}<p style="text-align:center;margin-top:10px"><button type="button" class="link" data-do="back">Change my answers</button></p></div></div></div>`;
 }
 const done = () => `<div class="end"><h1 class="title" tabindex="-1">Thank you, ${esc(a.name.trim().split(/\s+/)[0])}</h1><p>${a.need === "golf" ? "Pablo asks the course for your day and writes to you" : "Pablo checks rates and tee times, and your plan arrives within 36 hours"} ${a.phone.trim() ? "by WhatsApp" : "by email"}.</p><p class="note" style="text-align:left;margin-top:24px">This is a demo, so nothing was sent and nobody will write to you.</p>${talk()}<p style="margin-top:20px"><button type="button" class="link" data-do="restart">Start the demo again</button></p></div>`;
