@@ -388,7 +388,7 @@ document.addEventListener("submit", (e) => {
 const jump = /^\?go=(trip|golf)-([1-6])$/.exec(location.search);
 if (jump) {
   const m = MONTHS[2][0];
-  Object.assign(a, jump[1] === "golf" ? { need: "golf", places: ["mexico-city"], day: m + "-12", course: "coral" } : { need: "full", places: ["los-cabos"], month: m, set: "group", budgetId: "b4", budget: { max: 4500 } });
+  Object.assign(a, jump[1] === "golf" ? { need: "golf", places: ["mexico-city"], day: m + "-12", course: "el-coral" } : { need: "full", places: ["los-cabos"], month: m, set: "group", budgetId: "b4", budget: { max: 4500 } });
   if (jump[2] === "6") { at = 4; view = "result"; } else at = jump[2] - 1;
 }
 draw();
