@@ -93,7 +93,7 @@ const RStartPlanning = () => {
               <img src="/images/pablo-golf-bag-lake.jpg" alt={es ? "Pablo De La Mora caminando con su bolsa de golf" : "Pablo De La Mora walking with his golf bag"} width="2560" height="1439" className="w-full h-full object-cover object-[48%_center] transition-transform duration-[900ms] group-hover:scale-[1.04]" />
             </span>
             <span className="r-title text-[24px] md:text-[28px] text-[var(--r-green)] mt-6">{es ? "Habla con Pablo" : "Talk to Pablo"}</span>
-            <span className="r-body text-[15px] mt-2">{es ? "Llamada de 15 minutos · propuesta en 36 horas" : "15-minute call · proposal within 36 hours"}</span>
+            <span className="r-body text-[15px] mt-2">{es ? "Nada hace tuyo un viaje como una buena conversación. 15 minutos, tú y Pablo." : "Nothing makes a trip yours like a real conversation. 15 minutes, just you and Pablo."}</span>
             <span data-testid="start-planning-open-calendar" className="r-btn self-start mt-5">{es ? "Elige un horario" : "Pick a time"}</span>
           </button>
           <a href="/trip-builder" data-testid="start-planning-option-form" data-track="trip_builder_click" data-track-id="start-planning" className="group flex flex-col text-left w-full">
