@@ -244,7 +244,6 @@ export function shortGuide(slug) {
     },
     logistics: { label: h.logisticsLabel, pre: h.logisticsH2Pre, em: h.logisticsH2Em, items: (h.logistics || []).map((l) => [l.title, clean(l.body)]) },
     sources: h.sources || [],
-    readNext: (h.relatedReads || []).map((r) => [r.to, r.anchor, r.note]),
     newsletter: h.playbookBody,
     newsletterTitle: `${h.playbookH3Pre || "Stay in the loop on"} ${h.playbookH3Em || ""}`.trim(),
     heroPhoto: h.heroPhoto,

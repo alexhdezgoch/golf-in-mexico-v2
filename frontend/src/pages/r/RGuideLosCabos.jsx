@@ -20,7 +20,8 @@ import { useHubspotForm } from "@/hooks/useHubspotForm";
 import { FORM_KEYS } from "@/config/hubspot";
 import ConsentNotice from "@/components/ConsentNotice";
 import { GuideOverview, GuideCosts, GuideLogistics } from "@/components/reverie/GuideDepth";
-import { PhotoHero, TitleBlock, SectionIntro, CardRail, Card, Split, SoftenedCall, Board, Sources, Concierge } from "@/components/reverie/R";
+import { PhotoHero, TitleBlock, SectionIntro, CardRail, Card, SoftenedCall, Board, Sources, Concierge } from "@/components/reverie/R";
+import { PhotoBreak, Step, stepLabel, CourseGroups, BestCourse, Tournaments } from "@/components/reverie/GuideSteps";
 
 /* Los Cabos guide, short version (rediseno-sitio/proof-seo-los-cabos.md, 2026-11-03). The guide owns "golf in Cabo /
    which courses / which is best / which can I play" (~13,000 searches a month). Course names, course prices and the
@@ -154,7 +155,18 @@ const RGuideLosCabos = () => {
   const caboTrips = trips.filter((t) => t.destination === "Los Cabos");
   const bachelor = ARTICLES.find((a) => a.slug === "the-bachelor-trip-cabo");
   const packages = ARTICLES.find((a) => a.slug === "best-golf-packages-los-cabos");
-  const linked = GUIDE.courses.filter((c) => c.slug && course(c.slug));
+  // The portrait cards, grouped by who can play. A course in none of the lists (Cabo Real) goes under what its row says.
+  const card = (name) => {
+    const x = G.courses.find((c) => c.name === name);
+    const s = x?.slug && course(x.slug);
+    return { name, href: s?.href, photo: s?.photo?.src, credit: s?.photo?.credit, specs: x?.design, cta: es ? "Ver campo" : "View course" };
+  };
+  const listed = canPlay.flatMap(([, names]) => names);
+  const others = G.courses.filter((c) => c.slug && course(c.slug) && !listed.includes(c.name));
+  const groups = [
+    ...canPlay.map(([label, names, note]) => ({ label, intro: note, items: names.map(card) })),
+    ...[...new Set(others.map((c) => c.fee))].map((fee) => ({ label: fee, items: others.filter((c) => c.fee === fee).map((c) => card(c.name)) })),
+  ];
   const link = (name) => {
     const c = byName(name);
     const s = c?.slug && course(c.slug);
@@ -167,15 +179,22 @@ const RGuideLosCabos = () => {
 
       {/* 1 · The answer, in two sentences, with three facts */}
       <TitleBlock eyebrow={es ? "Guía de destino · Los Cabos" : "Destination guide · Los Cabos"} title={es ? "Golf en Los Cabos" : "Golf in Los Cabos"} facts={es ? [["Campos", "18 en operación · 5 en construcción"], ["Green fees", toMXN("$260 – $700 por ronda")], ["Mejores meses", "Octubre – mayo"]] : FACTS_EN}>
+        <span className="r-eyebrow text-[var(--r-ink-soft)]">{es ? "Respuesta corta" : "Short answer"}</span>
         <p className="r-body text-[16px] max-w-[700px]">{es ? ANSWER_ES : ANSWER}</p>
         <p className="text-[12px] text-[var(--r-ink-soft)]">{G.byline} · {es ? "Actualizado" : "Updated"} {G.updated}</p>
       </TitleBlock>
 
+      <PhotoBreak src="/images/d3b1vfc5-gim-stills-36.webp" alt={es ? "Un green frente al mar en Los Cabos" : "An oceanfront green in Los Cabos"} />
+
       {/* 1b · The agent and the player (2026-11-05) */}
       <GuideVoices slug="los-cabos" />
 
+      <GuideOverview {...overview} label={stepLabel(1, overview.label, es)} center />
+      <PhotoBreak src="/images/los-cabos/hero-dune-swing.webp" alt={es ? "Golf en Los Cabos" : "Golf in Los Cabos"} />
+
       {/* 2 · The courses: one line each, every name linked to its own page */}
-      <section id="courses" data-testid="guide-courses" className="pb-[100px] scroll-mt-24">
+      <section id="courses" data-testid="guide-courses" className="pb-[100px] md:pb-[140px] scroll-mt-24">
+        <Step n={2} />
         <SectionIntro title={es ? "Campos de golf en Los Cabos: green fees y acceso" : "Los Cabos golf courses, green fees and access"} />
         <div className="mt-[50px]">
           <Board
@@ -186,65 +205,39 @@ const RGuideLosCabos = () => {
           />
           <p className="r-body text-[12px] text-center text-[var(--r-ink-soft)] mt-5 px-6">{es ? `${G.feesNote} ${MXN_NOTE}` : G.feesNote}</p>
         </div>
-        <div className="mt-[70px]">
-          <CardRail label={es ? "Campos de Los Cabos" : "Los Cabos course pages"}>
-            {linked.map((c) => {
-              const s = course(c.slug);
-              const design = (G.courses.find((x) => x.slug === c.slug) || c).design;
-              return <Card titleAs="span" key={c.slug} href={s.href} image={s.photo?.src} credit={s.photo?.credit} eyebrow={design} title={c.name} cta={es ? "Ver campo" : "View course"} />;
-            })}
-          </CardRail>
-        </div>
       </section>
 
       {/* 3 · Which can I play? (the Reddit and "cabo public golf courses" question) */}
-      <section data-testid="guide-access" className="py-[100px] bg-[var(--r-cream-2)] px-5 md:px-10">
-        <SectionIntro title={es ? "¿Qué campos puedo jugar?" : "Which courses can I play?"}>{es ? ACCESS_ES : ACCESS}</SectionIntro>
-        <div className="mt-[50px] mx-auto max-w-[1100px] grid gap-10 md:grid-cols-3">
-          {canPlay.map(([k, names, note]) => (
-            <div key={k} className="flex flex-col gap-3 border-t-2 border-[var(--r-green)] pt-5">
-              <h3 className="r-title text-[16px] text-[var(--r-green)]">{k}</h3>
-              <ul className="flex flex-col gap-1.5 r-body text-[15px] text-[var(--r-green)]">
-                {names.map((n) => <li key={n}>{link(n)}</li>)}
-              </ul>
-              <p className="r-body text-[13px] text-[var(--r-ink-soft)]">{note}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <GuideOverview {...overview} />
-      <GuideCosts {...costs} link={<a href="/destinations/los-cabos/golf-packages" className="r-link self-start text-[var(--r-green)]">{es ? "Paquetes de golf en Los Cabos" : "Los Cabos golf packages"}</a>} />
+      <CourseGroups testid="guide-access" title={es ? "¿Qué campos puedo jugar?" : "Which courses can I play?"} paragraphs={[es ? ACCESS_ES : ACCESS]} groups={groups} />
 
       {/* 4 · Which is the best? */}
-      <Split id="guide-best" image="/images/d3b1vfc5-gim-stills-36.webp" alt={es ? "Un green frente al mar en Los Cabos" : "An oceanfront green in Los Cabos"} flip>
-        <h2 className="r-title text-[24px] md:text-[28px] text-[var(--r-green)]">{es ? "¿Cuál es el mejor campo de Los Cabos?" : "Which is the best course in Los Cabos?"}</h2>
-        <p className="r-body">{best}</p>
-        <div className="flex flex-col gap-3 border-t border-[rgba(30,57,43,0.2)] pt-4">
-          <h3 className="r-title text-[15px] text-[var(--r-green)]">{es ? "¿Qué campos han sido sede de torneos profesionales?" : "Which courses have hosted professional tournaments?"}</h3>
-          {GUIDE.courses.filter((c) => T[c.slug]).map((c) => (
-            <p key={c.slug} className="r-body text-[14px]"><span className="font-semibold text-[var(--r-green)]">{link(c.name)}</span> — {T[c.slug]}</p>
-          ))}
-        </div>
-      </Split>
+      <BestCourse title={es ? "¿Cuál es el mejor campo de Los Cabos?" : "Which is the best course in Los Cabos?"} body={best} />
+      <Tournaments
+        title={es ? "¿Qué campos han sido sede de torneos profesionales?" : "Which courses have hosted professional tournaments?"}
+        items={GUIDE.courses.filter((c) => T[c.slug]).map((c) => ({ key: c.slug, name: link(c.name), body: T[c.slug] }))}
+      />
+
+      <GuideLogistics {...logistics} label={stepLabel(3, logistics.label, es)} center />
+      <div className="h-[40px] md:h-[80px]" />
+      <PhotoBreak src="/images/los-cabos/hero-oceanfront-green.webp" alt={es ? "Golf en Los Cabos" : "Golf in Los Cabos"} />
+      <GuideCosts {...costs} label={stepLabel(4, costs.label, es)} boxed link={<a href="/destinations/los-cabos/golf-packages" className="r-link self-center text-[var(--r-green)]">{es ? "Paquetes de golf en Los Cabos" : "Los Cabos golf packages"}</a>} />
 
       {/* 5 · When to go */}
-      <section id="season" data-testid="guide-months" className="py-[100px] scroll-mt-24">
+      <section id="season" data-testid="guide-months" className="py-[100px] md:py-[140px] scroll-mt-24">
+        <Step n={5} />
         <SectionIntro title={es ? "Cuándo jugar." : "When to play."}>{es ? faqEs("What is the best time")[1] : WHEN}</SectionIntro>
         <div className="mt-[50px] px-5 md:px-10">
-          <div className="mx-auto max-w-[1100px] grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 border-[10px] border-[#e8e4d6] bg-white">
+          <div className="mx-auto max-w-[1100px] grid gap-8 grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {CABO.months.map(([m0, s, note0], i) => { const [m, note] = es ? MONTHS_ES[i] : [m0, note0]; return (
-              <div key={m} className="border border-[#ddd8c8] p-4 flex flex-col gap-2 min-h-[150px]">
+              <div key={m} className="flex flex-col gap-2 border-t border-[rgba(30,57,43,0.2)] pt-4">
                 <span className="r-title text-[15px] text-[var(--r-green)]">{m}</span>
                 <span className={`text-[12px] font-semibold uppercase tracking-[0.06em] ${s === "storm" ? "text-[#a3352b]" : "text-[var(--r-green)]"}`}>{(es ? STATUS_ES : STATUS)[s]}</span>
-                <span className="r-body text-[12px] leading-snug">{note}</span>
+                <span className="r-body text-[14px]">{note}</span>
               </div>
             ); })}
           </div>
         </div>
       </section>
-
-      <GuideLogistics {...logistics} />
 
       {/* 6 · Questions (FAQPage) */}
       <section id="faq" data-testid="guide-faq" className="bg-[var(--r-green)] text-[var(--r-cream)] px-6 py-[90px] md:py-[110px]">
@@ -277,7 +270,7 @@ const RGuideLosCabos = () => {
 
       <Newsletter id="guide-loop" es={es} />
 
-      <SoftenedCall id="guide-close" image="/images/mmtjphx0-gim-stills-33.webp" titleAs="p" title={es ? "Planeación gratis hasta que tu viaje de golf quede perfecto." : "Free planning until your golf trip is right."}>
+      <SoftenedCall id="guide-close" sharp image="/images/mmtjphx0-gim-stills-33.webp" titleAs="p" title={es ? "Planeación gratis hasta que tu viaje de golf quede perfecto." : "Free planning until your golf trip is right."}>
         <p className="r-body text-[14px]">{es ? "Beneficios que no consigues reservando directo. Planeado por un agente de golf y un golfista profesional mexicanos." : "Perks you won't get booking direct. Planned by a golf agent and a pro golfer from Mexico."}</p>
         <Concierge id="guide-close" className="r-btn r-btn-light mt-2" />
       </SoftenedCall>
