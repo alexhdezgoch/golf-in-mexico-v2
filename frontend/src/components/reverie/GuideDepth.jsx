@@ -35,7 +35,7 @@ export const GuideCosts = ({ id = "costs", label, pre, em, intro, callouts = [],
           {intro && <p className="r-body text-[16px]">{intro}</p>}
         </div>
         {callouts.length > 0 && (
-          <div className="grid gap-10 md:grid-cols-2">
+          <div className={`grid gap-10 md:grid-cols-2 ${boxed ? "px-6 md:px-[80px]" : ""}`}>
             {callouts.map(([t, b]) => (
               <div key={t} className={`flex flex-col gap-2 ${rule}`}>
                 <h3 className="r-title text-[16px] text-[var(--r-green)]">{t}</h3>
