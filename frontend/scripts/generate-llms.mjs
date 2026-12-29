@@ -605,7 +605,7 @@ async function main() {
     index += `\n### ${g.label}\n\n`;
     for (const c of g.courses) {
       const full = siteCourses.courses.find((x) => x.href === c.href);
-      const facts = [full?.architect && `designed by ${full.architect}`, full?.guestsOnly ? "for guests of its resort" : full?.greenFee ? `green fee about US$${full.greenFee}` : ""].filter(Boolean).join(", ");
+      const facts = [full?.architect && `designed by ${full.architect}`, full?.guestsOnly ? `for guests of ${full.guestsOf || "its resort"}` : full?.greenFee ? `green fee about US$${full.greenFee}` : ""].filter(Boolean).join(", ");
       index += `- [${c.name}](${BASE}${c.href})${facts ? `: ${facts}` : ""}.\n`;
     }
   }
