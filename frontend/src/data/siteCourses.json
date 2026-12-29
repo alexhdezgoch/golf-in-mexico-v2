@@ -218,6 +218,7 @@
     },
     {
       "slug": "costa-palmas-golf-club",
+      "guestsOf": "Four Seasons Costa Palmas and Amanvari",
       "name": "Costa Palmas Golf Club",
       "region": "multi-city",
       "place": "Multi City",
