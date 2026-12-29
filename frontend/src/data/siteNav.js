@@ -23,8 +23,11 @@ export const COMPANY_LINKS = [
   { label: "Contact", to: "/contact" },
 ];
 
-/** Every "Book with Golf Concierge" / "Begin Planning" button opens the call landing, not Calendly directly (user, 2026-11-05). */
+/** Every "Book with Golf Concierge" button opens the call landing, not Calendly directly (user, 2026-11-05). */
 export const START_PLANNING_URL = "/start-planning";
+/** "Begin Planning" opens the trip builder, which offers the call and the form (user, 2026-12-28). The form is in English
+    only, so the Spanish button keeps the Spanish call landing. */
+export const planUrl = (lang) => (lang === "es" ? "/es/start-planning" : "/trip-builder");
 export const CONCIERGE_CALL_URL = "https://calendly.com/pablo-golf-in-mexico/trip-builder";
 export const EMAIL = "hello@golf-in-mexico.com";
 export const PHONE_DISPLAY = "+52 720 677 4653";

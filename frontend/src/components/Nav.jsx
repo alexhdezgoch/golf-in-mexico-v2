@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import SiteSearch from "@/components/SiteSearch";
-import { DESTINATIONS, CONCIERGE_CALL_URL, START_PLANNING_URL } from "@/data/siteNav";
+import { DESTINATIONS, CONCIERGE_CALL_URL, planUrl } from "@/data/siteNav";
 import { useLang, localize, basePath, esPath, rememberLang, placeLabel } from "@/i18n";
 
 /* Header in the Reverie system: "Menu" on the left opens a cream side drawer, the wordmark sits in the centre, search,
@@ -111,7 +111,7 @@ const Drawer = ({ open, onClose, onSearch }) => {
             <input name="q" type="search" placeholder={t.searchPh} aria-label={t.searchLabel} data-testid="nav-drawer-search-input" className="min-w-0 flex-1 bg-transparent py-3 text-[15px] text-[var(--r-green)] outline-none placeholder:text-[var(--r-ink-soft)]" />
             <button type="submit" data-testid="nav-drawer-search" className="r-hit r-eyebrow">{t.search}</button>
           </form>
-          <a href={localize(START_PLANNING_URL, lang)} data-track="landing_explore" data-track-id="start-planning-nav-drawer" data-testid="nav-drawer-cta" className="r-btn self-start">{t.cta}</a>
+          <a href={planUrl(lang)} data-track="landing_explore" data-track-id="start-planning-nav-drawer" data-testid="nav-drawer-cta" className="r-btn self-start">{t.cta}</a>
           <LangSwitch lang={lang} onClose={onClose} />
         </div>
       </aside>
@@ -164,7 +164,7 @@ const Nav = () => {
             </button>
             <button type="button" onClick={() => (setSearchQ(""), setSearchOpen(true))} data-testid="nav-search" className="r-hit hidden md:inline r-eyebrow">{t.search}</button>
             <a
-              href={localize(START_PLANNING_URL, lang)}
+              href={planUrl(lang)}
               data-track="landing_explore"
               data-track-id="start-planning-nav"
               data-testid="nav-concierge-cta"

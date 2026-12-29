@@ -13,7 +13,7 @@
 
 // Last substantive revision of the policy text. Shown to the reader and used as
 // the JSON-LD dateModified — bump it whenever the wording below changes.
-export const PRIVACY_UPDATED = "2026-07-24";
+export const PRIVACY_UPDATED = "2026-12-28";
 
 export const PRIVACY_EMAIL = "hello@golf-in-mexico.com";
 
@@ -128,6 +128,10 @@ const EN = {
         {
           term: "HubSpot (CRM and email)",
           def: "Receives every form submission and stores it as a contact record. HubSpot also sets a cookie (hutk) that links your later visits to your contact record, and receives the page URL you submitted from.",
+        },
+        {
+          term: "Calendly (call booking)",
+          def: "Shows our calendar and books your call. When your trip page loads the calendar, we pass it the name and email you gave us, so you don't type them again, even if you don't book.",
         },
         {
           term: "Google Analytics 4 (via Google Tag Manager)",
@@ -319,6 +323,10 @@ const ES = {
         {
           term: "HubSpot (CRM y correo)",
           def: "Recibe todos los envíos de formularios y los guarda como registro de contacto. HubSpot también coloca una cookie (hutk) que vincula tus visitas posteriores con ese registro, y recibe la URL desde la que enviaste el formulario.",
+        },
+        {
+          term: "Calendly (agenda de llamadas)",
+          def: "Muestra nuestro calendario y agenda tu llamada. Cuando la página de tu viaje carga el calendario, le pasamos el nombre y el correo que nos diste, para que no los escribas otra vez, aunque no agendes.",
         },
         {
           term: "Google Analytics 4 (vía Google Tag Manager)",
