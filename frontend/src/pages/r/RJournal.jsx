@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { useParams } from "react-router-dom";
 import { useSeo, breadcrumbSchema, articleSchema, faqSchema, SITE_URL } from "@/hooks/useSeo";
 import { ARTICLES, TYPES, getArticleBySlug, getRelatedArticles } from "@/data/articles";
-import { SectionIntro, CardRail, Card, SoftenedCall, Concierge, Sources } from "@/components/reverie/R";
+import { SectionIntro, CardRail, Card, SoftenedCall, Concierge, Sources, useRailWheel } from "@/components/reverie/R";
 import { GUIDE_AUTHORS } from "@/data/authors";
 
 /* Journal (2026-11-03): the index is set like The Golfer's Journal category pages (centred title, a topic filter, a
@@ -53,6 +53,7 @@ const links = (text) =>
 const Gallery = ({ items, aspect = "aspect-[4/3] md:aspect-[4/5]" }) => {
   const ref = useRef(null);
   const [i, setI] = useState(0);
+  useRailWheel(ref); // one axis per wheel gesture (2026-12-09)
   useEffect(() => {
     const el = ref.current;
     if (!el) return undefined;
@@ -65,7 +66,7 @@ const Gallery = ({ items, aspect = "aspect-[4/3] md:aspect-[4/5]" }) => {
   return (
     <div>
       <div className="relative">
-        <div ref={ref} data-lenis-prevent-horizontal className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide">
+        <div ref={ref} className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide">
           {items.map((x) => (
             <img key={x.src} src={x.src} alt={x.alt || ""} loading="lazy" className={`snap-start shrink-0 w-full ${aspect} object-cover bg-[var(--r-cream-2)]`} style={x.position ? { objectPosition: x.position } : undefined} />
           ))}
